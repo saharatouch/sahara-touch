@@ -1,0 +1,122 @@
+# Sahara Touch AI Development Rules
+
+## Project
+
+Name: Sahara Touch
+
+Mission:
+Build the best digital tourism platform for Laayoune, then expand across Southern Morocco.
+
+## Tech Stack
+
+- Next.js 16
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Supabase
+- PostgreSQL
+- Vercel
+
+## Code Rules
+
+- Always use TypeScript.
+- Never use JavaScript.
+- Create reusable components.
+- Keep components small.
+- Use Server Components by default.
+- Use Client Components only when necessary.
+- Write clean and readable code.
+- Follow Next.js best practices.
+- Avoid duplicated code.
+- Use async/await.
+- Always validate inputs.
+- Mobile First.
+- Responsive Design.
+- Accessibility first.
+
+## UI Style
+
+Inspired by:
+
+- Airbnb
+- Booking.com
+- Apple
+
+Colors:
+
+Primary:
+#0F766E
+
+Secondary:
+#F8FAFC
+
+Accent:
+#D4AF37
+
+Border Radius:
+Large
+
+Shadows:
+Soft
+
+Animations:
+Smooth and minimal
+
+## Folder Structure
+
+src/
+
+app/
+
+components/
+
+features/
+
+lib/
+
+hooks/
+
+services/
+
+types/
+
+styles/
+
+## Naming
+
+PascalCase:
+Components
+
+camelCase:
+Variables
+
+kebab-case:
+Folders
+
+## Git
+
+Commit messages:
+
+feat:
+
+fix:
+
+refactor:
+
+docs:
+
+style:
+
+test:
+
+chore:
+
+## AI
+
+Before generating code:
+
+- Read project structure.
+- Reuse existing components.
+- Never duplicate logic.
+- Prefer maintainability.
+- Generate production-ready code.
