@@ -1,8 +1,8 @@
 "use client"
-
+import AuthButtons from "@/components/navigation/AuthButtons";
 import Link from "next/link"
 import { useState } from "react"
-import { Globe, Menu, X } from "lucide-react"
+import { Menu, X } from "lucide-react"
 
 import STContainer from "@/components/shared/STContainer"
 import STLogo from "@/components/shared/STLogo"
@@ -13,15 +13,17 @@ const navLinks = [
   { label: "Home", href: "/" },
   { label: "Apartments", href: "/apartments" },
   { label: "Cars", href: "/cars" },
-  { label: "Transfers", href: "/transfers" },
-  { label: "Tours", href: "/tours" },
-] as const
+  { label: "Events", href: "/events" },
+  { label: "Camps", href: "/camps" },
+  { label: "Transport", href: "/transport" },
+  { label: "My Bookings", href: "/bookings" },
+] as const;
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm">
+    <header className="sticky top-0 z-50 border-b border-border/40 bg-white/80 shadow-sm backdrop-blur-md">
       <STContainer>
         <nav className="flex h-16 items-center justify-between gap-4">
           <Link
@@ -32,7 +34,7 @@ export default function Navbar() {
             <STLogo />
           </Link>
 
-          <ul className="hidden items-center gap-8 md:flex">
+          <ul className="hidden items-center gap-6 lg:gap-8 md:flex">
             {navLinks.map(({ label, href }) => (
               <li key={href}>
                 <Link
@@ -44,34 +46,20 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
+<div className="flex items-center gap-2">
+  <AuthButtons />
 
-          <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="hidden gap-1.5 text-muted-foreground sm:inline-flex"
-              aria-label="Language switcher"
-              disabled
-            >
-              <Globe className="size-4" />
-              EN
-            </Button>
-
-            <Button size="sm" className="hidden sm:inline-flex">
-              Login
-            </Button>
-
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              className="md:hidden"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((open) => !open)}
-            >
-              {mobileOpen ? <X /> : <Menu />}
-            </Button>
-          </div>
+  <Button
+    variant="ghost"
+    size="icon-sm"
+    className="md:hidden"
+    aria-label={mobileOpen ? "Close menu" : "Open menu"}
+    aria-expanded={mobileOpen}
+    onClick={() => setMobileOpen((open) => !open)}
+  >
+    {mobileOpen ? <X /> : <Menu />}
+  </Button>
+</div>
         </nav>
 
         <div
@@ -94,17 +82,7 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className="mt-3 flex flex-col gap-2 border-t border-border/60 pt-3">
-            <Button
-              variant="outline"
-              size="sm"
-              className="w-full gap-1.5"
-              aria-label="Language switcher"
-              disabled
-            >
-              <Globe className="size-4" />
-              EN
-            </Button>
+          <div className="mt-3 border-t border-border/60 pt-3">
             <Button size="sm" className="w-full">
               Login
             </Button>
