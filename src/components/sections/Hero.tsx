@@ -1,66 +1,93 @@
-import SearchBar from "@/components/search/SearchBar"
-import STContainer from "@/components/shared/STContainer"
-import { cn } from "@/lib/utils"
+import Link from "next/link";
+import Image from "next/image";
+import { Inter } from "next/font/google";
+
+import SearchBar from "@/components/search/SearchBar";
+import STContainer from "@/components/shared/STContainer";
+import { Button } from "@/components/ui/button";
+
+// Font خاص غير بـ l-paragraph
+const paragraphFont = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#FBF7F2] via-white to-white">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(201,149,107,0.18),transparent)]"
-      />
+    <section className="relative min-h-[55vh] md:min-h-[60vh] flex items-center mb-24 md:mb-36">
+      
+      {/* Background Image Container */}
+      <div className="absolute inset-0 overflow-hidden">
+        <Image
+          src="/images/hero.png"
+          alt="Southern Morocco"
+          fill
+          priority
+          className="object-cover object-center"
+        />
 
-      <STContainer className="relative py-16 sm:py-24 lg:py-32">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <span className="mb-4 inline-flex items-center rounded-full border border-[#C9956B]/30 bg-[#C9956B]/10 px-3 py-1 text-xs font-medium tracking-wide text-[#9A6B3F] sm:text-sm">
-            Southern Morocco, simplified
+        {/* Overlays */}
+        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/30 to-[#F8F5F2]" />
+      </div>
+
+      <STContainer className="relative z-10 w-full pt-20 pb-8">
+        <div className="mx-auto flex max-w-5xl flex-col items-center text-center text-white">
+          
+          {/* Badge */}
+          <span className="mb-3 rounded-full border border-[#C9A96E]/70 bg-[#C9A96E]/10 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#D8B67A] backdrop-blur-md">
+            Discover Southern Morocco
           </span>
 
-          <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl lg:leading-[1.1]">
-            Discover Southern Morocco
+          {/* Title */}
+          <h1 className="text-3xl font-semibold leading-tight tracking-[-0.02em] text-white md:text-4xl lg:text-5xl">
+            Discover the Soul of Southern Morocco
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg sm:leading-8">
-            Book apartments, rental cars, airport transfers and local
-            experiences in one place.
+          {/* Description - L-font mbeddel غير هنا */}
+          <p className={`mt-3 text-sm leading-relaxed text-white/90 md:text-base ${paragraphFont.className}`}>
+            <span className="lg:whitespace-nowrap">
+              Experience luxury accommodations, premium transportation and authentic adventures in
+            </span>
+            <span className="block mt-1">
+              {" "}
+              <span className="font-semibold text-[#D8B67A]">
+                Laayoune, Southern Morocco.
+              </span>
+            </span>
           </p>
 
-          <div className="mt-8 w-full max-w-4xl sm:mt-10">
+          {/* Buttons */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/search">
+              <Button
+                size="sm"
+                className="h-10 rounded-full bg-[#C9A96E] px-6 text-xs font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-[#b98d57]"
+              >
+                Explore
+              </Button>
+            </Link>
+
+            <Link href="/partner">
+              <Button
+                size="sm"
+                variant="secondary"
+                className="h-10 rounded-full border border-white/30 bg-white/10 px-6 text-xs text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20"
+              >
+                Become Partner
+              </Button>
+            </Link>
+          </div>
+
+          {/* SearchBar */}
+          <div className="relative z-30 mt-6 w-full max-w-[800px]">
             <SearchBar
-              className={cn(
-                "gap-2 overflow-hidden rounded-2xl border border-black/8 bg-white p-2 shadow-[0_6px_20px_rgba(0,0,0,0.1)]",
-                "sm:gap-0 sm:rounded-full sm:p-1.5",
-                "[&_input]:h-12 [&_input]:rounded-xl [&_input]:border-0 [&_input]:bg-transparent [&_input]:shadow-none [&_input]:focus-visible:border-transparent [&_input]:focus-visible:ring-0",
-                "[&_select]:h-12 [&_select]:rounded-xl [&_select]:border-0 [&_select]:bg-transparent [&_select]:shadow-none [&_select]:focus-visible:border-transparent [&_select]:focus-visible:ring-0",
-                "[&_button]:h-12 [&_button]:rounded-xl [&_button]:px-6 sm:[&_button]:rounded-full",
-                "sm:[&>div:first-child]:border-r sm:[&>div:first-child]:border-border/50 sm:[&>div:first-child]:pr-1",
-                "sm:[&>div:nth-child(2)]:border-r sm:[&>div:nth-child(2)]:border-border/50 sm:[&>div:nth-child(2)]:pr-1"
-              )}
+              className="border border-white/20 bg-white/95 shadow-[0_15px_40px_rgba(0,0,0,.12)] backdrop-blur-xl"
             />
           </div>
-        </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-3 sm:mt-20 sm:grid-cols-4 sm:gap-4">
-          {[
-            { label: "Apartments", value: "120+" },
-            { label: "Rental Cars", value: "80+" },
-            { label: "Transfers", value: "24/7" },
-            { label: "Experiences", value: "50+" },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-2xl border border-border/60 bg-white/70 px-4 py-5 text-center shadow-sm backdrop-blur-sm"
-            >
-              <p className="text-xl font-semibold text-foreground sm:text-2xl">
-                {stat.value}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-                {stat.label}
-              </p>
-            </div>
-          ))}
         </div>
       </STContainer>
     </section>
-  )
+  );
 }

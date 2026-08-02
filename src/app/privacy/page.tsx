@@ -1,0 +1,4 @@
+import Navbar from "@/components/navigation/Navbar";
+import InformationPage from "@/components/common/InformationPage";
+export const metadata = { title: "Privacy policy | Sahara Touch", description: "How Sahara Touch handles personal information." };
+export default function PrivacyPage() { return <><Navbar /><InformationPage eyebrow="Legal" title="Privacy policy" description="A clear explanation of how we handle information entrusted to us." sections={[{ title: "Information we collect", body: "We collect information needed to provide an account, process travel requests, communicate with you and keep the platform secure." }, { title: "How we use information", body: "Your information is used to deliver requested services, support bookings, improve the experience and meet applicable legal obligations." }, { title: "Your choices", body: "You may request access, correction or deletion of eligible personal information by contacting Sahara Touch support." }]} /></>; }

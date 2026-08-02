@@ -1,282 +1,93 @@
-# SAHARA TOUCH
+# Sahara Touch — Master Context
 
-Version: 2.0
-Status: In Development
-Project Type: Startup
-Country: Morocco
-Launch Region: Laayoune (Southern Morocco)
+> This file is the single source of truth for the entire project.
+> Every AI assistant must read this file before generating any code.
 
 ---
 
-# Executive Summary
+# Project
 
-Sahara Touch is a digital tourism platform built to become the reference platform for tourism in Southern Morocco.
+Name:
+Sahara Touch
 
-The project starts in Laayoune, then expands to the southern regions, and finally to the entire country.
+Type:
+Luxury Travel Marketplace
 
-The platform connects travelers with trusted local partners through one ecosystem where users can discover, book and share authentic local experiences.
+Location:
+Southern Morocco
+
+Primary City:
+Laayoune
+
+Current Version:
+v0.3
+
+Status:
+Active Development
 
 ---
 
 # Vision
 
-Become the leading digital tourism platform in Southern Morocco and later across Morocco by empowering local businesses, creating new economic opportunities, and promoting authentic regional experiences.
+Sahara Touch is a premium booking platform focused on Southern Morocco.
+
+The platform allows users to book:
+
+- Luxury Apartments
+- Hotels
+- Rental Cars
+- Desert Camps
+- Experiences
+- Tours
+- Events
+- Airport Transfers
+
+The user experience must feel comparable to:
+
+- Airbnb Luxe
+- Booking Premium
+- Apple
+- Aman Resorts
 
 ---
 
-# Mission
+# Goals
 
-Digitize tourism services in Southern Morocco by providing one platform where travelers can:
+Create the most premium booking platform for Southern Morocco.
 
-- Rent Cars
-- Book Apartments
-- Reserve Camps
-- Join Tours
-- Discover Events
-- Book Airport Transfers
-- Share Experiences
-- Review Services
-- Connect with Local Businesses
+Priority:
 
----
+Luxury Design
 
-# Why Sahara Touch Exists
+Fast Performance
 
-Tourism services in Southern Morocco are fragmented.
+Clean Architecture
 
-Travelers usually search through:
+Reusable Components
 
-- Facebook
-- Instagram
-- WhatsApp
-- Google Maps
-- Personal contacts
+Scalable Code
 
-There is no unified platform bringing all services together.
+SEO Friendly
 
-Sahara Touch solves this problem.
+Mobile First
 
 ---
 
-# Launch Strategy
+# Tech Stack
 
-Phase 1
+Framework
 
-City:
+Next.js 16
 
-Laayoune
-
-Goal:
-
-Become the digital tourism reference of Laayoune.
-
----
-
-Phase 2
-
-Expand to:
-
-- Dakhla
-- Boujdour
-- Smara
-- Tarfaya
-- Guelmim (optional)
-
-Goal:
-
-Become the tourism platform of Southern Morocco.
-
----
-
-Phase 3
-
-Expand nationally across Morocco.
-
----
-
-# Core Services
-
-Apartment Booking
-
-Car Rental
-
-Camps
-
-Tours
-
-Events
-
-Airport Transfers
-
-Community
-
-Partner Dashboard
-
-Future Services:
-
-Hotels
-
-Restaurants
-
-Horse Riding
-
-Camel Tours
-
-Quad Tours
-
-Bike Rental
-
-Boat Trips
-
-Museums
-
-Local Guides
-
-Travel Packages
-
----
-
-# Users
-
-Traveler
-
-Partner
-
-Administrator
-
----
-
-# Partner Types
-
-Apartment Owners
-
-Car Rental Companies
-
-Camp Owners
-
-Tour Guides
-
-Event Organizers
-
-Airport Transfer Providers
-
-Future Partners:
-
-Hotels
-
-Restaurants
-
-Adventure Companies
-
-Travel Agencies
-
-Local Artisans
-
-Cooperatives
-
----
-
-# Core Engine
-
-Everything is built around Listings.
-
-Every service is a Listing.
-
-Different services only extend Listing with specific information.
-
-Examples
-
-Apartment
-
-Car
-
-Camp
-
-Event
-
-Tour
-
-Transfer
-
----
-
-# Main Modules
-
-Authentication
-
-Listings
-
-Booking
-
-Favorites
-
-Reviews
-
-Community
-
-Partner Dashboard
-
-Admin Dashboard
-
-Search
-
-Notifications
-
-Payments
-
-Analytics
-
----
-
-# Community
-
-Users can:
-
-Create Posts
-
-Upload Photos
-
-Share Experiences
-
-Write Reviews
-
-Comment
-
-Like
-
-Save Favorites
-
-Follow Partners
-
----
-
-# Business Model
-
-Booking Commission
-
-Featured Listings
-
-Premium Partners
-
-Advertising
-
-Subscription Plans
-
-Future Marketplace Services
-
----
-
-# Technology Stack
-
-Frontend
-
-Next.js
+Language
 
 TypeScript
 
+Styling
+
 Tailwind CSS
 
-Backend
+Database
 
 Supabase
 
@@ -284,9 +95,9 @@ Authentication
 
 Supabase Auth
 
-Storage
+Icons
 
-Supabase Storage
+Lucide React
 
 Deployment
 
@@ -294,61 +105,262 @@ Vercel
 
 ---
 
-# Engineering Principles
+# Project Structure
 
-Reusable Components
+Main folders
 
-No Duplicate Code
+src/app
 
-Feature-based Architecture
+src/components
 
-TypeScript Everywhere
+src/lib
 
-Responsive Design
+src/types
 
-Scalable Database
+src/actions
 
-Server Components by Default
+src/data
 
-Client Components Only When Needed
+docs
 
 ---
 
 # Current Progress
 
+Home Page
+
+Completed
+
+Search
+
+In Progress
+
+Listing Details
+
+Pending
+
+Booking
+
+Pending
+
 Authentication
 
-Cars Module
+Pending
 
-Apartments Module
+Partner Dashboard
 
-Listing Engine (Started)
+Started
 
-Partner Dashboard (In Progress)
+Admin Dashboard
 
-Booking System (Planned)
+Not Started
 
-Community (Planned)
+Payments
 
-Payments (Planned)
+Not Started
 
 ---
 
-# Long-Term Goal
+# Current UI Style
 
-Build the largest tourism ecosystem focused on Southern Morocco while creating value for travelers, local businesses, investors, and regional development.
+Luxury
+
+Minimal
+
+Premium
+
+Elegant
+
+Rounded
+
+Soft Shadows
+
+Large Spacing
+
+Smooth Animations
+
+Never use generic dashboard styles.
+
+---
+
+# Colors
+
+Primary
+
+#C9956B
+
+Background
+
+#FAF8F5
+
+Text
+
+#111111
+
+Border
+
+#ECE7DE
+
+---
+
+# Typography
+
+Elegant
+
+Readable
+
+Luxury
+
+No heavy fonts.
+
+---
+
+# Border Radius
+
+Cards
+
+28px–32px
+
+Buttons
+
+Full Rounded
+
+Inputs
+
+24px+
+
+---
+
+# Shadows
+
+Soft
+
+Blurred
+
+Premium
+
+Never use harsh shadows.
+
+---
+
+# Icons
+
+Lucide React only.
+
+No Heroicons.
+
+No FontAwesome.
+
+---
+
+# Components Rules
+
+Always reuse existing components.
+
+Never duplicate components.
+
+Never create unnecessary files.
+
+Improve existing code first.
+
+---
+
+# Folder Rules
+
+Each feature must stay inside its folder.
+
+Do not move files unless requested.
+
+Respect existing architecture.
+
+---
+
+# Performance Rules
+
+Use Server Components whenever possible.
+
+Use Client Components only when needed.
+
+Optimize images.
+
+Avoid unnecessary re-renders.
+
+---
+
+# Coding Rules
+
+TypeScript only.
+
+Strict typing.
+
+Readable code.
+
+Clean imports.
+
+No unused variables.
+
+No duplicated logic.
+
+---
+
+# Design Inspiration
+
+Airbnb Luxe
+
+Booking.com Premium
+
+Apple
+
+Stripe
+
+Aman Resorts
+
+---
+
+# Current Priority
+
+1. Search
+
+2. Listing Details
+
+3. Cars
+
+4. Camps
+
+5. Experiences
+
+6. Booking
+
+7. Authentication
+
+8. Partner Dashboard
+
+9. Admin Dashboard
+
+10. SEO
 
 ---
 
 # AI Instructions
 
-When generating code:
+Before writing any code:
 
-- Reuse existing components whenever possible.
-- Never duplicate logic.
-- Keep the architecture modular.
-- Extend the Listing Engine instead of creating isolated modules.
-- Follow TypeScript best practices.
-- Keep all pages responsive.
-- Prefer maintainability over shortcuts.
-- Never break existing features.
+Read:
+
+00_MASTER_CONTEXT.md
+
+02_ARCHITECTURE.md
+
+04_UI_GUIDELINES.md
+
+05_AI_RULES.md
+
+Never guess architecture.
+
+Never create duplicate components.
+
+Respect existing folder structure.
+
+Ask only for missing files.
+
+Always generate production-ready code.

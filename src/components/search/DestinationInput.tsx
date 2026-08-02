@@ -1,42 +1,149 @@
-import { MapPin } from "lucide-react"
+"use client";
 
-import { cn } from "@/lib/utils"
+import { useState, useRef, useEffect } from "react";
+import { MapPin } from "lucide-react";
+
+const CITIES = [
+  "Laayoune",
+  "Dakhla",
+  "Es-Semara",
+  "Boujdour",
+  "Tarfaya",
+  "Tan-Tan",
+];
 
 type DestinationInputProps = {
-  value: string
-  onChange: (value: string) => void
-  id?: string
-  name?: string
-  placeholder?: string
-  className?: string
-  disabled?: boolean
-}
+  value: string;
+  onChange: (city: string) => void;
+};
 
 export default function DestinationInput({
   value,
   onChange,
-  id = "destination",
-  name = "destination",
-  placeholder = "Where are you going?",
-  className,
-  disabled = false,
 }: DestinationInputProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // 1. Close dropdown when clicking outside
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  // 2. Handle select option
+  const handleSelect = (city: string) => {
+    onChange(city);
+    setIsOpen(false); // 👈 Y-tsedd hna
+  };
+
   return (
-    <div className={cn("relative min-w-0 flex-1", className)}>
-      <MapPin
-        aria-hidden
-        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
-      />
-      <input
-        id={id}
-        name={name}
-        type="text"
-        value={value}
-        disabled={disabled}
-        placeholder={placeholder}
-        onChange={(event) => onChange(event.target.value)}
-        className="h-11 w-full rounded-lg border border-input bg-background py-2 pr-3 pl-10 text-sm text-foreground shadow-xs outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50"
-      />
+    <div ref={containerRef} className="relative w-full">
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        className="flex w-full flex-col items-start px-4 py-2 text-left"
+      >
+        <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+          DESTINATION
+        </span>
+        <span className="text-sm font-semibold text-gray-800">
+          {value || "Choose destination"}
+        </span>
+      </button>
+
+      {/* Dropdown List */}
+     {isOpen && (
+  <div
+    className="
+      absolute
+      left-0
+      top-full
+      z-50
+      mt-3
+      w-[320px]
+      overflow-hidden
+      rounded-[26px]
+      border
+      border-[#ECE7DE]
+      bg-white
+      shadow-[0_25px_70px_rgba(0,0,0,.15)]
+      animate-in
+      fade-in
+      zoom-in-95
+      duration-200
+    "
+  >
+    <div className="max-h-[320px] overflow-y-auto p-2">
+
+      {CITIES.map((city) => (
+
+        <button
+          key={city}
+          type="button"
+          onClick={() => handleSelect(city)}
+          className="
+            flex
+            w-full
+            items-center
+            gap-4
+            rounded-2xl
+            px-4
+            py-3
+            transition-all
+            duration-200
+            hover:bg-[#F8F4EE]
+            hover:translate-x-1
+          "
+        >
+
+          <div
+            className="
+              flex
+              h-11
+              w-11
+              items-center
+              justify-center
+              rounded-2xl
+              bg-[#F8F2EA]
+            "
+          >
+            <MapPin
+              size={18}
+              className="text-[#C9956B]"
+            />
+          </div>
+
+          <div className="flex flex-col text-left">
+
+            <span className="font-semibold text-gray-900">
+              {city}
+            </span>
+
+            <span className="text-xs text-gray-500">
+              Southern Morocco
+            </span>
+
+          </div>
+
+        </button>
+
+      ))}
+
     </div>
-  )
+  </div>
+)}
+      
+    </div>
+  );
 }

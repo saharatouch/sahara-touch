@@ -3,6 +3,8 @@
 import { useState } from "react";
 import type { ListingFormData } from "../types";
 
+const TOTAL_STEPS = 8;
+
 export function useListingForm() {
   const [step, setStep] = useState(1);
 
@@ -10,6 +12,7 @@ export function useListingForm() {
     type: "apartment",
     title: "",
     city: "",
+    address: "",
     description: "",
     price: 0,
   });
@@ -22,7 +25,7 @@ export function useListingForm() {
   }
 
   function nextStep() {
-    setStep((prev) => prev + 1);
+    setStep((prev) => Math.min(prev + 1, TOTAL_STEPS));
   }
 
   function previousStep() {
@@ -31,6 +34,7 @@ export function useListingForm() {
 
   return {
     step,
+    totalSteps: TOTAL_STEPS,
     data,
     update,
     nextStep,

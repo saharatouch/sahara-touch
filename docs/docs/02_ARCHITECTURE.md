@@ -1,53 +1,30 @@
-# System Architecture
+# Sahara Touch Architecture
 
-Project: Sahara Touch
+Version
 
-Version: 2.0
+0.3
 
 ---
 
 # Overview
 
-Sahara Touch follows a modular and scalable architecture.
+Sahara Touch follows a feature-oriented architecture built with Next.js App Router.
 
-The platform is organized around one central engine:
+Goals:
 
-Listing Engine
-
-Every service extends the Listing Engine.
-
-This avoids duplicated code and simplifies maintenance.
-
----
-
-# High Level Architecture
-
-```
-                 Users
-                   │
-                   ▼
-          Next.js Frontend
-                   │
-      ┌────────────┴────────────┐
-      ▼                         ▼
- Supabase Auth           Supabase Database
-      │                         │
-      └────────────┬────────────┘
-                   ▼
-             Business Logic
-                   │
-      ┌──────┬──────┬──────┬──────┐
-      ▼      ▼      ▼      ▼
- Listings Booking Community Dashboard
-```
+- Scalability
+- Reusability
+- Clean code
+- Separation of concerns
+- Server-first architecture
 
 ---
 
-# Frontend
+# Tech Stack
 
 Framework
 
-Next.js App Router
+Next.js 16
 
 Language
 
@@ -57,73 +34,22 @@ Styling
 
 Tailwind CSS
 
-Components
-
-Reusable Components
-
-Responsive Design
-
-Server Components by default
-
-Client Components only when necessary.
-
----
-
-# Backend
+Database
 
 Supabase
 
-Authentication
+Deployment
 
-Database
+Vercel
 
-Storage
+Icons
 
-Row Level Security
-
-Realtime (future)
-
-Edge Functions (future)
+Lucide React
 
 ---
 
-# Database Design
+# Root Structure
 
-Central Table
-
-listings
-
-Specific Tables
-
-apartments
-
-cars
-
-camps
-
-events
-
-tours
-
-transfers
-
-Relations
-
-listing.id
-
-↓
-
-specific_table.listing_id
-
-Every service extends listings.
-
-Never duplicate common data.
-
----
-
-# Folder Structure
-
-```
 src/
 
 app/
@@ -134,243 +60,448 @@ lib/
 
 types/
 
+actions/
+
 hooks/
 
-contexts/
+constants/
+
+data/
 
 styles/
-```
+
+docs/
+
+---
+
+# App Router
+
+src/app
+
+Contains:
+
+Pages
+
+Layouts
+
+Loading
+
+Error
+
+Dynamic Routes
+
+Example
+
+app/
+
+search/
+
+apartments/
+
+cars/
+
+events/
+
+partner/
+
+login/
+
+register/
 
 ---
 
 # Components
 
-Reusable First
+src/components
 
-Never duplicate UI.
+Organized by feature.
 
-Small independent components.
+Example
+
+components/
+
+apartments/
+
+cars/
+
+listing/
+
+partner/
+
+search/
+
+sections/
+
+shared/
+
+ui/
+
+navigation/
+
+Never place unrelated components together.
+
+---
+
+# Shared Components
+
+components/shared
+
+Contains:
+
+STContainer
+
+STLogo
+
+Future:
+
+SectionTitle
+
+EmptySection
+
+Divider
+
+PageWrapper
+
+---
+
+# UI Components
+
+components/ui
+
+Reusable UI only.
 
 Examples
 
 Button
 
-Card
-
 Rating
+
+FavoriteButton
+
+ListingImage
 
 Gallery
 
-Badge
+Amenities
 
-Modal
-
-Form
-
-Sidebar
-
-Header
-
-Layout
+Never place business logic here.
 
 ---
 
-# Business Modules
+# Feature Components
 
-Authentication
+Feature folders contain feature-specific components.
 
-Listings
+Example
 
-Booking
+components/apartments
 
-Favorites
+ApartmentCard
 
-Reviews
+ApartmentGrid
 
-Community
+components/cars
 
-Search
+CarCard
 
-Notifications
+CarGrid
 
-Partner Dashboard
+components/search
 
-Admin Dashboard
+SearchBar
 
-Payments
+DestinationInput
 
-Analytics
+ServiceSelector
 
----
-
-# Listings Engine
-
-Listing is the core entity.
-
-Each Listing contains:
-
-Title
-
-City
-
-Description
-
-Price
-
-Cover Image
-
-Rating
-
-Status
-
-Partner
-
-Specific data belongs to service tables.
+SearchResults
 
 ---
 
-# Booking Engine
+# Sections
 
-Booking belongs to one Listing.
+components/sections
 
-Booking belongs to one User.
+Landing page sections only.
 
-Partner receives booking.
+Hero
 
-Partner accepts or rejects.
+Categories
 
-Booking status updates automatically.
+Featured
 
----
+WhyUs
 
-# Community Engine
+Testimonials
 
-Users can:
+Stats
 
-Create Posts
+CTA
 
-Upload Images
-
-Write Reviews
-
-Like
-
-Comment
-
-Share Experiences
-
-Community is independent from bookings.
+Footer
 
 ---
 
-# Search Engine
+# Lib
 
-Global search.
+src/lib
 
-Filters by:
+Contains
 
-City
+Business logic
 
-Type
-
-Price
-
-Rating
-
-Availability
-
-Future
-
-AI Search
-
-Nearby Search
-
-Map Search
-
----
-
-# Security
-
-Supabase Authentication
-
-RLS Policies
-
-Protected Partner Routes
-
-Protected Admin Routes
-
-Validation on both client and server.
-
----
-
-# Deployment
-
-Frontend
-
-Vercel
-
-Backend
+Helpers
 
 Supabase
 
-Storage
+Queries
 
-Supabase Storage
+Adapters
 
----
+Search
 
-# Design Principles
+Routes
 
-Modular
-
-Scalable
-
-Reusable
-
-Maintainable
-
-Responsive
-
-Fast
-
-Simple
+Never put UI inside lib.
 
 ---
 
-# Coding Standards
+# Types
 
-TypeScript only.
+src/types
 
-No duplicated logic.
+Every entity owns its type.
 
-Feature-based organization.
+Apartment
 
-Clean imports.
+Car
 
-Meaningful naming.
+Camp
 
-Reusable components.
+Booking
 
-Server Actions when appropriate.
+Transfer
 
-Never break existing modules.
+Tour
+
+Listing
+
+Database
+
+---
+
+# Data
+
+src/data
+
+Mock data only.
+
+Production data comes from Supabase.
+
+---
+
+# Actions
+
+src/actions
+
+Server Actions only.
+
+Authentication
+
+Bookings
+
+Listings
+
+Never render UI here.
+
+---
+
+# Hooks
+
+src/hooks
+
+Reusable React Hooks.
+
+Example
+
+useAuth
+
+Future
+
+useSearch
+
+useWishlist
+
+useBooking
+
+---
+
+# Feature Flow
+
+UI
+
+↓
+
+Components
+
+↓
+
+Lib
+
+↓
+
+Supabase
+
+↓
+
+Database
+
+Never bypass this flow.
+
+---
+
+# Import Rules
+
+Allowed
+
+components → ui
+
+components → shared
+
+components → lib
+
+pages → components
+
+pages → lib
+
+Forbidden
+
+ui → pages
+
+lib → ui
+
+types → components
+
+actions → ui
+
+---
+
+# Naming Convention
+
+Component
+
+PascalCase
+
+ApartmentCard.tsx
+
+Function
+
+camelCase
+
+getApartments()
+
+Variable
+
+camelCase
+
+currentUser
+
+Constant
+
+UPPER_CASE
+
+DEFAULT_SEARCH_SERVICE
+
+---
+
+# Server Components
+
+Default.
+
+Use Client Components only when:
+
+State
+
+Effects
+
+Browser APIs
+
+Event handlers
+
+are required.
+
+---
+
+# Reusable Components
+
+Always reuse.
+
+Never duplicate:
+
+ApartmentCard
+
+ListingImage
+
+FavoriteButton
+
+Rating
+
+SearchBar
+
+Navbar
+
+Footer
+
+STContainer
+
+---
+
+# Performance Rules
+
+Server Components first.
+
+Lazy load when needed.
+
+Optimize images.
+
+Keep bundle small.
+
+Avoid duplicated logic.
 
 ---
 
 # Future Architecture
 
-Mobile App
+Authentication
 
-API
+Wishlist
 
-AI Assistant
-
-Payments
+Messaging
 
 Notifications
 
-Offline Support
+Payments
 
-Multi-language
+Admin
 
-International Expansion
+Analytics
+
+will follow the same architecture.
+
+---
+
+# AI Rules
+
+Before creating any file:
+
+1. Search existing components.
+
+2. Reuse before creating.
+
+3. Respect folder structure.
+
+4. Never rename folders.
+
+5. Never duplicate business logic.
+
+6. Keep architecture consistent.

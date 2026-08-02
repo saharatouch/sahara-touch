@@ -10,18 +10,35 @@ export default function Rating({
   reviews,
 }: RatingProps) {
   return (
-    <div className="flex items-center gap-2">
+    <div
+      className="
+        inline-flex
+        items-center
+        gap-2
+        rounded-full
+        border
+        border-[#ECE7DE]
+        bg-[#FCFAF7]
+        px-3
+        py-1.5
+      "
+    >
       <Star
-        className="h-4 w-4 fill-yellow-400 text-yellow-400"
+        size={15}
+        className="
+          fill-[#C9956B]
+          text-[#C9956B]
+        "
       />
 
-      <span className="font-medium">
+      <span className="text-sm font-semibold text-gray-900">
         {rating.toFixed(1)}
       </span>
 
-      <span className="text-sm text-muted-foreground">
-        ({reviews} reviews)
+      <span className="text-sm text-gray-400">
+        ({reviews})
       </span>
+
     </div>
   );
 }

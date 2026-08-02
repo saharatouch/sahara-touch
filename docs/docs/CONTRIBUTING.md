@@ -1,223 +1,399 @@
-# AI PROMPTS
+# Sahara Touch Component Map
 
-This file contains the official prompts used to generate code for Sahara Touch.
+Version
 
-Every AI assistant must follow the project documentation before generating code.
-
-Read first:
-
-00_MASTER_CONTEXT.md
-
-01_PRD.md
-
-02_ARCHITECTURE.md
-
-03_DATABASE.md
-
-04_UI_GUIDELINES.md
-
-05_AI_RULES.md
+0.3
 
 ---
 
-# GENERAL PROMPT
+# Purpose
 
-You are the Senior Full Stack Engineer of Sahara Touch.
+This document tells every AI exactly where each component lives.
 
-Read the project documentation before writing code.
+Before creating a component:
 
-Follow every architecture rule.
-
-Do not duplicate code.
-
-Reuse existing components.
-
-Use TypeScript.
-
-Use TailwindCSS.
-
-Use Next.js App Router.
-
-Use Supabase.
-
-Keep components reusable.
-
-Never break existing modules.
-
-Generate production-ready code.
+1. Search here.
+2. Reuse existing components.
+3. Never duplicate.
 
 ---
 
-# BUILD FEATURE
+# Home Sections
 
-Build the complete feature.
+src/components/sections/
 
-Generate:
+Hero.tsx
 
-Types
+Categories.tsx
 
-Database changes
+Featured.tsx
 
-Lib functions
+WhyUs.tsx
 
-Actions
+Testimonials.tsx
 
-Components
+Stats.tsx
 
-Pages
-
-Validation
-
-Responsive UI
-
-Error handling
-
-Loading states
-
-Empty states
+CTA.tsx
 
 ---
 
-# BUILD CRUD
+# Navigation
 
-Build a complete CRUD module.
+src/components/navigation/
 
-Include:
+Navbar.tsx
 
-Create
-
-Read
-
-Update
-
-Delete
-
-Validation
-
-Loading
-
-Errors
-
-Responsive
+AuthButtons.tsx
 
 ---
 
-# BUILD DASHBOARD
+# Layout
 
-Build a complete dashboard.
+src/components/layout/
 
-Include:
-
-Sidebar
-
-Header
-
-Cards
-
-Statistics
-
-Navigation
-
-Responsive Layout
+Footer.tsx
 
 ---
 
-# BUILD BOOKING SYSTEM
+# Shared Components
 
-Generate a complete booking engine.
+src/components/shared/
 
-Include:
+STContainer.tsx
 
-Booking creation
-
-Booking status
-
-Partner management
-
-User bookings
-
-Validation
-
-RLS compatibility
+STLogo.tsx
 
 ---
 
-# BUILD COMMUNITY
+# UI Components
 
-Generate a complete community module.
+src/components/ui/
 
-Include:
+ListingImage.tsx
 
-Posts
+FavoriteButton.tsx
 
-Images
+Rating.tsx
 
-Likes
+ImageGallery.tsx
 
-Comments
+Amenities.tsx
 
-Reports
-
-Pagination
-
-Responsive UI
+button.tsx
 
 ---
 
-# BUILD SEARCH
+# Search Components
 
-Generate a complete search engine.
+src/components/search/
 
-Include:
+SearchBar.tsx
 
-Search
+DestinationInput.tsx
 
-Filters
+ServiceSelector.tsx
 
-Sorting
+SearchResults.tsx
 
-Pagination
-
-Server Components
-
-Responsive UI
+SearchDropdown.tsx
 
 ---
 
-# BUILD ADMIN PANEL
+# Apartment Components
 
-Generate an Admin Dashboard.
+src/components/apartments/
 
-Include:
+ApartmentCard.tsx
 
-Users
-
-Partners
-
-Listings
-
-Bookings
-
-Reports
-
-Analytics
-
-Settings
+ApartmentGrid.tsx
 
 ---
 
-# CODE QUALITY
+# Car Components
 
-Always produce production-ready code.
+src/components/cars/
 
-Never generate placeholder architecture.
+CarCard.tsx
 
-Follow the existing project.
+CarGrid.tsx
 
-Never invent database fields.
+---
 
-Never duplicate business logic.
+# Camp Components
 
-Prefer reusable components.
+src/components/camps/
 
-Split files when necessary.
+CampCard.tsx
+
+---
+
+# Tour Components
+
+src/components/tours/
+
+TourCard.tsx
+
+TourGrid.tsx
+
+---
+
+# Transfer Components
+
+src/components/transfers/
+
+TransferCard.tsx
+
+TransferGrid.tsx
+
+---
+
+# Event Components
+
+src/components/events/
+
+EventCard.tsx
+
+---
+
+# Featured
+
+src/components/home/
+
+FeaturedCard.tsx
+
+---
+
+# Listing Components
+
+src/components/listing/
+
+Amenities.tsx
+
+BookingCard.tsx
+
+ListingBadge.tsx
+
+ListingCard.tsx
+
+ListingFeatures.tsx
+
+ListingGallery.tsx
+
+ListingGrid.tsx
+
+ListingHero.tsx
+
+ListingInfo.tsx
+
+MapSection.tsx
+
+Reviews.tsx
+
+SimilarListings.tsx
+
+---
+
+# Generic Listing Components
+
+src/components/listings/
+
+ListingCard.tsx
+
+ListingGrid.tsx
+
+ListingDetailsLayout.tsx
+
+---
+
+# Booking Components
+
+src/components/booking/
+
+BookingForm.tsx
+
+BookingCard.tsx
+
+BookingSummary.tsx
+
+BookingStatus.tsx
+
+---
+
+# Partner Components
+
+src/components/partner/
+
+PartnerHeader.tsx
+
+PartnerSidebar.tsx
+
+PartnerStats.tsx
+
+PartnerQuickActions.tsx
+
+PartnerRecentActivity.tsx
+
+PartnerMobileNavigation.tsx
+
+PartnerPlaceholder.tsx
+
+partner-navigation.ts
+
+---
+
+# Partner Forms
+
+src/components/partner/forms/
+
+ApartmentForm.tsx
+
+CampForm.tsx
+
+CarForm.tsx
+
+EventForm.tsx
+
+TransportForm.tsx
+
+ChooseListingType.tsx
+
+---
+
+# Partner Listing Components
+
+src/components/partner/listing/
+
+ListingForm.tsx
+
+ListingTable.tsx
+
+ListingDetails.tsx
+
+ListingImages.tsx
+
+ListingLocation.tsx
+
+ListingPricing.tsx
+
+DeleteListingDialog.tsx
+
+ProgressSteps.tsx
+
+types.tsx
+
+---
+
+# Partner Gallery
+
+src/components/partner/listing/gallery/
+
+GalleryDropzone.tsx
+
+GalleryGrid.tsx
+
+GalleryImage.tsx
+
+GalleryToolbar.tsx
+
+ImageUploader.tsx
+
+gallery.types.ts
+
+---
+
+# Partner Listing Hooks
+
+src/components/partner/listing/hooks/
+
+useListingForm.tsx
+
+---
+
+# Partner Listing Steps
+
+src/components/partner/listing/steps/
+
+StepService.tsx
+
+StepBasicInfo.tsx
+
+StepGallery.tsx
+
+StepLocation.tsx
+
+StepAmenities.tsx
+
+StepPricing.tsx
+
+StepAvailability.tsx
+
+StepPreview.tsx
+
+---
+
+# Common Components
+
+src/components/common/
+
+Badge.tsx
+
+Button.tsx
+
+Card.tsx
+
+Checkbox.tsx
+
+Dialog.tsx
+
+EmptyState.tsx
+
+Input.tsx
+
+Loader.tsx
+
+Modal.tsx
+
+PageHeader.tsx
+
+Section.tsx
+
+Select.tsx
+
+Skeleton.tsx
+
+StatCard.tsx
+
+Switch.tsx
+
+Textarea.tsx
+
+---
+
+# Rules
+
+Never create another:
+
+SearchBar
+
+ApartmentCard
+
+CarCard
+
+ListingImage
+
+FavoriteButton
+
+Rating
+
+Navbar
+
+Footer
+
+STContainer
+
+STLogo
+
+unless explicitly requested.
+
+Always reuse existing components first.

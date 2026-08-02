@@ -1,56 +1,106 @@
-# Database Documentation
+# Sahara Touch Database
 
-Project: Sahara Touch
+Version
 
-Database: PostgreSQL (Supabase)
+0.3
 
----
+Database
 
-# Philosophy
-
-The database is centered around one core entity:
-
-Listing
-
-Every tourism service extends Listing instead of duplicating common data.
-
-This architecture keeps the project scalable and maintainable.
+Supabase PostgreSQL
 
 ---
 
-# Core Tables
+# Overview
+
+Supabase is the single source of truth for all production data.
+
+Never store production data inside JSON files.
+
+JSON files are development mock data only.
+
+---
+
+# Main Tables
 
 profiles
 
-Stores user information.
+apartments
 
-Fields
+cars
+
+camps
+
+tours
+
+events
+
+transfers
+
+bookings
+
+reviews
+
+favorites
+
+availability
+
+images
+
+notifications
+
+partner_requests
+
+---
+
+# profiles
+
+Purpose
+
+Store every authenticated user.
+
+Columns
 
 id
 
 full_name
 
-avatar_url
+email
 
 phone
 
+avatar
+
 role
+
+city
+
+country
 
 created_at
 
+updated_at
+
+Roles
+
+customer
+
+partner
+
+admin
+
 ---
 
-listings
+# apartments
 
-Central table for every service.
+Purpose
 
-Fields
+Luxury stays.
+
+Columns
 
 id
 
-owner_id
-
-type
+partner_id
 
 title
 
@@ -62,17 +112,25 @@ city
 
 address
 
+latitude
+
+longitude
+
 price
 
-image_cover
+bedrooms
+
+bathrooms
+
+guests
 
 rating
 
 reviews_count
 
-featured
+image_url
 
-published
+status
 
 created_at
 
@@ -80,37 +138,169 @@ updated_at
 
 ---
 
-Service Tables
+# cars
 
-Each service references listing_id.
+Purpose
 
-apartments
+Rental vehicles.
 
-cars
+Columns
 
-camps
+id
 
-events
+partner_id
 
-tours
+brand
 
-transfers
+model
+
+year
+
+transmission
+
+fuel
+
+price
+
+city
+
+rating
+
+image_url
+
+status
 
 ---
 
-bookings
+# camps
 
-Stores reservations.
+Purpose
 
-Fields
+Desert camps.
+
+Columns
+
+id
+
+partner_id
+
+title
+
+city
+
+description
+
+price
+
+rating
+
+image_url
+
+status
+
+---
+
+# tours
+
+Purpose
+
+Tours & Experiences.
+
+Columns
+
+id
+
+partner_id
+
+title
+
+description
+
+city
+
+duration
+
+price
+
+rating
+
+image_url
+
+status
+
+---
+
+# events
+
+Purpose
+
+Local events.
+
+Columns
+
+id
+
+partner_id
+
+title
+
+description
+
+city
+
+date
+
+price
+
+image_url
+
+status
+
+---
+
+# transfers
+
+Purpose
+
+Airport transfers.
+
+Columns
+
+id
+
+partner_id
+
+title
+
+pickup
+
+destination
+
+vehicle
+
+price
+
+status
+
+---
+
+# bookings
+
+Purpose
+
+Reservations.
+
+Columns
 
 id
 
 listing_id
 
-user_id
+listing_type
 
-status
+customer_id
+
+partner_id
 
 check_in
 
@@ -120,33 +310,35 @@ guests
 
 total_price
 
-created_at
-
----
-
-favorites
-
-Stores saved listings.
-
-id
-
-user_id
-
-listing_id
+status
 
 created_at
 
+Booking Status
+
+pending
+
+confirmed
+
+cancelled
+
+completed
+
 ---
 
-reviews
+# reviews
 
-Stores reviews.
+Purpose
+
+Customer reviews.
+
+Columns
 
 id
 
 listing_id
 
-user_id
+customer_id
 
 rating
 
@@ -156,55 +348,71 @@ created_at
 
 ---
 
-posts
+# favorites
 
-Community posts.
+Purpose
+
+Wishlist.
+
+Columns
 
 id
 
 user_id
 
-caption
+listing_id
+
+listing_type
 
 created_at
 
 ---
 
-post_images
+# availability
+
+Purpose
+
+Blocked dates.
+
+Columns
 
 id
 
-post_id
+listing_id
+
+date
+
+status
+
+---
+
+# images
+
+Purpose
+
+Listing galleries.
+
+Columns
+
+id
+
+listing_id
 
 image_url
 
----
-
-comments
-
-id
-
-post_id
-
-user_id
-
-content
+position
 
 created_at
 
 ---
 
-likes
+# notifications
 
-id
+Purpose
 
-post_id
+System notifications.
 
-user_id
-
----
-
-notifications
+Columns
 
 id
 
@@ -212,7 +420,7 @@ user_id
 
 title
 
-body
+message
 
 read
 
@@ -220,25 +428,23 @@ created_at
 
 ---
 
-Future Tables
+# partner_requests
 
-payments
+Purpose
 
-messages
+Partner applications.
 
-partner_requests
+Columns
 
-analytics
+id
 
-reports
+user_id
 
-coupons
+status
 
-subscriptions
+documents
 
-support_tickets
-
-activity_logs
+created_at
 
 ---
 
@@ -246,9 +452,17 @@ activity_logs
 
 avatars
 
-listing-images
+apartments
 
-community
+cars
+
+camps
+
+tours
+
+events
+
+transfers
 
 documents
 
@@ -260,7 +474,7 @@ profiles
 
 ↓
 
-listings
+apartments
 
 ↓
 
@@ -270,78 +484,108 @@ bookings
 
 reviews
 
-↓
-
 favorites
 
-Community
+images
 
-↓
+availability
 
-posts
+---
 
-↓
+# Authentication
 
-comments
+Supabase Auth
 
-↓
+Email
 
-likes
+Google
+
+Apple (Future)
+
+Facebook (Future)
 
 ---
 
 # Security
 
-Every user owns their profile.
+Row Level Security
 
-Partners manage only their listings.
+Enabled
 
-Users manage only their bookings.
+Policies
 
-Admins have full access.
+Customer
 
-RLS enabled on every table.
+Partner
 
----
-
-# Naming Convention
-
-snake_case
-
-UUID primary keys
-
-created_at
-
-updated_at
-
-Foreign Keys end with _id
-
-Boolean starts with is_ or has_ when appropriate.
+Admin
 
 ---
 
 # Indexes
 
+id
+
+partner_id
+
+customer_id
+
 listing_id
-
-user_id
-
-owner_id
 
 city
 
-type
+slug
 
-created_at
+status
 
 ---
 
-# Future Improvements
+# Future Tables
 
-Full Text Search
+payments
 
-GIS Locations
+transactions
 
-Realtime Notifications
+coupons
 
-AI Recommendations
+messages
+
+chat_rooms
+
+analytics
+
+reports
+
+activity_logs
+
+audit_logs
+
+referrals
+
+---
+
+# Development Rules
+
+Never query Supabase directly from UI components.
+
+Always use:
+
+src/lib/
+
+or
+
+src/actions/
+
+for database operations.
+
+---
+
+# AI Rules
+
+Never rename tables.
+
+Never invent columns.
+
+Always use existing schema.
+
+Create migrations instead of modifying production tables manually.

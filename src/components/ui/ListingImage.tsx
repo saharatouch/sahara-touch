@@ -7,9 +7,8 @@ type ListingImageProps = {
   sizes?: string;
   priority?: boolean;
 };
-
 const PLACEHOLDER =
-  "https://placehold.co/800x600/FBF7F2/C9A96E?text=Sahara+Touch";
+  "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1600&q=80";
 
 /**
  * Optimized image wrapper that gracefully falls back to a placeholder

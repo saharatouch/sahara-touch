@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { User } from "@supabase/supabase-js";
 
 import { supabase } from "@/lib/supabase";
@@ -40,44 +40,88 @@ export default function AuthButtons() {
   if (!user) {
     return (
       <div className="flex items-center gap-2">
+
         <Link href="/login">
-          <Button size="sm" variant="outline">
+          <Button
+            variant="ghost"
+            className="
+              h-10
+              rounded-full
+              px-5
+              text-[13px]
+              font-medium
+              text-gray-700
+              hover:bg-[#F7F4EF]
+            "
+          >
             Login
           </Button>
         </Link>
 
         <Link href="/register">
-          <Button size="sm">
+          <Button
+            className="
+              h-10
+              rounded-full
+              bg-[#1F1F1F]
+              px-5
+              text-[13px]
+              font-semibold
+              text-white
+              transition
+              hover:bg-black
+            "
+          >
             Register
           </Button>
         </Link>
+
       </div>
     );
   }
 
   return (
     <div className="flex items-center gap-2">
+
       <Link href="/favorites">
-        <Button size="sm" variant="ghost">
-          ❤️ Favorites
+        <Button
+          variant="ghost"
+          className="h-10 rounded-full px-4"
+        >
+          Favorites
         </Button>
       </Link>
 
       <Link href="/bookings">
-        <Button size="sm" variant="ghost">
-          📅 Bookings
+        <Button
+          variant="ghost"
+          className="h-10 rounded-full px-4"
+        >
+          Bookings
         </Button>
       </Link>
 
       <Link href="/account">
-        <Button size="sm" variant="ghost">
-          👤 Account
+        <Button
+          variant="ghost"
+          className="h-10 rounded-full px-4"
+        >
+          Account
         </Button>
       </Link>
 
-      <Button size="sm" onClick={handleLogout}>
+      <Button
+        onClick={handleLogout}
+        className="
+          h-10
+          rounded-full
+          bg-[#1F1F1F]
+          px-5
+        "
+      >
         Logout
       </Button>
+
     </div>
   );
 }

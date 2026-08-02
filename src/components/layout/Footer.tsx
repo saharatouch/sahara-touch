@@ -1,72 +1,164 @@
 import Link from "next/link";
-import STContainer from "@/components/shared/STContainer";
 import STLogo from "@/components/shared/STLogo";
 
-const footerLinks = [
+const company = [
   {
-    title: "Services",
-    links: [
-      { label: "Apartments", href: "/apartments" },
-      { label: "Cars", href: "/cars" },
-      { label: "Camps", href: "/camps" },
-      { label: "Events", href: "/events" },
-      { label: "Transport", href: "/transport" },
-    ],
+    title: "About",
+    href: "/about",
   },
   {
-    title: "Company",
-    links: [
-      { label: "About", href: "#" },
-      { label: "Contact", href: "#" },
-      { label: "Careers", href: "#" },
-    ],
+    title: "Contact",
+    href: "/contact",
   },
   {
-    title: "Support",
-    links: [
-      { label: "Help Center", href: "#" },
-      { label: "Terms", href: "#" },
-      { label: "Privacy", href: "#" },
-    ],
+    title: "Partners",
+    href: "/partner",
+  },
+  {
+    title: "Careers",
+    href: "/careers",
+  },
+];
+
+const services = [
+  {
+    title: "Luxury Stays",
+    href: "/apartments",
+  },
+  {
+    title: "Cars",
+    href: "/cars",
+  },
+  {
+    title: "Experiences",
+    href: "/experiences",
+  },
+  {
+    title: "Transfers",
+    href: "/transport",
+  },
+];
+
+const legal = [
+  {
+    title: "Privacy Policy",
+    href: "/privacy",
+  },
+  {
+    title: "Terms of Service",
+    href: "/terms",
   },
 ];
 
 export default function Footer() {
   return (
-    <footer className="border-t bg-white">
-      <STContainer className="py-14">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="border-t border-[#ECE4D8] bg-[#111111] text-white">
+
+      <div className="mx-auto max-w-7xl px-6 py-20">
+
+        <div className="grid gap-16 lg:grid-cols-4">
+
           <div>
-            <STLogo className="text-xl" />
-            <p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">
-              The reference tourism platform for Southern Morocco. Discover,
-              book, and share authentic local experiences.
+
+            <STLogo />
+
+            <p className="mt-6 max-w-sm leading-8 text-gray-400">
+              Sahara Touch is the premium platform for
+              discovering luxury stays, premium cars,
+              unforgettable experiences and exclusive
+              travel services across Southern Morocco.
             </p>
+
           </div>
 
-          {footerLinks.map((section) => (
-            <div key={section.title}>
-              <h3 className="text-sm font-semibold">{section.title}</h3>
-              <ul className="mt-3 space-y-2.5">
-                {section.links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          <div>
+
+            <h3 className="mb-6 text-lg font-bold">
+              Company
+            </h3>
+
+            <div className="flex flex-col gap-4">
+
+              {company.map((item) => (
+
+                <Link
+                  key={item.title}
+                  href={item.href}
+                  className="text-gray-400 transition hover:text-white"
+                >
+                  {item.title}
+                </Link>
+
+              ))}
+
             </div>
-          ))}
+
+          </div>
+
+          <div>
+
+            <h3 className="mb-6 text-lg font-bold">
+              Services
+            </h3>
+
+            <div className="flex flex-col gap-4">
+
+              {services.map((item) => (
+
+                <Link
+                  key={item.title}
+                  href={item.href}
+                  className="text-gray-400 transition hover:text-white"
+                >
+                  {item.title}
+                </Link>
+
+              ))}
+
+            </div>
+
+          </div>
+
+          <div>
+
+            <h3 className="mb-6 text-lg font-bold">
+              Legal
+            </h3>
+
+            <div className="flex flex-col gap-4">
+
+              {legal.map((item) => (
+
+                <Link
+                  key={item.title}
+                  href={item.href}
+                  className="text-gray-400 transition hover:text-white"
+                >
+                  {item.title}
+                </Link>
+
+              ))}
+
+            </div>
+
+          </div>
+
         </div>
 
-        <div className="mt-12 border-t pt-8 text-center text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} Sahara Touch. All rights reserved.
+        <div className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-gray-500 md:flex-row">
+
+          <p>
+            © 2026 Sahara Touch. All rights reserved.
+          </p>
+
+          <p>
+            Crafted with ❤️ in Morocco
+          </p>
+
         </div>
-      </STContainer>
+
+      </div>
+
     </footer>
   );
 }

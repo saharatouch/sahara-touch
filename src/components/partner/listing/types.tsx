@@ -4,6 +4,7 @@ export interface ListingFormData {
   type: ListingType;
   title: string;
   city: string;
+  address: string;
   description: string;
   price: number;
 }

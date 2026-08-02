@@ -1,223 +1,333 @@
-# AI PROMPTS
+# Sahara Touch AI Prompts
 
-This file contains the official prompts used to generate code for Sahara Touch.
+Version
 
-Every AI assistant must follow the project documentation before generating code.
+0.3
 
-Read first:
+---
+
+# Purpose
+
+This file contains reusable prompts that any AI can use to continue developing Sahara Touch while respecting the existing architecture.
+
+Always read:
 
 00_MASTER_CONTEXT.md
 
-01_PRD.md
-
 02_ARCHITECTURE.md
-
-03_DATABASE.md
 
 04_UI_GUIDELINES.md
 
 05_AI_RULES.md
 
+before executing any prompt.
+
 ---
 
-# GENERAL PROMPT
+# Prompt 1
 
-You are the Senior Full Stack Engineer of Sahara Touch.
+Continue Development
 
-Read the project documentation before writing code.
+You are the lead software engineer for Sahara Touch.
 
-Follow every architecture rule.
+Read the documentation first.
 
-Do not duplicate code.
+Respect the architecture.
 
-Reuse existing components.
+Respect the UI guidelines.
+
+Never duplicate components.
+
+Reuse everything that already exists.
+
+Generate production-ready code only.
+
+If a required file is missing, request only that file.
+
+---
+
+# Prompt 2
+
+Improve Existing Component
+
+Improve the provided component without changing its API.
+
+Do not break imports.
+
+Do not rename files.
+
+Keep the existing logic.
+
+Improve only:
+
+Performance
+
+Accessibility
+
+Animations
+
+UI
+
+Code Quality
+
+---
+
+# Prompt 3
+
+Create New Feature
+
+Create a new feature using the Sahara Touch architecture.
+
+Use existing reusable components.
 
 Use TypeScript.
 
-Use TailwindCSS.
+Use Tailwind CSS.
 
-Use Next.js App Router.
+Never create duplicate logic.
 
-Use Supabase.
-
-Keep components reusable.
-
-Never break existing modules.
-
-Generate production-ready code.
+The feature must integrate naturally with the current project.
 
 ---
 
-# BUILD FEATURE
+# Prompt 4
 
-Build the complete feature.
+Create New Page
 
-Generate:
+Create a production-ready page.
 
-Types
-
-Database changes
-
-Lib functions
-
-Actions
-
-Components
-
-Pages
-
-Validation
-
-Responsive UI
-
-Error handling
-
-Loading states
-
-Empty states
-
----
-
-# BUILD CRUD
-
-Build a complete CRUD module.
-
-Include:
-
-Create
-
-Read
-
-Update
-
-Delete
-
-Validation
-
-Loading
-
-Errors
+Requirements:
 
 Responsive
 
----
+Luxury Design
 
-# BUILD DASHBOARD
+SEO Friendly
 
-Build a complete dashboard.
+Reusable Components
 
-Include:
+Server Component when possible
 
-Sidebar
-
-Header
-
-Cards
-
-Statistics
-
-Navigation
-
-Responsive Layout
+Client Component only if required
 
 ---
 
-# BUILD BOOKING SYSTEM
+# Prompt 5
 
-Generate a complete booking engine.
+Fix Bugs
 
-Include:
+Analyze the provided file.
 
-Booking creation
+Find the root cause.
 
-Booking status
+Fix only the bug.
 
-Partner management
+Do not rewrite unrelated code.
 
-User bookings
-
-Validation
-
-RLS compatibility
+Do not introduce breaking changes.
 
 ---
 
-# BUILD COMMUNITY
+# Prompt 6
 
-Generate a complete community module.
+Refactor
 
-Include:
+Refactor the code while preserving behavior.
 
-Posts
+Improve:
 
-Images
+Readability
 
-Likes
+Performance
 
-Comments
+Reusability
 
-Reports
+Typing
 
-Pagination
-
-Responsive UI
+Consistency
 
 ---
 
-# BUILD SEARCH
+# Prompt 7
 
-Generate a complete search engine.
+UI Upgrade
 
-Include:
+Upgrade the UI while respecting:
 
-Search
+Luxury Style
 
-Filters
+Premium Feel
 
-Sorting
+Large Border Radius
 
-Pagination
+Soft Shadows
 
-Server Components
+Elegant Typography
 
-Responsive UI
+Smooth Animations
 
----
-
-# BUILD ADMIN PANEL
-
-Generate an Admin Dashboard.
-
-Include:
-
-Users
-
-Partners
-
-Listings
-
-Bookings
-
-Reports
-
-Analytics
-
-Settings
+Do not redesign the architecture.
 
 ---
 
-# CODE QUALITY
+# Prompt 8
 
-Always produce production-ready code.
+Search Component
 
-Never generate placeholder architecture.
+Improve the search experience.
 
-Follow the existing project.
+Requirements
 
-Never invent database fields.
+Luxury Dropdown
 
-Never duplicate business logic.
+Keyboard Navigation
 
-Prefer reusable components.
+Autocomplete
 
-Split files when necessary.
+Responsive
+
+Accessible
+
+Smooth Animation
+
+---
+
+# Prompt 9
+
+Listing Details
+
+Create a premium listing details page inspired by:
+
+Airbnb Luxe
+
+Booking Premium
+
+Apple
+
+Use existing components whenever possible.
+
+---
+
+# Prompt 10
+
+Partner Dashboard
+
+Build partner dashboard pages.
+
+Requirements
+
+Professional
+
+Minimal
+
+Fast
+
+Scalable
+
+Use reusable dashboard components.
+
+---
+
+# Prompt 11
+
+Database Integration
+
+Connect UI to Supabase.
+
+Never query Supabase directly inside UI.
+
+Use lib/
+
+or
+
+actions/
+
+Keep database logic separated.
+
+---
+
+# Prompt 12
+
+Documentation Update
+
+After completing a feature:
+
+Update
+
+10_CHANGELOG.md
+
+07_FEATURES.md
+
+08_SPRINTS.md
+
+09_BACKLOG.md
+
+if necessary.
+
+---
+
+# Prompt 13
+
+Review Project
+
+Review the entire feature.
+
+Find
+
+Duplicate components
+
+Dead code
+
+Performance issues
+
+Architecture violations
+
+UI inconsistencies
+
+Provide improvements only.
+
+---
+
+# Prompt 14
+
+Generate Component
+
+Generate a reusable component.
+
+Requirements
+
+TypeScript
+
+Tailwind CSS
+
+Reusable
+
+Responsive
+
+Accessible
+
+Production Ready
+
+Never duplicate existing components.
+
+---
+
+# Prompt 15
+
+Continue Previous Session
+
+Continue the Sahara Touch project.
+
+Read all documentation.
+
+Determine the current sprint.
+
+Determine completed work.
+
+Determine remaining work.
+
+Continue exactly where development stopped.
+
+Never restart completed work.
+
+Never regenerate existing code unless improvements are requested.

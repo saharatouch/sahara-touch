@@ -1,267 +1,353 @@
 # Product Requirements Document
 
-Project Name: Sahara Touch
+# Sahara Touch
 
-Version: 2.0
+Version
 
-Status: MVP
+0.3
 
----
+Status
 
-# Product Overview
-
-Sahara Touch is a tourism marketplace focused on Southern Morocco.
-
-The platform centralizes tourism services into one application where travelers can discover, compare, book and share authentic local experiences.
-
-The first launch targets Laayoune before expanding across the southern regions and later throughout Morocco.
+Active Development
 
 ---
 
-# Problem Statement
+# Overview
 
-Tourism services in Southern Morocco are scattered across multiple channels:
+Sahara Touch is a premium travel marketplace dedicated to Southern Morocco.
 
-- Facebook Pages
-- Instagram
-- WhatsApp
-- Personal Contacts
-- Google Maps
-
-Travelers spend significant time searching for reliable providers.
-
-Partners have limited online visibility and lack digital booking tools.
-
-There is currently no unified tourism ecosystem dedicated to Southern Morocco.
+The platform connects travelers with trusted local providers through a modern luxury booking experience.
 
 ---
 
-# Solution
+# Objectives
 
-Create one platform where travelers can:
+Create the best booking platform for Southern Morocco.
 
-• Book apartments
+Provide an elegant user experience.
 
-• Rent cars
+Support verified local businesses.
 
-• Reserve camps
-
-• Discover local events
-
-• Book guided tours
-
-• Reserve airport transfers
-
-• Share travel experiences
-
-• Review services
-
-• Save favorites
-
-Everything inside one application.
-
----
-
-# Target Market
-
-Primary Market
-
-Laayoune
-
-Secondary Market
-
-Southern Morocco
-
-Expansion
-
-Entire Morocco
-
-Future
-
-International tourists visiting Morocco
+Build a scalable marketplace.
 
 ---
 
 # Target Users
 
-## Travelers
+Tourists
 
-Need trusted tourism services.
+Business Travelers
 
-Need quick booking.
+Families
 
-Need authentic local experiences.
+Couples
 
----
+Digital Nomads
 
-## Partners
+Local Residents
 
-Need more customers.
+Travel Agencies
 
-Need online visibility.
-
-Need booking management.
-
-Need analytics.
+Corporate Clients
 
 ---
 
-## Administrators
+# Main Services
 
-Manage platform.
+Luxury Apartments
 
-Verify partners.
+Hotels
 
-Manage listings.
+Rental Cars
 
-Monitor bookings.
+Airport Transfers
 
-Moderate community.
+Desert Camps
+
+Experiences
+
+Tours
+
+Events
 
 ---
 
-# Core Features
+# User Roles
 
-Authentication
+Guest
 
-Listings
+Customer
 
-Search
+Partner
 
-Filters
+Administrator
 
-Booking
+---
 
-Favorites
+# Guest Features
+
+Browse listings
+
+Search services
+
+View listing details
+
+Create account
+
+Login
+
+---
+
+# Customer Features
+
+Book listings
+
+Cancel bookings
+
+Wishlist
 
 Reviews
 
-Community
+Profile
+
+Booking History
 
 Notifications
 
+---
+
+# Partner Features
+
 Partner Dashboard
 
-Admin Dashboard
+Manage Listings
 
-Payments
+Upload Images
+
+Manage Availability
+
+Manage Pricing
+
+View Analytics
+
+Receive Bookings
+
+Manage Profile
+
+---
+
+# Admin Features
+
+Approve Listings
+
+Reject Listings
+
+Manage Users
+
+Manage Partners
+
+Manage Bookings
+
+Manage Categories
+
+Reports
 
 Analytics
 
----
-
-# Services
-
-Apartment
-
-Car Rental
-
-Camp
-
-Tour
-
-Event
-
-Airport Transfer
-
-Future
-
-Hotel
-
-Restaurant
-
-Horse Riding
-
-Camel Tours
-
-Boat Trips
-
-Bike Rental
-
-Quad Tours
-
-Museum Tickets
-
-Travel Packages
+Content Management
 
 ---
 
-# MVP Scope
+# Listing Information
 
-Authentication
+Title
 
-Listings
+Description
 
-Booking
+Images
 
-Partner Dashboard
+Location
 
-Favorites
+Amenities
+
+Price
+
+Availability
 
 Reviews
 
-Community (Basic)
+Rating
 
-Search
+Host
 
-Responsive Design
+Gallery
+
+Map
+
+Policies
 
 ---
 
-# Out Of Scope (Version 1)
+# Booking Flow
 
-Multi-language AI translation
+Search
 
-AI itinerary generator
+↓
 
-Dynamic pricing
+Open Listing
 
-Loyalty program
+↓
 
-Mobile application
+Choose Dates
+
+↓
+
+Booking Summary
+
+↓
+
+Payment
+
+↓
+
+Confirmation
+
+↓
+
+Booking History
+
+---
+
+# Search Flow
+
+Destination
+
+↓
+
+Service
+
+↓
+
+Results
+
+↓
+
+Filters
+
+↓
+
+Listing
+
+---
+
+# Authentication Flow
+
+Register
+
+↓
+
+Email Verification
+
+↓
+
+Login
+
+↓
+
+Dashboard
+
+---
+
+# Future Features
+
+AI Search
+
+Coupons
+
+Referral System
+
+Messaging
+
+Wishlist
+
+Recently Viewed
+
+Smart Recommendations
+
+Dynamic Pricing
+
+Multi-language
+
+Dark Mode
+
+Mobile App
+
+PWA
 
 ---
 
 # Success Metrics
 
-Number of registered users
+Fast Loading
 
-Number of partners
+High Conversion
 
-Number of listings
+Low Bounce Rate
 
-Completed bookings
+Premium User Experience
 
-Monthly active users
+Reusable Components
 
-Partner satisfaction
+Clean Codebase
 
-Average booking value
+SEO Ready
 
----
-
-# Competitive Advantage
-
-Focused only on Southern Morocco.
-
-Local trusted partners.
-
-Community-driven experiences.
-
-Modern booking experience.
-
-Unified tourism ecosystem.
-
-Scalable architecture.
+High Lighthouse Score
 
 ---
 
-# Long-Term Vision
+# Current Development Priority
 
-Become the reference tourism platform for Southern Morocco and later expand to cover the entire Moroccan tourism ecosystem while supporting regional economic development.
+Home
 
----
+Completed
 
-# MVP Goal
+Search
 
-Launch a stable platform in Laayoune with enough features to attract travelers, onboard local partners, validate the business model and prepare for fundraising.
+In Progress
+
+Listing Details
+
+Pending
+
+Cars
+
+Pending
+
+Camps
+
+Pending
+
+Experiences
+
+Pending
+
+Booking
+
+Pending
+
+Authentication
+
+Pending
+
+Partner Dashboard
+
+In Progress
+
+Admin Dashboard
+
+Pending
+
+Deployment
+
+Pending

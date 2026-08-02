@@ -7,19 +7,25 @@ type BookingFormProps = {
   listingId: string;
   listingType: string;
   price: number;
+  initialCheckIn?: string;
+  initialCheckOut?: string;
+  initialGuests?: number;
 };
 
 export default function BookingForm({
   listingId,
   listingType,
   price,
+  initialCheckIn = "",
+  initialCheckOut = "",
+  initialGuests = 1,
 }: BookingFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
-  const [guests, setGuests] = useState(1);
+  const [checkIn, setCheckIn] = useState(initialCheckIn);
+  const [checkOut, setCheckOut] = useState(initialCheckOut);
+  const [guests, setGuests] = useState(initialGuests);
   const [note, setNote] = useState("");
 
   async function handleSubmit(e: React.FormEvent) {

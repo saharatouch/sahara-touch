@@ -1,62 +1,356 @@
-# UI Guidelines
+# Sahara Touch UI Guidelines
 
-Design Style
+Version
 
-Modern
+0.3
+
+---
+
+# Design Philosophy
 
 Luxury
+
+Elegant
 
 Minimal
 
 Premium
 
-Warm
+Timeless
+
+Modern
+
+Calm
+
+Airy
+
+Every page must feel like a premium travel brand.
 
 ---
 
-Primary Color
+# Inspiration
 
-#C9A96E
+Airbnb Luxe
+
+Booking Premium
+
+Apple
+
+Aman Resorts
+
+Stripe
+
+Notion
+
+---
+
+# Design Keywords
+
+Luxury
+
+Soft
+
+Clean
+
+Expensive
+
+Premium
+
+Elegant
+
+Comfortable
+
+Simple
+
+Readable
+
+---
+
+# Color Palette
+
+Primary
+
+#C9956B
+
+Primary Hover
+
+#B8875B
 
 Background
 
-#FBF7F2
+#FAF8F5
+
+Surface
+
+#FFFFFF
 
 Text
 
 #111111
 
+Secondary Text
+
+#6B7280
+
+Border
+
+#ECE7DE
+
+Success
+
+#22C55E
+
+Danger
+
+#EF4444
+
+Warning
+
+#F59E0B
+
 ---
 
-Border Radius
-
-16px
-
-24px
-
----
+# Border Radius
 
 Cards
 
-Soft Shadow
-
-Rounded
-
-Hover Animation
-
----
+32px
 
 Buttons
 
+9999px
+
+Inputs
+
+24px
+
+Dropdowns
+
+26px
+
+Images
+
+32px
+
+Badges
+
+9999px
+
+---
+
+# Shadows
+
+Cards
+
+Soft
+
+Blurred
+
+Luxury
+
+Never use harsh shadows.
+
+Preferred
+
+shadow-[0_20px_60px_rgba(0,0,0,.12)]
+
+---
+
+# Typography
+
+Elegant
+
+Readable
+
+Luxury
+
+Large titles
+
+Comfortable spacing
+
+Avoid tiny text.
+
+---
+
+# Font Sizes
+
+Hero
+
+56px
+
+Section Title
+
+42px
+
+Card Title
+
+24px
+
+Subtitle
+
+18px
+
+Body
+
+16px
+
+Small
+
+14px
+
+Label
+
+12px
+
+---
+
+# Buttons
+
+Rounded Full
+
+Large Padding
+
+Soft Hover
+
+Scale Animation
+
+Example
+
+Primary
+
+Gold
+
+Secondary
+
+White
+
+Ghost
+
+Transparent
+
+---
+
+# Cards
+
+White Background
+
+Rounded 32px
+
+Soft Border
+
+Luxury Shadow
+
+Hover Lift
+
+Scale Images
+
+Smooth Animation
+
+---
+
+# Icons
+
+Lucide React Only
+
+Size
+
+18
+
+20
+
+24
+
+28
+
+32
+
+Primary Color
+
+#C9956B
+
+Never mix icon libraries.
+
+---
+
+# Images
+
+Always high quality.
+
+Rounded corners.
+
+Object Cover.
+
+Scale on hover.
+
+Never stretch.
+
+---
+
+# Search
+
+Luxury dropdowns
+
+Large inputs
+
 Rounded
 
-Bold
+Elegant spacing
+
+Premium shadows
+
+Animated opening
+
+---
+
+# Navigation
+
+Transparent over Hero
+
+Blur after scrolling
+
+Luxury spacing
+
+Simple
 
 Minimal
 
 ---
 
-Spacing
+# Sections
+
+Large spacing
+
+120px top/bottom
+
+Centered titles
+
+Readable paragraphs
+
+Balanced layouts
+
+---
+
+# Animations
+
+Duration
+
+300ms
+
+Hover Lift
+
+Translate Y
+
+Scale
+
+Opacity
+
+Fade
+
+Never over animate.
+
+---
+
+# Spacing System
 
 8
 
@@ -70,40 +364,136 @@ Spacing
 
 64
 
----
+96
 
-Icons
-
-Lucide
-
-Emoji allowed during MVP.
+120
 
 ---
 
-Responsive
+# Grid
 
-Mobile First.
+Desktop
 
-Tablet.
+3-4 columns
 
-Desktop.
+Tablet
 
----
+2 columns
 
-Animations
+Mobile
 
-Subtle.
-
-Fast.
-
-No excessive motion.
+1 column
 
 ---
 
-Components
+# Forms
 
-Reusable only.
+Rounded inputs
 
-Never duplicate UI.
+Soft borders
 
-Every page follows same spacing system.
+Large click area
+
+Premium focus state
+
+---
+
+# Dropdowns
+
+Rounded
+
+Blur
+
+Luxury shadow
+
+Animated
+
+Scrollable
+
+---
+
+# Empty States
+
+Illustration
+
+Short message
+
+Primary CTA
+
+---
+
+# Loading
+
+Skeletons
+
+Soft animation
+
+No spinners if skeleton is possible.
+
+---
+
+# Responsive
+
+Mobile First
+
+Tablet Optimized
+
+Desktop Premium
+
+---
+
+# Accessibility
+
+Keyboard Navigation
+
+Visible Focus
+
+High Contrast
+
+Readable Font Sizes
+
+Accessible Buttons
+
+---
+
+# Never Use
+
+Bootstrap look
+
+Material UI look
+
+Sharp corners
+
+Flat cards
+
+Heavy borders
+
+Tiny buttons
+
+Dark gray backgrounds
+
+Random colors
+
+Mixed icon libraries
+
+---
+
+# Always Use
+
+Rounded design
+
+Luxury spacing
+
+Premium animations
+
+Soft shadows
+
+Consistent colors
+
+Reusable components
+
+Minimal interface
+
+Elegant typography
+
+Consistent user experience

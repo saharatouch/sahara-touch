@@ -1,0 +1,727 @@
+[
+  {
+    "id": "experience-1",
+    "title": "Traditional Tea Experience",
+    "slug": "traditional-tea-experience-1",
+    "category": "water",
+    "city": "Smara",
+    "duration": "6 hours",
+    "price": 320,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.4,
+    "reviews": 113,
+    "featured": true,
+    "recommended": true,
+    "popular": true,
+    "isNew": true,
+    "discount": 18
+  },
+  {
+    "id": "experience-2",
+    "title": "Surf Experience",
+    "slug": "surf-experience-2",
+    "category": "tour",
+    "city": "Dakhla",
+    "duration": "7 hours",
+    "price": 643,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.2,
+    "reviews": 193,
+    "featured": true,
+    "recommended": true,
+    "popular": true,
+    "isNew": false,
+    "discount": 2
+  },
+  {
+    "id": "experience-3",
+    "title": "Kitesurf Lesson",
+    "slug": "kitesurf-lesson-3",
+    "category": "water",
+    "city": "Dakhla",
+    "duration": "7 hours",
+    "price": 695,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.3,
+    "reviews": 229,
+    "featured": false,
+    "recommended": true,
+    "popular": false,
+    "isNew": false,
+    "discount": 9
+  },
+  {
+    "id": "experience-4",
+    "title": "Nomad Experience",
+    "slug": "nomad-experience-4",
+    "category": "culture",
+    "city": "Smara",
+    "duration": "4 hours",
+    "price": 400,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.6,
+    "reviews": 221,
+    "featured": true,
+    "recommended": false,
+    "popular": false,
+    "isNew": false,
+    "discount": 2
+  },
+  {
+    "id": "experience-5",
+    "title": "Quad Adventure",
+    "slug": "quad-adventure-5",
+    "category": "water",
+    "city": "Dakhla",
+    "duration": "2 hours",
+    "price": 885,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.7,
+    "reviews": 109,
+    "featured": true,
+    "recommended": false,
+    "popular": false,
+    "isNew": false,
+    "discount": 11
+  },
+  {
+    "id": "experience-6",
+    "title": "Quad Adventure",
+    "slug": "quad-adventure-6",
+    "category": "culture",
+    "city": "Dakhla",
+    "duration": "6 hours",
+    "price": 497,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.8,
+    "reviews": 194,
+    "featured": true,
+    "recommended": true,
+    "popular": false,
+    "isNew": false,
+    "discount": 11
+  },
+  {
+    "id": "experience-7",
+    "title": "Camel Ride",
+    "slug": "camel-ride-7",
+    "category": "nature",
+    "city": "Laayoune",
+    "duration": "4 hours",
+    "price": 1005,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.5,
+    "reviews": 206,
+    "featured": false,
+    "recommended": true,
+    "popular": true,
+    "isNew": false,
+    "discount": 10
+  },
+  {
+    "id": "experience-8",
+    "title": "Quad Adventure",
+    "slug": "quad-adventure-8",
+    "category": "culture",
+    "city": "Laayoune",
+    "duration": "3 hours",
+    "price": 430,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.3,
+    "reviews": 164,
+    "featured": true,
+    "recommended": true,
+    "popular": false,
+    "isNew": true,
+    "discount": 9
+  },
+  {
+    "id": "experience-9",
+    "title": "Sunset Tour",
+    "slug": "sunset-tour-9",
+    "category": "nature",
+    "city": "Laayoune",
+    "duration": "4 hours",
+    "price": 1069,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.7,
+    "reviews": 99,
+    "featured": false,
+    "recommended": true,
+    "popular": true,
+    "isNew": false,
+    "discount": 15
+  },
+  {
+    "id": "experience-10",
+    "title": "Sandboarding",
+    "slug": "sandboarding-10",
+    "category": "water",
+    "city": "Laayoune",
+    "duration": "6 hours",
+    "price": 1068,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.3,
+    "reviews": 42,
+    "featured": false,
+    "recommended": false,
+    "popular": true,
+    "isNew": true,
+    "discount": 18
+  },
+  {
+    "id": "experience-11",
+    "title": "Quad Adventure",
+    "slug": "quad-adventure-11",
+    "category": "adventure",
+    "city": "Dakhla",
+    "duration": "7 hours",
+    "price": 656,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.9,
+    "reviews": 168,
+    "featured": false,
+    "recommended": true,
+    "popular": true,
+    "isNew": false,
+    "discount": 1
+  },
+  {
+    "id": "experience-12",
+    "title": "Camel Ride",
+    "slug": "camel-ride-12",
+    "category": "water",
+    "city": "Smara",
+    "duration": "5 hours",
+    "price": 1003,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.1,
+    "reviews": 42,
+    "featured": false,
+    "recommended": true,
+    "popular": false,
+    "isNew": false,
+    "discount": 14
+  },
+  {
+    "id": "experience-13",
+    "title": "Camel Ride",
+    "slug": "camel-ride-13",
+    "category": "water",
+    "city": "Smara",
+    "duration": "6 hours",
+    "price": 173,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.8,
+    "reviews": 97,
+    "featured": true,
+    "recommended": false,
+    "popular": false,
+    "isNew": true,
+    "discount": 11
+  },
+  {
+    "id": "experience-14",
+    "title": "Nomad Experience",
+    "slug": "nomad-experience-14",
+    "category": "water",
+    "city": "Laayoune",
+    "duration": "2 hours",
+    "price": 494,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.3,
+    "reviews": 36,
+    "featured": false,
+    "recommended": true,
+    "popular": true,
+    "isNew": true,
+    "discount": 16
+  },
+  {
+    "id": "experience-15",
+    "title": "Surf Experience",
+    "slug": "surf-experience-15",
+    "category": "water",
+    "city": "Dakhla",
+    "duration": "4 hours",
+    "price": 345,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.3,
+    "reviews": 104,
+    "featured": false,
+    "recommended": false,
+    "popular": false,
+    "isNew": true,
+    "discount": 13
+  },
+  {
+    "id": "experience-16",
+    "title": "City Tour",
+    "slug": "city-tour-16",
+    "category": "tour",
+    "city": "Dakhla",
+    "duration": "7 hours",
+    "price": 603,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.2,
+    "reviews": 96,
+    "featured": false,
+    "recommended": true,
+    "popular": true,
+    "isNew": false,
+    "discount": 0
+  },
+  {
+    "id": "experience-17",
+    "title": "Nomad Experience",
+    "slug": "nomad-experience-17",
+    "category": "culture",
+    "city": "Smara",
+    "duration": "6 hours",
+    "price": 788,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.4,
+    "reviews": 149,
+    "featured": false,
+    "recommended": false,
+    "popular": true,
+    "isNew": false,
+    "discount": 17
+  },
+  {
+    "id": "experience-18",
+    "title": "Nomad Experience",
+    "slug": "nomad-experience-18",
+    "category": "culture",
+    "city": "Smara",
+    "duration": "5 hours",
+    "price": 1161,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.2,
+    "reviews": 218,
+    "featured": true,
+    "recommended": true,
+    "popular": true,
+    "isNew": false,
+    "discount": 20
+  },
+  {
+    "id": "experience-19",
+    "title": "Sunset Tour",
+    "slug": "sunset-tour-19",
+    "category": "nature",
+    "city": "Laayoune",
+    "duration": "4 hours",
+    "price": 259,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.5,
+    "reviews": 195,
+    "featured": true,
+    "recommended": true,
+    "popular": false,
+    "isNew": false,
+    "discount": 4
+  },
+  {
+    "id": "experience-20",
+    "title": "Fishing Trip",
+    "slug": "fishing-trip-20",
+    "category": "water",
+    "city": "Smara",
+    "duration": "8 hours",
+    "price": 506,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.2,
+    "reviews": 92,
+    "featured": false,
+    "recommended": false,
+    "popular": true,
+    "isNew": true,
+    "discount": 3
+  },
+  {
+    "id": "experience-21",
+    "title": "Desert Safari",
+    "slug": "desert-safari-21",
+    "category": "water",
+    "city": "Boujdour",
+    "duration": "8 hours",
+    "price": 630,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.2,
+    "reviews": 83,
+    "featured": false,
+    "recommended": false,
+    "popular": true,
+    "isNew": false,
+    "discount": 18
+  },
+  {
+    "id": "experience-22",
+    "title": "Sandboarding",
+    "slug": "sandboarding-22",
+    "category": "tour",
+    "city": "Boujdour",
+    "duration": "8 hours",
+    "price": 757,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.5,
+    "reviews": 247,
+    "featured": false,
+    "recommended": false,
+    "popular": true,
+    "isNew": false,
+    "discount": 6
+  },
+  {
+    "id": "experience-23",
+    "title": "Desert Safari",
+    "slug": "desert-safari-23",
+    "category": "nature",
+    "city": "Smara",
+    "duration": "8 hours",
+    "price": 1177,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 5,
+    "reviews": 102,
+    "featured": false,
+    "recommended": false,
+    "popular": true,
+    "isNew": false,
+    "discount": 17
+  },
+  {
+    "id": "experience-24",
+    "title": "Sandboarding",
+    "slug": "sandboarding-24",
+    "category": "water",
+    "city": "Dakhla",
+    "duration": "4 hours",
+    "price": 578,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.8,
+    "reviews": 93,
+    "featured": false,
+    "recommended": false,
+    "popular": false,
+    "isNew": false,
+    "discount": 6
+  },
+  {
+    "id": "experience-25",
+    "title": "Desert Safari",
+    "slug": "desert-safari-25",
+    "category": "culture",
+    "city": "Smara",
+    "duration": "5 hours",
+    "price": 686,
+    "image": "/images/categories/experiences.png",
+    "gallery": [
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png",
+      "/images/categories/experiences.png"
+    ],
+    "description": "Discover the beauty of Southern Morocco through unforgettable experiences.",
+    "includes": [
+      "Guide",
+      "Transportation",
+      "Equipment",
+      "Snacks"
+    ],
+    "rating": 4.2,
+    "reviews": 51,
+    "featured": false,
+    "recommended": false,
+    "popular": false,
+    "isNew": false,
+    "discount": 15
+  }
+]

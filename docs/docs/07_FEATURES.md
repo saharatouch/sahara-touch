@@ -1,125 +1,673 @@
-# Sahara Touch - Product Requirements Document (PRD)
+# Sahara Touch Features
 
-## Project Name
+Version
 
-Sahara Touch
+0.3
 
-## Vision
+---
 
-Become the leading digital tourism platform in Laayoune, then expand across Southern Morocco.
+# Overview
 
-## Mission
+This document tracks every feature in Sahara Touch.
 
-Connect travelers with trusted local service providers through one simple platform.
+Status
 
-## Target Users
+✅ Completed
 
-### Primary
+🚧 In Progress
 
-- Residents of Laayoune
+⏳ Planned
 
-- Moroccan visitors
+❌ Not Started
 
-- Business travelers
+---
 
-- Foreign tourists
+# Landing Page
 
-## Services (V1)
+Status
 
-- Apartment Rentals
+✅ Completed
 
-- Car Rentals
+Components
 
-- Airport Transfer
+Navbar
 
-- Tourist Tours
+Hero
 
-## Future Services
+SearchBar
 
-- Restaurants
+Categories
 
-- Local Shops
+Featured
 
-- Events
+WhyUs
 
-- Tourist Guide
+Testimonials
 
-- AI Concierge
+Stats
 
-- Online Payments
+CTA
 
-- Hotel Booking
+Footer
 
-## Business Model
+Pages
 
-- Commission on every booking
+/
 
-- Featured listings
+Priority
 
-- Premium subscriptions
+High
 
-- Advertising
+---
 
-## MVP Goals
+# Search
 
-- User Registration
+Status
 
-- Search
+🚧 In Progress
 
-- Apartment Listings
+Pages
 
-- Car Listings
+/search
 
-- Booking Request
+Components
 
-- Owner Dashboard
+SearchBar
 
-- Admin Dashboard
+DestinationInput
 
-## Technology Stack
+ServiceSelector
 
-Frontend:
+SearchResults
 
-- Next.js
+ApartmentGrid
 
-- TypeScript
+CarGrid
 
-- Tailwind CSS
+TourGrid
 
-- shadcn/ui
+TransferGrid
 
-Backend:
+Completed
 
-- Supabase
+Search UI
 
-Database:
+Service Selector
 
-- PostgreSQL
+Destination Selector
 
-Hosting:
+Results
 
-- Vercel
+Remaining
 
-Storage:
+Filters
 
-- Supabase Storage
+Sorting
 
-Maps:
+Price Slider
 
-- Google Maps
+Map View
 
-AI:
+Sticky Filter
 
-- Gemini
+Pagination
 
-- ChatGPT
+Priority
 
-## Success Metrics
+High
 
-- 100 Listings
+---
 
-- 500 Registered Users
+# Apartments
 
-- 100 Monthly Bookings
+Status
 
-- 4.8+ Average Rating
+🚧 In Progress
+
+Pages
+
+/apartments
+
+/apartments/[id]
+
+Components
+
+ApartmentCard
+
+ApartmentGrid
+
+FeaturedCard
+
+ListingImage
+
+FavoriteButton
+
+Rating
+
+Completed
+
+Grid
+
+Cards
+
+Listing UI
+
+Remaining
+
+Details Page
+
+Gallery
+
+Amenities
+
+Reviews
+
+Booking Card
+
+Map
+
+Availability
+
+Priority
+
+High
+
+---
+
+# Cars
+
+Status
+
+🚧 In Progress
+
+Pages
+
+/cars
+
+/cars/[id]
+
+Components
+
+CarCard
+
+CarGrid
+
+Remaining
+
+Luxury Details
+
+Booking
+
+Gallery
+
+Priority
+
+High
+
+---
+
+# Camps
+
+Status
+
+🚧 In Progress
+
+Pages
+
+/camps
+
+/camps/[id]
+
+Components
+
+CampCard
+
+Remaining
+
+Details
+
+Booking
+
+Gallery
+
+Priority
+
+Medium
+
+---
+
+# Tours
+
+Status
+
+🚧 In Progress
+
+Pages
+
+/tours
+
+Components
+
+TourCard
+
+TourGrid
+
+Remaining
+
+Details
+
+Booking
+
+Priority
+
+Medium
+
+---
+
+# Transfers
+
+Status
+
+🚧 In Progress
+
+Pages
+
+/transport
+
+Components
+
+TransferCard
+
+TransferGrid
+
+Remaining
+
+Details
+
+Booking
+
+Priority
+
+Medium
+
+---
+
+# Events
+
+Status
+
+🚧 In Progress
+
+Pages
+
+/events
+
+Components
+
+EventCard
+
+Remaining
+
+Details
+
+Booking
+
+Priority
+
+Medium
+
+---
+
+# Authentication
+
+Status
+
+❌ Not Started
+
+Pages
+
+/login
+
+/register
+
+Features
+
+Login
+
+Register
+
+Forgot Password
+
+Email Verification
+
+Profile
+
+Logout
+
+Priority
+
+High
+
+---
+
+# Booking System
+
+Status
+
+❌ Not Started
+
+Components
+
+BookingForm
+
+BookingCard
+
+BookingSummary
+
+BookingStatus
+
+Features
+
+Create Booking
+
+Cancel Booking
+
+History
+
+Availability
+
+Confirmation
+
+Priority
+
+High
+
+---
+
+# Wishlist
+
+Status
+
+⏳ Planned
+
+Components
+
+FavoriteButton
+
+Wishlist Page
+
+Features
+
+Save Listing
+
+Remove Listing
+
+Wishlist
+
+Priority
+
+Medium
+
+---
+
+# Reviews
+
+Status
+
+⏳ Planned
+
+Features
+
+Rating
+
+Comments
+
+Photos
+
+Verified Reviews
+
+Priority
+
+Medium
+
+---
+
+# Maps
+
+Status
+
+⏳ Planned
+
+Features
+
+Listing Location
+
+Nearby Places
+
+Directions
+
+Priority
+
+Medium
+
+---
+
+# Notifications
+
+Status
+
+⏳ Planned
+
+Features
+
+Booking Updates
+
+Partner Alerts
+
+Messages
+
+Priority
+
+Low
+
+---
+
+# Messaging
+
+Status
+
+⏳ Planned
+
+Features
+
+Customer ↔ Partner Chat
+
+Realtime
+
+Attachments
+
+Priority
+
+Low
+
+---
+
+# Partner Dashboard
+
+Status
+
+🚧 Started
+
+Pages
+
+Dashboard
+
+Listings
+
+Bookings
+
+Analytics
+
+Profile
+
+Settings
+
+Completed
+
+Layout
+
+Sidebar
+
+Navigation
+
+Remaining
+
+CRUD Listings
+
+Analytics
+
+Calendar
+
+Image Upload
+
+Priority
+
+High
+
+---
+
+# Admin Dashboard
+
+Status
+
+❌ Not Started
+
+Features
+
+Users
+
+Partners
+
+Listings
+
+Bookings
+
+Analytics
+
+Reports
+
+Priority
+
+Medium
+
+---
+
+# Payments
+
+Status
+
+❌ Not Started
+
+Provider
+
+Stripe
+
+Features
+
+Checkout
+
+Refunds
+
+Invoices
+
+Coupons
+
+Priority
+
+Medium
+
+---
+
+# SEO
+
+Status
+
+⏳ Planned
+
+Metadata
+
+Open Graph
+
+Sitemap
+
+Robots
+
+Structured Data
+
+Priority
+
+Medium
+
+---
+
+# Performance
+
+Status
+
+⏳ Planned
+
+Image Optimization
+
+Caching
+
+Lazy Loading
+
+Bundle Optimization
+
+Priority
+
+Medium
+
+---
+
+# Overall Progress
+
+Foundation
+
+100%
+
+Landing
+
+100%
+
+Search
+
+70%
+
+Listings
+
+35%
+
+Booking
+
+10%
+
+Authentication
+
+0%
+
+Partner
+
+25%
+
+Admin
+
+0%
+
+SEO
+
+0%
+
+Deployment
+
+0%

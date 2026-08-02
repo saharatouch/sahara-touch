@@ -8,11 +8,21 @@ type Props = {
     id?: string;
     type?: string;
     price?: string;
+    checkIn?: string;
+    checkOut?: string;
+    guests?: string;
   }>;
 };
 
 function isListingType(value: string): value is ListingType {
   return ["apartment", "car", "camp", "event", "tour", "transfer"].includes(value);
+}
+
+function toDateInputValue(value?: string): string {
+  if (!value) return "";
+
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "" : date.toISOString().slice(0, 10);
 }
 
 export default async function NewBookingPage({
@@ -49,6 +59,9 @@ export default async function NewBookingPage({
             listingId={params.id}
             listingType={params.type}
             price={Number(params.price)}
+            initialCheckIn={toDateInputValue(params.checkIn)}
+            initialCheckOut={toDateInputValue(params.checkOut)}
+            initialGuests={Math.max(1, Number(params.guests) || 1)}
           />
 
         </STContainer>
