@@ -126,8 +126,15 @@
     font-feature-settings: "ss01", "cv02", "cv03";
   }
   html {
-    @apply font-sans;
-  }
+@apply font-sans;
+font-size: 14px;
+}
+
+@media (min-width: 1280px) {
+html {
+  font-size: 13.5px;
+}
+}
 
   ::selection {
     background: #c9956b;
