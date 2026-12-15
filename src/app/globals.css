@@ -127,12 +127,12 @@
   }
   html {
 @apply font-sans;
-font-size: 14px;
+font-size: 13px;
 }
 
 @media (min-width: 1280px) {
 html {
-  font-size: 13.5px;
+  font-size: 12.5px;
 }
 }
 

@@ -24,9 +24,7 @@ export type CarType = {
 export default function CarCard({ car }: { car: CarType }) {
   const [imgError, setImgError] = useState(false);
 
-  // استخراج رابط الصورة الأول والتأكد من صحته
   const rawImage = car.images && car.images.length > 0 ? car.images[0] : null;
-
   const fallbackImage = "/images/categories/cars/hero.jpg";
 
   const coverImage =
@@ -37,24 +35,26 @@ export default function CarCard({ car }: { car: CarType }) {
   const carUrl = `/cars/${car.id}`;
 
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#ECE7DE] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#C9956B]/40">
-      
-      {/* Image Container with Link */}
-      <Link href={carUrl} className="relative aspect-[16/10] w-full overflow-hidden bg-[#F2EFEA]">
+    <div className="group relative flex flex-col overflow-hidden rounded-xl border border-[#ECE7DE] bg-white text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C9956B]/40 hover:shadow-md sm:rounded-2xl">
+      {/* Image Container */}
+      <Link
+        href={carUrl}
+        className="relative aspect-[16/10] w-full overflow-hidden bg-[#F2EFEA]"
+      >
         <Image
           src={imgError ? fallbackImage : coverImage}
           alt={car.name || "Car"}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          unoptimized // يضمن تحميل صور Supabase الخارجية مباشرة دون منع من Next.js Optimization
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          unoptimized
           onError={() => setImgError(true)}
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
         {/* Rating Badge */}
         {car.rating ? (
-          <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full border border-white/20 bg-black/40 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
-            <Star size={11} className="text-[#F3C78F] fill-[#F3C78F]" />
+          <div className="absolute top-1.5 right-1.5 flex items-center gap-0.5 rounded-full border border-white/20 bg-black/40 px-1.5 py-0.5 text-[9px] font-medium text-white backdrop-blur-md sm:top-2 sm:right-2 sm:px-2 sm:text-[10px]">
+            <Star size={9} className="fill-[#F3C78F] text-[#F3C78F]" />
             <span>{car.rating.toFixed(1)}</span>
             {car.reviews_count ? (
               <span className="text-white/60">({car.reviews_count})</span>
@@ -64,61 +64,61 @@ export default function CarCard({ car }: { car: CarType }) {
 
         {/* City Badge */}
         {car.cityName && (
-          <div className="absolute top-3 left-3 rounded-full border border-white/20 bg-black/40 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F3C78F] backdrop-blur-md">
+          <div className="absolute top-1.5 left-1.5 rounded-full border border-white/20 bg-black/40 px-1.5 py-0.5 text-[8px] font-semibold tracking-wider text-[#F3C78F] backdrop-blur-md sm:top-2 sm:left-2 sm:px-2 sm:text-[9px]">
             {car.cityName}
           </div>
         )}
       </Link>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col justify-between p-4">
-        <div>
+      <div className="flex flex-1 flex-col items-center justify-between p-2 sm:p-3">
+        <div className="w-full">
           {/* Brand/Category */}
-          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C9956B]">
+          <span className="block text-[8px] font-semibold uppercase tracking-[0.16em] text-[#C9956B] sm:text-[9px]">
             {car.brand || car.category || "Vehicle"}
           </span>
 
-          {/* Title with Link */}
+          {/* Title */}
           <Link href={carUrl} className="block">
-            <h3 className="mt-1 font-serif text-base font-medium text-[#1D1A17] line-clamp-1 group-hover:text-[#C9956B] transition-colors">
+            <h3 className="mt-0.5 line-clamp-1 font-serif text-xs font-medium text-[#1D1A17] transition-colors group-hover:text-[#C9956B] sm:text-sm">
               {car.name}
             </h3>
           </Link>
 
           {/* Specifications */}
-          <div className="mt-3.5 flex items-center justify-between border-t border-b border-[#ECE7DE] py-2.5 text-xs font-light text-[#716A63]">
-            <div className="flex items-center gap-1">
-              <Users size={13} className="text-[#C9956B]" />
+          <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-b border-[#ECE7DE] py-1.5 text-[9px] text-[#716A63] sm:mt-2 sm:gap-x-2.5 sm:text-[10px]">
+            <div className="flex items-center gap-0.5">
+              <Users size={10} className="shrink-0 text-[#C9956B]" />
               <span>{car.seats || 5} Seats</span>
             </div>
 
-            <div className="flex items-center gap-1">
-              <Gauge size={13} className="text-[#C9956B]" />
+            <div className="flex items-center gap-0.5">
+              <Gauge size={10} className="shrink-0 text-[#C9956B]" />
               <span className="capitalize">{car.transmission || "Auto"}</span>
             </div>
 
-            <div className="flex items-center gap-1">
-              <Fuel size={13} className="text-[#C9956B]" />
+            <div className="flex items-center gap-0.5">
+              <Fuel size={10} className="shrink-0 text-[#C9956B]" />
               <span className="capitalize">{car.fuel_type || "Diesel"}</span>
             </div>
           </div>
         </div>
 
         {/* Footer: Price & CTA */}
-        <div className="mt-4 flex items-center justify-between pt-1">
-          <div>
-            <span className="text-[11px] text-[#716A63]">From</span>
-            <div className="flex items-baseline gap-1">
-              <span className="font-serif text-lg font-semibold text-[#1D1A17]">
+        <div className="mt-2 flex w-full flex-col items-center gap-1.5 sm:mt-2.5">
+          <div className="flex flex-col items-center">
+            <span className="text-[9px] leading-none text-[#716A63]">From</span>
+            <div className="mt-0.5 flex items-baseline justify-center gap-0.5">
+              <span className="font-serif text-xs font-semibold text-[#1D1A17] sm:text-sm">
                 {car.price_per_day} MAD
               </span>
-              <span className="text-[11px] text-[#716A63]">/ day</span>
+              <span className="text-[9px] text-[#716A63]">/ day</span>
             </div>
           </div>
 
           <Link
             href={carUrl}
-            className="rounded-full bg-[#1D1A17] px-4 py-2 text-xs font-medium text-white shadow-xs transition-all hover:bg-[#C9956B] active:scale-95"
+            className="w-full max-w-[105px] rounded-full bg-[#1D1A17] px-2.5 py-1 text-[10px] font-medium text-white shadow-xs transition-all hover:bg-[#C9956B] active:scale-95 sm:max-w-[120px] sm:px-3"
           >
             Book Now
           </Link>

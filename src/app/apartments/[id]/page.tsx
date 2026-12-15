@@ -53,7 +53,7 @@ export default async function ApartmentDetailsPage({ params }: PageProps) {
 
   if (!apartment) {
     return (
-      <div className="flex min-h-screen flex-col bg-[#F8F6F3]">
+      <div className="flex min-h-screen flex-col bg-[#FAF8F5]">
         <Navbar />
         <main className="flex flex-1 items-center justify-center px-6 py-20">
           <div className="mx-auto max-w-md text-center">
@@ -114,20 +114,21 @@ export default async function ApartmentDetailsPage({ params }: PageProps) {
   const isPending = apartment.status === "pending" || !apartment.is_published;
 
   return (
-    <div className="min-h-screen bg-[#F8F6F3] text-[#181818] pb-24 lg:pb-16">
+    <div className="min-h-screen bg-[#FAF8F5] text-[#1D1A17] pb-24 lg:pb-14">
       <Navbar />
 
-      <div className="h-20 bg-[#0F3040]" />
+      <div className="h-12 bg-[#0F3040]" />
 
       {isPending && (
-        <div className="bg-amber-500 text-white text-center py-2.5 px-4 text-xs sm:text-sm font-medium shadow-md">
+        <div className="bg-amber-500 px-4 py-2 text-center text-xs font-medium text-white shadow-sm sm:text-sm">
           ⏳ <strong>معاينة الإعلان:</strong> هذا الإعلان حالياً قيد مراجعة الإدارة (Pending). تراه أنت فقط بصفتك أدمن أو صاحب الإعلان.
         </div>
       )}
 
-      <main className="py-8 sm:py-12">
+      <main className="py-5 sm:py-8">
         <STContainer>
-          <div className="flex flex-col gap-4 border-b border-[#ECE7DE] pb-6 sm:flex-row sm:items-start sm:justify-between">
+          {/* HEADER + ACTIONS */}
+          <div className="flex flex-col gap-3 border-b border-[#ECE7DE] pb-4 sm:flex-row sm:items-start sm:justify-between">
             <ApartmentHeader
               title={apartment.title}
               city={apartment.city}
@@ -135,66 +136,84 @@ export default async function ApartmentDetailsPage({ params }: PageProps) {
               reviews={apartment.reviews_count}
             />
 
-            <div className="flex-shrink-0 self-start sm:self-center">
+            <div className="shrink-0 self-start sm:self-center">
               <ApartmentActions listingId={apartment.id} />
             </div>
           </div>
 
-          <div className="mt-8">
+          {/* GALLERY */}
+          <div className="mt-5">
             <ApartmentGallery
               images={images}
               title={apartment.title}
             />
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="space-y-12 lg:col-span-7 xl:col-span-8">
-              <ApartmentAmenities
-                bedrooms={apartment.bedrooms}
-                bathrooms={apartment.bathrooms}
-                guests={apartment.guests}
-                wifi={apartment.wifi}
-                parking={apartment.parking}
-                kitchen={apartment.kitchen}
-                airConditioning={apartment.air_conditioning}
-                tv={apartment.tv}
-                washingMachine={apartment.washing_machine}
-              />
+          {/* MAIN CONTENT GRID */}
+          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+            {/* LEFT DETAILS COLUMN */}
+            <div className="space-y-8 lg:col-span-7 xl:col-span-8">
+              <div className="rounded-2xl border border-[#ECE7DE] bg-white p-4 sm:p-6 shadow-xs">
+                <ApartmentAmenities
+                  bedrooms={apartment.bedrooms}
+                  bathrooms={apartment.bathrooms}
+                  guests={apartment.guests}
+                  wifi={apartment.wifi}
+                  parking={apartment.parking}
+                  kitchen={apartment.kitchen}
+                  airConditioning={apartment.air_conditioning}
+                  tv={apartment.tv}
+                  washingMachine={apartment.washing_machine}
+                />
+              </div>
 
-              <hr className="border-[#ECE7DE]" />
+              {/* MOBILE / PWA BOOKING CARD */}
+              <div className="lg:hidden">
+                <BookingCard
+                  listingId={apartment.id}
+                  partnerId={apartment.owner_id ?? ""}
+                  price={apartment.price}
+                  unit="/nuit"
+                  maxGuests={apartment.guests || 4}
+                />
+              </div>
 
-              <ApartmentDescription
-                description={apartment.description}
-              />
+              <div className="rounded-2xl border border-[#ECE7DE] bg-white p-4 sm:p-6 shadow-xs">
+                <ApartmentDescription
+                  description={apartment.description}
+                />
+              </div>
 
-              <hr className="border-[#ECE7DE]" />
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div className="rounded-2xl border border-[#ECE7DE] bg-white p-4 sm:p-5 shadow-xs">
+                  <ApartmentHost
+                    hostName={apartment.host_name ?? undefined}
+                    hostImage={apartment.host_avatar ?? undefined}
+                    rating={apartment.rating}
+                    reviewsCount={apartment.reviews_count}
+                  />
+                </div>
 
-              <ApartmentHost
-                hostName={apartment.host_name ?? undefined}
-                hostImage={apartment.host_avatar ?? undefined}
-                rating={apartment.rating}
-                reviewsCount={apartment.reviews_count}
-              />
+                <div className="rounded-2xl border border-[#ECE7DE] bg-white p-4 sm:p-5 shadow-xs">
+                  <ApartmentReviews
+                    overallRating={apartment.rating}
+                    totalReviews={apartment.reviews_count}
+                  />
+                </div>
+              </div>
 
-              <hr className="border-[#ECE7DE]" />
-
-              <ApartmentReviews
-                overallRating={apartment.rating}
-                totalReviews={apartment.reviews_count}
-              />
-
-              <hr className="border-[#ECE7DE]" />
-
-              <ApartmentMap
-                city={apartment.city}
-                latitude={apartment.latitude}
-                longitude={apartment.longitude}
-              />
+              <div className="rounded-2xl border border-[#ECE7DE] bg-white p-4 sm:p-6 shadow-xs">
+                <ApartmentMap
+                  city={apartment.city}
+                  latitude={apartment.latitude}
+                  longitude={apartment.longitude}
+                />
+              </div>
             </div>
 
-            {/* RIGHT SIDEBAR: BOOKING CARD */}
+            {/* DESKTOP RIGHT SIDEBAR: BOOKING CARD */}
             <div className="hidden lg:block lg:col-span-5 xl:col-span-4">
-              <div className="sticky top-28">
+              <div className="sticky top-20">
                 <BookingCard
                   listingId={apartment.id}
                   partnerId={apartment.owner_id ?? ""}
@@ -206,8 +225,9 @@ export default async function ApartmentDetailsPage({ params }: PageProps) {
             </div>
           </div>
 
+          {/* SIMILAR LISTINGS */}
           {similarApartments.length > 0 && (
-            <div className="mt-20 border-t border-[#ECE7DE] pt-16">
+            <div className="mt-12 border-t border-[#ECE7DE] pt-10">
               <SimilarApartments apartments={similarApartments} />
             </div>
           )}

@@ -21,7 +21,6 @@ import { createClient } from "@/lib/auth/client";
 import { signOut } from "@/lib/auth/browser";
 import { usePwaLanguage } from "@/components/PwaAndLanguageProvider";
 
-
 type UserRole = "customer" | "partner" | "admin";
 
 interface Profile {
@@ -65,7 +64,7 @@ const navItems: NavItem[] = [
 
 function SoonTag() {
   return (
-    <span className="inline-flex items-center rounded-full border border-[#C9956B]/40 bg-[#C9956B]/15 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-[#C9956B] uppercase">
+    <span className="inline-flex items-center rounded-full border border-[#C9956B]/40 bg-[#C9956B]/15 px-1.5 py-0.5 text-[8px] font-bold tracking-wider text-[#C9956B] uppercase">
       Soon
     </span>
   );
@@ -182,23 +181,23 @@ export default function Navbar() {
 
   return (
     <header
-      className={`${"font-sans"} fixed inset-x-0 z-50 mx-auto transition-all duration-300 ease-in-out ${
-        scrolled ? "top-3 max-w-[1200px] px-4" : "top-0 max-w-full px-0"
+      className={`font-sans fixed inset-x-0 z-50 mx-auto transition-all duration-300 ease-in-out ${
+        scrolled ? "top-2.5 max-w-[1100px] px-3" : "top-0 max-w-full px-0"
       }`}
     >
       <div
         className={`mx-auto flex items-center justify-between transition-all duration-300 ${
           scrolled
-            ? "h-14 rounded-full border border-white/10 bg-[#2C323A]/25 px-6 shadow-2xl backdrop-blur-md"
-            : "h-16 border-b border-white/5 bg-[#2C323A]/60 px-6 backdrop-blur-sm lg:px-12"
+            ? "h-11 rounded-full border border-white/10 bg-[#2C323A]/35 px-4 shadow-xl backdrop-blur-md"
+            : "h-12 border-b border-white/5 bg-[#2C323A]/65 px-4 backdrop-blur-sm lg:px-8"
         }`}
       >
-        {/* Logo: logo.png at top, logonavbar.png when scrolled */}
+        {/* Logo */}
         <Link
           href="/"
           aria-label="Stouch home"
           className={`relative block shrink-0 aspect-[1012/339] transition-all duration-300 hover:scale-105 ${
-            scrolled ? "w-[88px] sm:w-[100px]" : "w-[110px] sm:w-[130px]"
+            scrolled ? "w-[74px] sm:w-[82px]" : "w-[88px] sm:w-[104px]"
           }`}
         >
           <Image
@@ -206,7 +205,7 @@ export default function Navbar() {
             alt="Stouch"
             fill
             priority
-            sizes="130px"
+            sizes="104px"
             className={`object-contain transition-opacity duration-300 ${
               scrolled ? "opacity-0" : "opacity-100"
             }`}
@@ -217,15 +216,15 @@ export default function Navbar() {
             aria-hidden="true"
             fill
             priority
-            sizes="100px"
+            sizes="82px"
             className={`object-contain transition-opacity duration-300 ${
               scrolled ? "opacity-100" : "opacity-0"
             }`}
           />
         </Link>
 
-        {/* Desktop Navigation with Dropdowns */}
-        <nav className="hidden items-center gap-6 xl:gap-8 lg:flex">
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-4 xl:gap-5 lg:flex">
           {navItems.map((item) => {
             const hasChildren = Boolean(item.children?.length);
             const isChildActive = item.children?.some(
@@ -239,14 +238,14 @@ export default function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className={`relative inline-flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.2em] uppercase transition-colors duration-200 ${
+                  className={`relative inline-flex items-center gap-1 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors duration-200 ${
                     active ? "text-[#C9956B]" : "text-gray-200 hover:text-[#C9956B]"
                   }`}
                 >
                   <span>{item.label}</span>
                   {item.soon && <SoonTag />}
                   <span
-                    className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-[#C9956B] transition-all duration-300 ${
+                    className={`absolute -bottom-1 left-0 h-[1.5px] rounded-full bg-[#C9956B] transition-all duration-300 ${
                       active ? "w-full" : "w-0"
                     }`}
                   />
@@ -261,11 +260,11 @@ export default function Navbar() {
                 onMouseEnter={() => handleMouseEnter(item.label)}
                 onMouseLeave={handleMouseLeave}
               >
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-0.5">
                   {item.href ? (
                     <Link
                       href={item.href}
-                      className={`relative inline-flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.2em] uppercase transition-colors duration-200 ${
+                      className={`relative inline-flex items-center gap-1 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors duration-200 ${
                         active || activeDropdown === item.label
                           ? "text-[#C9956B]"
                           : "text-gray-200 hover:text-[#C9956B]"
@@ -274,14 +273,14 @@ export default function Navbar() {
                       <span>{item.label}</span>
                       {item.soon && <SoonTag />}
                       <span
-                        className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-[#C9956B] transition-all duration-300 ${
+                        className={`absolute -bottom-1 left-0 h-[1.5px] rounded-full bg-[#C9956B] transition-all duration-300 ${
                           active ? "w-full" : "w-0"
                         }`}
                       />
                     </Link>
                   ) : (
                     <span
-                      className={`inline-flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.2em] uppercase transition-colors duration-200 ${
+                      className={`inline-flex items-center gap-1 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors duration-200 ${
                         active || activeDropdown === item.label
                           ? "text-[#C9956B]"
                           : "text-gray-200 hover:text-[#C9956B]"
@@ -300,14 +299,14 @@ export default function Navbar() {
                         prev === item.label ? null : item.label
                       )
                     }
-                    className={`flex items-center text-[12px] font-semibold uppercase transition-colors duration-200 ${
+                    className={`flex items-center text-[11px] font-semibold uppercase transition-colors duration-200 ${
                       active || activeDropdown === item.label
                         ? "text-[#C9956B]"
                         : "text-gray-200 hover:text-[#C9956B]"
                     }`}
                   >
                     <ChevronDown
-                      size={14}
+                      size={12}
                       className={`transition-transform duration-200 ${
                         activeDropdown === item.label ? "rotate-180 text-[#C9956B]" : ""
                       }`}
@@ -315,16 +314,15 @@ export default function Navbar() {
                   </button>
                 </div>
 
-                {/* Dropdown Menu */}
                 {activeDropdown === item.label && (
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-52 z-50">
-                    <div className="flex flex-col rounded-2xl border border-white/10 bg-[#2C323A]/90 p-2 shadow-xl backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-200">
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2.5 w-48 z-50">
+                    <div className="flex flex-col rounded-xl border border-white/10 bg-[#2C323A]/95 p-1.5 shadow-xl backdrop-blur-xl animate-in fade-in slide-in-from-top-1 duration-150">
                       {item.children?.map((child) => (
                         <Link
                           key={child.label}
                           href={child.href}
                           onClick={() => setActiveDropdown(null)}
-                          className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition-colors ${
+                          className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
                             pathname === child.href
                               ? "bg-white/10 text-[#C9956B]"
                               : "text-gray-200 hover:bg-white/5 hover:text-white"
@@ -343,18 +341,18 @@ export default function Navbar() {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => setLang(lang === "ar" ? "en" : "ar")}
             aria-label="Toggle Arabic translation"
-            className={`inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-[11px] font-semibold transition sm:h-9 ${
+            className={`inline-flex h-7 items-center gap-1 rounded-full border px-2 text-[10px] font-semibold transition ${
               lang === "ar"
                 ? "border-[#C9956B] bg-[#C9956B] text-white"
                 : "border-white/10 bg-white/5 text-gray-200 hover:border-[#C9956B] hover:text-white"
             }`}
           >
-            <Globe size={13} />
+            <Globe size={11} />
             <span>{isTranslating ? "..." : lang === "ar" ? "EN" : "AR"}</span>
           </button>
 
@@ -363,9 +361,9 @@ export default function Navbar() {
               type="button"
               onClick={installApp}
               aria-label="Install app"
-              className="hidden items-center gap-1 rounded-full border border-[#C9956B]/50 bg-[#C9956B]/15 px-3 py-1.5 text-[11px] font-semibold text-[#C9956B] transition hover:bg-[#C9956B] hover:text-white md:inline-flex"
+              className="hidden items-center gap-1 rounded-full border border-[#C9956B]/50 bg-[#C9956B]/15 px-2.5 py-1 text-[10px] font-semibold text-[#C9956B] transition hover:bg-[#C9956B] hover:text-white md:inline-flex"
             >
-              <Download size={13} />
+              <Download size={11} />
               <span>Install App</span>
             </button>
           )}
@@ -373,32 +371,32 @@ export default function Navbar() {
           <Link
             href="/search"
             aria-label="Search Sahara Touch"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-200 transition-all duration-300 hover:border-[#C9956B] hover:bg-[#C9956B] hover:text-white sm:h-9 sm:w-9"
+            className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-200 transition-all duration-300 hover:border-[#C9956B] hover:bg-[#C9956B] hover:text-white"
           >
-            <Search size={15} />
+            <Search size={13} />
           </Link>
 
           <Link
             href="/favorites"
             aria-label="View saved stays"
-            className="hidden h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-200 transition-all duration-300 hover:border-[#C9956B] hover:bg-[#C9956B] hover:text-white sm:flex sm:h-9 sm:w-9"
+            className="hidden h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-200 transition-all duration-300 hover:border-[#C9956B] hover:bg-[#C9956B] hover:text-white sm:flex"
           >
-            <Heart size={15} />
+            <Heart size={13} />
           </Link>
 
           {loadingAuth ? (
-            <div className="h-8 w-16 animate-pulse rounded-full bg-white/10" />
+            <div className="h-7 w-14 animate-pulse rounded-full bg-white/10" />
           ) : profile ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <Link
                 href={getDashboardRoute()}
-                className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-200 transition duration-300 hover:border-[#C9956B] hover:text-[#C9956B] md:flex"
+                className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-gray-200 transition duration-300 hover:border-[#C9956B] hover:text-[#C9956B] md:flex"
               >
-                <LayoutDashboard size={14} />
+                <LayoutDashboard size={12} />
                 <span className="hidden xl:inline">Dashboard</span>
               </Link>
 
-              <span className="hidden max-w-[100px] truncate text-xs font-medium text-gray-200 xl:block">
+              <span className="hidden max-w-[90px] truncate text-[11px] font-medium text-gray-200 xl:block">
                 {profile.full_name || "Account"}
               </span>
 
@@ -406,31 +404,31 @@ export default function Navbar() {
                 type="button"
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="hidden h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-200 transition hover:border-red-400/50 hover:bg-red-500/80 hover:text-white disabled:opacity-50 sm:flex sm:h-9 sm:w-9"
+                className="hidden h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-200 transition hover:border-red-400/50 hover:bg-red-500/80 hover:text-white disabled:opacity-50 sm:flex"
                 aria-label="Sign out"
               >
-                <LogOut size={15} />
+                <LogOut size={13} />
               </button>
             </div>
           ) : (
             <>
               <Link
                 href="/login"
-                className="hidden text-xs font-medium uppercase tracking-wider text-gray-200 transition hover:text-[#C9956B] md:block"
+                className="hidden text-[11px] font-medium uppercase tracking-wider text-gray-200 transition hover:text-[#C9956B] md:block"
               >
                 Sign In
               </Link>
 
               <Link
                 href="/register"
-                className="hidden rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:border-[#C9956B] hover:bg-white/10 lg:block"
+                className="hidden rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:border-[#C9956B] hover:bg-white/10 lg:block"
               >
                 Register
               </Link>
 
               <Link
                 href={ROUTES.PARTNER}
-                className="hidden rounded-full bg-[#C9956B] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white shadow-md transition-all duration-300 hover:bg-[#B8865E] sm:block"
+                className="hidden rounded-full bg-[#C9956B] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:bg-[#B8865E] sm:block"
               >
                 Become Partner
               </Link>
@@ -442,17 +440,17 @@ export default function Navbar() {
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-200 transition hover:text-white lg:hidden sm:h-9 sm:w-9"
+            className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-200 transition hover:text-white lg:hidden"
           >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            {menuOpen ? <X size={15} /> : <Menu size={15} />}
           </button>
         </div>
       </div>
 
       {/* Mobile Accordion Dropdown */}
       {menuOpen && (
-        <div className="mt-2 rounded-2xl border border-white/10 bg-[#2C323A]/90 px-4 pb-4 pt-2 shadow-2xl backdrop-blur-xl lg:hidden">
-          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
+        <div className="mt-1.5 rounded-2xl border border-white/10 bg-[#2C323A]/95 px-3 pb-3 pt-2 shadow-2xl backdrop-blur-xl lg:hidden">
+          <nav className="flex flex-col gap-0.5" aria-label="Mobile navigation">
             {navItems.map((item) => {
               if (!item.children?.length && item.href) {
                 return (
@@ -460,7 +458,7 @@ export default function Navbar() {
                     key={item.label}
                     href={item.href}
                     onClick={closeMenu}
-                    className={`flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition ${
+                    className={`flex items-center justify-between rounded-xl px-3 py-2 text-[11px] font-semibold uppercase tracking-wider transition ${
                       pathname === item.href
                         ? "bg-white/10 text-[#C9956B]"
                         : "text-gray-200 hover:bg-white/5 hover:text-white"
@@ -474,7 +472,7 @@ export default function Navbar() {
 
               return (
                 <div key={item.label} className="flex flex-col">
-                  <div className="flex items-center justify-between px-4 pt-3 pb-1">
+                  <div className="flex items-center justify-between px-3 pt-2.5 pb-1">
                     {item.href ? (
                       <Link
                         href={item.href}
@@ -495,7 +493,7 @@ export default function Navbar() {
                       key={child.label}
                       href={child.href}
                       onClick={closeMenu}
-                      className={`ml-2 flex items-center justify-between rounded-xl px-4 py-2 text-xs font-medium transition ${
+                      className={`ml-2 flex items-center justify-between rounded-xl px-3 py-1.5 text-[11px] font-medium transition ${
                         pathname === child.href
                           ? "bg-white/10 text-[#C9956B]"
                           : "text-gray-200 hover:bg-white/5 hover:text-white"
@@ -509,7 +507,7 @@ export default function Navbar() {
               );
             })}
 
-            <div className="my-2 border-t border-white/10" />
+            <div className="my-1.5 border-t border-white/10" />
 
             {canInstall && (
               <button
@@ -518,9 +516,9 @@ export default function Navbar() {
                   closeMenu();
                   installApp();
                 }}
-                className="flex items-center gap-2 rounded-xl px-4 py-2 text-left text-xs font-semibold uppercase tracking-wider text-[#C9956B] hover:bg-white/5"
+                className="flex items-center gap-2 rounded-xl px-3 py-1.5 text-left text-[11px] font-semibold uppercase tracking-wider text-[#C9956B] hover:bg-white/5"
               >
-                <Download size={14} />
+                <Download size={12} />
                 <span>Install App</span>
               </button>
             )}
@@ -528,7 +526,7 @@ export default function Navbar() {
             <Link
               href="/favorites"
               onClick={closeMenu}
-              className="rounded-xl px-4 py-2 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:bg-white/5 hover:text-white"
+              className="rounded-xl px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-200 hover:bg-white/5 hover:text-white"
             >
               Saved Stays
             </Link>
@@ -537,25 +535,25 @@ export default function Navbar() {
               <Link
                 href={getDashboardRoute()}
                 onClick={closeMenu}
-                className="rounded-xl px-4 py-2 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:bg-white/5 hover:text-white"
+                className="rounded-xl px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-200 hover:bg-white/5 hover:text-white"
               >
                 Dashboard
               </Link>
             )}
 
             {!profile && !loadingAuth && (
-              <div className="mt-2 flex flex-col gap-2 pt-2 border-t border-white/10">
+              <div className="mt-1.5 flex flex-col gap-1.5 pt-1.5 border-t border-white/10">
                 <Link
                   href="/login"
                   onClick={closeMenu}
-                  className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider text-white"
+                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-center text-[11px] font-semibold uppercase tracking-wider text-white"
                 >
                   Sign In
                 </Link>
                 <Link
                   href={ROUTES.PARTNER}
                   onClick={closeMenu}
-                  className="rounded-full bg-[#C9956B] px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider text-white"
+                  className="rounded-full bg-[#C9956B] px-3 py-1.5 text-center text-[11px] font-semibold uppercase tracking-wider text-white"
                 >
                   Become Partner
                 </Link>
@@ -569,7 +567,7 @@ export default function Navbar() {
                   closeMenu();
                   handleLogout();
                 }}
-                className="mt-2 text-left rounded-xl px-4 py-2 text-xs font-semibold uppercase tracking-wider text-red-400 hover:bg-red-500/10"
+                className="mt-1.5 text-left rounded-xl px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-red-400 hover:bg-red-500/10"
               >
                 Sign Out
               </button>

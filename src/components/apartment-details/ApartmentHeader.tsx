@@ -16,35 +16,35 @@ export default function ApartmentHeader({
   reviews,
 }: Props) {
   return (
-    <div className="space-y-3">
+    <div className="space-y-2 sm:space-y-3">
       {/* BADGES */}
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#F5EFE8] px-3 py-1 text-xs font-semibold text-[#C9956B]">
-          <Sparkles size={12} /> Guest Favorite
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#F5EFE8] px-2.5 py-0.5 text-[11px] font-semibold text-[#C9956B]">
+          <Sparkles size={11} /> Guest Favorite
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-          <ShieldCheck size={13} /> Verified Listing
+        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+          <ShieldCheck size={12} /> Verified Listing
         </span>
       </div>
 
       {/* TITLE */}
-      <h1 className="font-serif text-3xl font-bold tracking-tight text-[#0F3040] sm:text-4xl lg:text-5xl">
+      <h1 className="font-serif text-xl font-bold leading-snug tracking-tight text-[#0F3040] break-words sm:text-3xl lg:text-4xl">
         {title}
       </h1>
 
       {/* META ROW */}
-      <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-gray-600 font-medium">
-        <div className="flex items-center gap-1.5">
-          <Star size={16} className="fill-[#C9956B] text-[#C9956B]" />
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-gray-600 sm:gap-x-3 sm:text-sm">
+        <div className="flex items-center gap-1">
+          <Star size={14} className="shrink-0 fill-[#C9956B] text-[#C9956B]" />
           <span className="font-bold text-[#0F3040]">{rating}</span>
           <span className="text-gray-400">({reviews} reviews)</span>
         </div>
 
         <span className="text-gray-300">•</span>
 
-        <div className="flex items-center gap-1.5">
-          <MapPin size={16} className="text-[#C9956B]" />
-          <span>{city}, Morocco</span>
+        <div className="flex min-w-0 items-center gap-1">
+          <MapPin size={14} className="shrink-0 text-[#C9956B]" />
+          <span className="truncate">{city}, Morocco</span>
         </div>
       </div>
     </div>
