@@ -1,10 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import {
-  Heart,
-  Star,
-  MapPin,
-} from "lucide-react";
+import { Heart, Star, MapPin } from "lucide-react";
+import ListingStatusBadge from "./ListingStatusBadge"; // 👈 استيراد المكون الجديد
+import type { ListingStatus } from "./types";
 
 export type ListingCardProps = {
   id: string;
@@ -15,10 +13,10 @@ export type ListingCardProps = {
   rating: number;
   category: string;
   href: string;
+  status?: ListingStatus; // 👈 استخدام النوع المعرف لديك
 };
 
 export default function ListingCard({
-  id,
   title,
   location,
   image,
@@ -26,6 +24,7 @@ export default function ListingCard({
   rating,
   category,
   href,
+  status,
 }: ListingCardProps) {
   return (
     <Link
@@ -44,7 +43,6 @@ export default function ListingCard({
       "
     >
       <div className="relative h-[280px] overflow-hidden">
-
         <Image
           src={image}
           alt={title}
@@ -57,8 +55,14 @@ export default function ListingCard({
           "
         />
 
-        <div className="absolute left-5 top-5 rounded-full bg-white px-4 py-2 text-xs font-semibold">
-          {category}
+        {/* فئة الإعلان وشارة الحالة (Status Badge) */}
+        <div className="absolute left-5 top-5 flex items-center gap-2">
+          <div className="rounded-full bg-white/90 px-4 py-2 text-xs font-semibold backdrop-blur text-neutral-800">
+            {category}
+          </div>
+
+          {/* 👈 عرض الشارة هنا عند وجود الحالة */}
+          {status && <ListingStatusBadge status={status} />}
         </div>
 
         <button
@@ -66,89 +70,41 @@ export default function ListingCard({
             absolute
             right-5
             top-5
-
             flex
             h-11
             w-11
             items-center
             justify-center
-
             rounded-full
-
             bg-white/90
             backdrop-blur
-
             transition
-
             hover:scale-110
           "
         >
-          <Heart
-            className="h-5 w-5"
-          />
+          <Heart className="h-5 w-5 text-neutral-600" />
         </button>
-
       </div>
 
       <div className="p-6">
-
         <div className="flex items-center justify-between">
-
           <div className="flex items-center gap-2 text-gray-500">
-
             <MapPin className="h-4 w-4" />
-
-            <span className="text-sm">
-
-              {location}
-
-            </span>
-
+            <span className="text-sm">{location}</span>
           </div>
 
           <div className="flex items-center gap-1">
-
-            <Star
-              className="
-                h-4
-                w-4
-                fill-[#C9956B]
-                text-[#C9956B]
-              "
-            />
-
-            <span className="text-sm font-medium">
-
-              {rating}
-
-            </span>
-
+            <Star className="h-4 w-4 fill-[#C9956B] text-[#C9956B]" />
+            <span className="text-sm font-medium">{rating}</span>
           </div>
-
         </div>
 
-        <h3 className="mt-4 text-2xl font-bold">
-
-          {title}
-
-        </h3>
+        <h3 className="mt-4 text-2xl font-bold text-neutral-900">{title}</h3>
 
         <div className="mt-8 flex items-end justify-between">
-
           <div>
-
-            <span className="text-3xl font-bold text-[#C9956B]">
-
-              {price}
-
-            </span>
-
-            <span className="ml-1 text-gray-500">
-
-              MAD
-
-            </span>
-
+            <span className="text-3xl font-bold text-[#C9956B]">{price}</span>
+            <span className="ml-1 text-gray-500">MAD</span>
           </div>
 
           <span
@@ -164,11 +120,8 @@ export default function ListingCard({
           >
             View
           </span>
-
         </div>
-
       </div>
-
     </Link>
   );
 }

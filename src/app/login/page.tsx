@@ -1,15 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 
 import Navbar from "@/components/navigation/Navbar";
 import STContainer from "@/components/shared/STContainer";
-import { signIn } from "@/lib/auth";
+import { signIn } from "@/lib/auth/browser";
 
 export default function LoginPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const nextPath = searchParams.get("next");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -17,20 +20,26 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     setLoading(true);
     setError("");
 
-    try {
-      await signIn(email, password);
-      router.push("/");
-      router.refresh();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Sign in failed");
-      setLoading(false);
-    }
+   try {
+  await signIn(email, password);
+
+  router.refresh();
+  router.push(nextPath ?? "/auth/redirect");
+} catch (err) {
+  setError(
+    err instanceof Error
+      ? err.message
+      : "Sign in failed"
+  );
+
+  setLoading(false);
+}
   }
 
   return (
@@ -40,7 +49,6 @@ export default function LoginPage() {
       <main className="min-h-screen bg-gradient-to-b from-[#FBF7F2] to-white py-16">
         <STContainer>
           <div className="mx-auto max-w-md rounded-3xl border bg-white p-8 shadow-sm">
-
             <h1 className="text-3xl font-bold">
               Welcome Back
             </h1>
@@ -53,7 +61,6 @@ export default function LoginPage() {
               onSubmit={handleSubmit}
               className="mt-8 space-y-5"
             >
-
               <input
                 type="email"
                 required
@@ -73,18 +80,18 @@ export default function LoginPage() {
               />
 
               {error && (
-                <p className="text-red-500">
+                <p className="text-sm text-red-500">
                   {error}
                 </p>
               )}
 
               <button
+                type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-black py-4 font-semibold text-white hover:bg-neutral-800"
+                className="w-full rounded-xl bg-black py-4 font-semibold text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? "Signing in..." : "Login"}
               </button>
-
             </form>
 
             <p className="mt-6 text-center text-gray-500">
@@ -96,7 +103,6 @@ export default function LoginPage() {
                 Create one
               </Link>
             </p>
-
           </div>
         </STContainer>
       </main>

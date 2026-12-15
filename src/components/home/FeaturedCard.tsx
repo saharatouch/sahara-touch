@@ -24,151 +24,152 @@ export default function FeaturedCard({
       <article
         className="
           group
+          flex
+          flex-row
+          sm:flex-col
           overflow-hidden
-          rounded-[34px]
+          rounded-2xl
+          sm:rounded-3xl
           border
           border-[#ECE6DE]
           bg-white
           transition-all
-          duration-500
-          hover:-translate-y-2
-          hover:shadow-[0_25px_80px_rgba(0,0,0,.12)]
+          duration-300
+          hover:-translate-y-1
+          hover:shadow-[0_15px_40px_rgba(0,0,0,.08)]
         "
       >
-        <div className="relative h-[320px] overflow-hidden">
+        {/* Header Image Container */}
+        <div className="relative w-28 xs:w-36 sm:w-full h-auto sm:h-52 shrink-0 overflow-hidden">
           <ListingImage
             src={apartment.image_url}
             alt={apartment.title}
             priority={false}
             className="
+              h-full
+              w-full
               object-cover
               transition-all
-              duration-700
-              group-hover:scale-110
+              duration-500
+              group-hover:scale-105
             "
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent hidden sm:block" />
 
-          <div className="absolute left-5 top-5">
+          {/* Badge - Hidden on mobile row to keep it clean */}
+          <div className="absolute left-2 top-2 sm:left-4 sm:top-4 hidden sm:block">
             <span
               className="
                 rounded-full
                 bg-white/90
-                px-4
-                py-2
-                text-xs
+                px-2.5
+                py-1
+                text-[10px]
                 font-semibold
                 uppercase
                 tracking-wider
-                backdrop-blur-xl
+                text-[#161616]
+                backdrop-blur-md
               "
             >
               Luxury Stay
             </span>
           </div>
 
-          <div className="absolute right-5 top-5">
+          {/* Favorite Button */}
+          <div className="absolute right-2 top-2 sm:right-4 sm:top-4">
             <FavoriteButton />
           </div>
 
+          {/* Rating */}
           <div
             className="
               absolute
-              bottom-5
-              left-5
+              bottom-2
+              left-2
+              sm:bottom-4
+              sm:left-4
               flex
               items-center
-              gap-2
+              gap-1
               rounded-full
               bg-white/90
-              px-4
-              py-2
-              backdrop-blur-xl
+              px-2
+              py-0.5
+              sm:px-2.5
+              sm:py-1
+              backdrop-blur-md
             "
           >
             <Star
-              size={16}
+              size={11}
               className="fill-[#C9956B] text-[#C9956B]"
             />
 
-            <span className="text-sm font-semibold">
+            <span className="text-[11px] sm:text-xs font-bold text-[#161616]">
               {apartment.rating.toFixed(1)}
-            </span>
-
-            <span className="text-sm text-gray-500">
-              ({apartment.reviews_count})
             </span>
           </div>
         </div>
 
-        <div className="space-y-6 p-7">
-          <div>
-            <div className="flex items-center gap-2 text-[#C9956B]">
-              <MapPin size={16} />
-
-              <span className="text-sm font-medium">
+        {/* Card Body */}
+        <div className="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
+          <div className="space-y-1 sm:space-y-2">
+            <div className="flex items-center gap-1 text-[#C9956B]">
+              <MapPin size={12} />
+              <span className="text-[11px] sm:text-xs font-medium">
                 {apartment.city}
               </span>
             </div>
 
-            <h3 className="mt-3 text-[26px] font-bold leading-tight">
+            <h3 className="text-xs sm:text-lg font-bold leading-snug text-[#161616] line-clamp-1">
               {apartment.title}
             </h3>
-          </div>
 
-          <div className="flex items-center gap-6 text-gray-500">
-            <div className="flex items-center gap-2">
-              <BedDouble size={18} />
-
-              <span className="text-sm">
-                {apartment.bedrooms} Beds
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <Bath size={18} />
-
-              <span className="text-sm">
-                {apartment.bathrooms} Baths
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <Users size={18} />
-
-              <span className="text-sm">
-                {apartment.guests} Guests
-              </span>
-            </div>
-          </div>
-
-          <div className="h-px bg-[#ECE7DE]" />
-
-          <div className="flex items-end justify-between">
-            <div>
-              <p className="text-sm text-gray-500">
-                Starting from
-              </p>
-
-              <div className="mt-1 flex items-end gap-1">
-                <span className="text-3xl font-bold text-[#C9956B]">
-                  {apartment.price.toLocaleString()}
-                </span>
-
-                <span className="pb-1 text-sm text-gray-500">
-                  {apartment.currency} / night
-                </span>
+            {/* Amenities Features */}
+            <div className="flex items-center gap-2 text-gray-500 pt-0.5">
+              <div className="flex items-center gap-1">
+                <BedDouble size={12} />
+                <span className="text-[10px] sm:text-xs">{apartment.bedrooms} Bds</span>
               </div>
+
+              <div className="flex items-center gap-1">
+                <Bath size={12} />
+                <span className="text-[10px] sm:text-xs">{apartment.bathrooms} Ba</span>
+              </div>
+
+              <div className="flex items-center gap-1">
+                <Users size={12} />
+                <span className="text-[10px] sm:text-xs">{apartment.guests} G</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="h-px bg-[#ECE7DE] my-1.5 hidden sm:block" />
+
+          {/* Card Footer: Price & CTA */}
+          <div className="flex items-center justify-between pt-1">
+            <div className="flex items-baseline gap-1">
+              <span className="text-sm sm:text-xl font-extrabold text-[#C9956B]">
+                {apartment.price.toLocaleString()}
+              </span>
+
+              <span className="text-[9px] sm:text-[10px] text-gray-500">
+                {apartment.currency} / night
+              </span>
             </div>
 
             <span
               className="
                 rounded-full
                 bg-[#F7F3ED]
-                px-6
-                py-3
-                text-sm
+                px-2.5
+                py-1
+                sm:px-3.5
+                sm:py-1.5
+                text-[10px]
+                sm:text-xs
                 font-semibold
                 text-[#C9956B]
                 transition-all
@@ -177,7 +178,7 @@ export default function FeaturedCard({
                 group-hover:text-white
               "
             >
-              View Details
+              View
             </span>
           </div>
         </div>

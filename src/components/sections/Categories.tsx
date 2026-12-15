@@ -43,87 +43,32 @@ const categories = [
 
 export default function Categories() {
   return (
-    <section className="relative overflow-hidden bg-[#F8F6F3] py-24">
-
-      {/* Background */}
-
-      <div className="absolute inset-0">
-
-        <div className="absolute left-[-120px] top-[-120px] h-[320px] w-[320px] rounded-full bg-[#C9956B]/5 blur-3xl" />
-
-        <div className="absolute bottom-[-150px] right-[-150px] h-[380px] w-[380px] rounded-full bg-[#C9956B]/5 blur-3xl" />
-
+    <section className="relative overflow-hidden bg-[#FAF8F5] py-4 sm:py-6 md:py-8">
+      {/* Background Lights */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute left-[-80px] top-[-80px] h-[160px] w-[160px] sm:h-[240px] sm:w-[240px] rounded-full bg-[#C9956B]/10 blur-3xl" />
+        <div className="absolute bottom-[-100px] right-[-100px] h-[200px] w-[200px] sm:h-[280px] sm:w-[280px] rounded-full bg-[#C9956B]/10 blur-3xl" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-6">
-
-        {/* Heading */}
-
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-
-          <span
-            className="
-            inline-flex
-            items-center
-            rounded-full
-            border
-            border-[#E6D5BF]
-            bg-[#F7ECDF]
-            px-5
-            py-2
-            text-xs
-            font-semibold
-            uppercase
-            tracking-[0.25em]
-            text-[#C9956B]
-          "
-          >
+      <div className="relative mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+        {/* Heading Header */}
+        <div className="mx-auto mb-4 sm:mb-6 max-w-2xl text-center">
+          <span className="inline-flex items-center rounded-full border border-[#E8D0B0]/40 bg-[#F7ECDF]/60 px-3 py-0.5 text-[9px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#C9956B] backdrop-blur-xs">
             Premium Services
           </span>
 
-          <h2
-            className="
-            mt-6
-            text-4xl
-            font-bold
-            tracking-tight
-            text-[#161616]
-            md:text-5xl
-          "
-          >
-            Everything You Need
-            <br />
-            In One Place
+          <h2 className="mt-2 font-sans text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#161616] leading-tight">
+            Everything You Need <span className="hidden xs:inline">In One Place</span>
           </h2>
 
-          <p
-            className="
-            mx-auto
-            mt-6
-            max-w-2xl
-            text-[17px]
-            leading-8
-            text-[#6B7280]
-          "
-          >
-            Discover luxury accommodations, premium mobility,
-            unforgettable experiences and airport transfers
-            across Southern Morocco with one elegant platform.
+          <p className="mx-auto mt-1.5 max-w-xl font-sans text-[11px] sm:text-xs md:text-sm leading-relaxed text-[#6B7280]">
+            Discover luxury accommodations, premium mobility, unforgettable
+            experiences and airport transfers across Southern Morocco.
           </p>
-
         </div>
 
-        {/* Cards */}
-
-        <div
-          className="
-          grid
-          gap-7
-          sm:grid-cols-2
-          lg:grid-cols-3
-          xl:grid-cols-5
-        "
-        >
+        {/* Dynamic Responsive Grid Layout (3 cards per row on mobile, 5 on large screens) */}
+        <div className="grid grid-cols-2 min-[420px]:grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3.5 lg:gap-4">
           {categories.map((category) => (
             <CategoryCard
               key={category.title}
@@ -134,9 +79,7 @@ export default function Categories() {
             />
           ))}
         </div>
-
       </div>
-
     </section>
   );
 }

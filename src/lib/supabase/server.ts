@@ -27,3 +27,9 @@ export async function createClient() {
     }
   );
 }
+
+/**
+ * Compatibility alias for the existing server-side repositories and pages.
+ * New code should import `createClient` directly.
+ */
+export const createServerSupabaseClient = createClient;

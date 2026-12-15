@@ -1,68 +1,74 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Inter } from "next/font/google";
+import { Playfair_Display } from "next/font/google";
 
 import SearchBar from "@/components/search/SearchBar";
 import STContainer from "@/components/shared/STContainer";
 import { Button } from "@/components/ui/button";
 
-// Font خاص غير بـ l-paragraph
-const paragraphFont = Inter({
+// Luxury Editorial Font for Headline
+const luxuryFont = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["600", "700"],
+  style: ["normal", "italic"],
 });
+
+// Modern Clean Font for Subtitle & UI
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[55vh] md:min-h-[60vh] flex items-center mb-24 md:mb-36">
-      
-      {/* Background Image Container */}
-      <div className="absolute inset-0 overflow-hidden">
-        <Image
-          src="/images/hero.png"
-          alt="Southern Morocco"
-          fill
-          priority
-          className="object-cover object-center"
-        />
+    <section className="relative min-h-[480px] sm:min-h-[520px] md:min-h-[560px] w-full flex items-center mb-4 sm:mb-6">
+      {/* Background wrapper */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0">
+          <Image
+            src="/images/hero.png"
+            alt="Southern Morocco"
+            fill
+            priority
+            className="object-cover object-center"
+          />
 
-        {/* Overlays */}
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/30 to-[#F8F5F2]" />
+          {/* Softer Overlay & Light Bottom Gradient */}
+          <div className="absolute inset-0 bg-black/35 backdrop-blur-[0.5px]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/10 to-[#FAF8F5]/60" />
+        </div>
       </div>
 
-      <STContainer className="relative z-10 w-full pt-20 pb-8">
-        <div className="mx-auto flex max-w-5xl flex-col items-center text-center text-white">
-          
+      <STContainer className="relative z-10 w-full pt-6 sm:pt-8 pb-4">
+        <div className="mx-auto flex max-w-4xl flex-col items-center text-center text-white px-2">
           {/* Badge */}
-          <span className="mb-3 rounded-full border border-[#C9A96E]/70 bg-[#C9A96E]/10 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#D8B67A] backdrop-blur-md">
+          <span className={`mb-2.5 rounded-full border border-[#C9A96E]/60 bg-black/30 px-3.5 py-0.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#D8B67A] backdrop-blur-md ${"font-sans"}`}>
             Discover Southern Morocco
           </span>
 
-          {/* Title */}
-          <h1 className="text-3xl font-semibold leading-tight tracking-[-0.02em] text-white md:text-4xl lg:text-5xl">
+          {/* Luxury Title - Single Line */}
+          <h1
+            className={`w-full whitespace-nowrap text-lg sm:text-3xl md:text-4xl lg:text-[2.6rem] font-bold tracking-tight text-white drop-shadow-md leading-tight ${luxuryFont.className}`}
+          >
             Discover the Soul of Southern Morocco
           </h1>
 
-          {/* Description - L-font mbeddel غير هنا */}
-          <p className={`mt-3 text-sm leading-relaxed text-white/90 md:text-base ${paragraphFont.className}`}>
-            <span className="lg:whitespace-nowrap">
-              Experience luxury accommodations, premium transportation and authentic adventures in
-            </span>
-            <span className="block mt-1">
-              {" "}
-              <span className="font-semibold text-[#D8B67A]">
+          {/* Description */}
+          <p
+            className={`mt-2.5 text-xs sm:text-sm md:text-base leading-relaxed text-white/90 max-w-xl font-normal drop-shadow-sm ${"font-sans"}`}
+          >
+            <span className="sm:whitespace-nowrap">
+              Experience luxury, premium in <span className="font-semibold text-[#D8B67A]">
                 Laayoune, Southern Morocco.
               </span>
+            </span>
+            <span className="block mt-0.5">
+           
             </span>
           </p>
 
           {/* Buttons */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <div className={`mt-4 flex flex-wrap items-center justify-center gap-2.5 ${"font-sans"}`}>
             <Link href="/search">
               <Button
                 size="sm"
-                className="h-10 rounded-full bg-[#C9A96E] px-6 text-xs font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-[#b98d57]"
+                className="h-8 sm:h-9 rounded-full bg-[#C9A96E] px-5 text-xs font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-[#b98d57]"
               >
                 Explore
               </Button>
@@ -72,20 +78,17 @@ export default function Hero() {
               <Button
                 size="sm"
                 variant="secondary"
-                className="h-10 rounded-full border border-white/30 bg-white/10 px-6 text-xs text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20"
+                className="h-8 sm:h-9 rounded-full border border-white/30 bg-white/10 px-5 text-xs font-medium text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20"
               >
                 Become Partner
               </Button>
             </Link>
           </div>
 
-          {/* SearchBar */}
-          <div className="relative z-30 mt-6 w-full max-w-[800px]">
-            <SearchBar
-              className="border border-white/20 bg-white/95 shadow-[0_15px_40px_rgba(0,0,0,.12)] backdrop-blur-xl"
-            />
+          {/* SearchBar Container */}
+          <div className="relative z-30 mt-5 sm:mt-6 w-full max-w-[720px]">
+            <SearchBar className="border border-white/20 bg-white/95 shadow-[0_15px_40px_rgba(0,0,0,.12)] backdrop-blur-xl" />
           </div>
-
         </div>
       </STContainer>
     </section>

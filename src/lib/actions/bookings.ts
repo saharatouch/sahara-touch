@@ -9,6 +9,7 @@ import {
   cancelBooking,
   updateBookingStatus,
 } from "@/lib/bookings";
+import { checkListingAvailability } from "@/lib/supabase/services/bookings";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export async function submitBookingAction(payload: NewBooking) {
@@ -21,9 +22,28 @@ export async function submitBookingAction(payload: NewBooking) {
     redirect("/login?next=/bookings/new");
   }
 
-  await createBooking(user.id, payload);
+  // 1. التحقق من التوفر عبر خدمة محرك الحجوزات قبل إدراج الحجز
+  const availability = await checkListingAvailability(
+    payload.listing_id,
+    payload.check_in,
+    payload.check_out
+  );
+
+  if (!availability.isAvailable) {
+    return {
+      success: false,
+      error: availability.reason || "Dates selected are fully booked.",
+    };
+  }
+
+  // 2. إنشاء الحجز في قاعدة البيانات
+  const booking = await createBooking(user.id, payload);
+
   revalidatePath("/bookings");
-  redirect("/bookings/success");
+  revalidatePath("/partner/bookings");
+
+  // 3. التوجيه لصفحة النجاح حاملة رقم الحجز أو الـ Ref
+  redirect(`/bookings/success?ref=${booking.booking_number || booking.id}`);
 }
 
 export async function cancelBookingAction(id: string) {
@@ -39,6 +59,9 @@ export async function cancelBookingAction(id: string) {
   await cancelBooking(id);
   revalidatePath("/bookings");
   revalidatePath(`/bookings/${id}`);
+  revalidatePath("/partner/bookings");
+
+  return { success: true };
 }
 
 export async function updateBookingStatusAction(
@@ -56,4 +79,7 @@ export async function updateBookingStatusAction(
 
   await updateBookingStatus(id, status);
   revalidatePath("/partner/bookings");
+  revalidatePath("/bookings");
+
+  return { success: true };
 }

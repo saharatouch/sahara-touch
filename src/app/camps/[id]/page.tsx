@@ -1,111 +1,68 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import CampHeader from "@/components/camps-details/campHeader";
+import CampGallery from "@/components/camps-details/campGallery";
+import CampDescription from "@/components/camps-details/campDescription";
+import CampAmenities from "@/components/camps-details/campAmenities";
+import CampHost from "@/components/camps-details/campHost";
+import CampMap from "@/components/camps-details/campMap";
+import CampReviews from "@/components/camps-details/campReviews";
+import SimilarCamps from "@/components/camps-details/SimilarCamps";
+import BookingCard from "@/components/booking/BookingCard";
 
-import Navbar from "@/components/navigation/Navbar";
-import STContainer from "@/components/shared/STContainer";
-import ImageGallery from "@/components/ui/ImageGallery";
-
-import { getCamp } from "@/lib/camps";
-
-type Props = {
-  params: Promise<{
-    id: string;
-  }>;
-};
-
-export default async function CampDetailsPage({ params }: Props) {
+export default async function CampDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
 
-  const camp = await getCamp(id);
-
-  if (!camp) {
-    notFound();
-  }
+  // افتراض بيانات الإعلان أو جلبه من الـ Repository الخاص بك
+  const campData = {
+    id: id,
+    owner_id: "partner-owner-uuid",
+    title: "Bivouac Nomad Dunes Sahara",
+    location: "Dunes de Laâyoune",
+    price: 450,
+    rating: 4.9,
+    reviewsCount: 52,
+    images: [
+      "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+    ],
+  };
 
   return (
-    <>
-      <Navbar />
+    <main className="min-h-screen bg-[#F8F6F3] py-10 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <CampHeader
+          title={campData.title}
+          location={campData.location}
+          rating={campData.rating}
+          reviewsCount={campData.reviewsCount}
+        />
 
-      <main className="min-h-screen bg-gradient-to-b from-[#FBF7F2] to-white py-10">
-        <STContainer>
+        <CampGallery images={campData.images} title={campData.title} />
 
-          <ImageGallery
-            title={camp.title}
-            images={[
-              camp.image_url,
-              camp.image_url_2 ?? "",
-              camp.image_url_3 ?? "",
-              camp.image_url_4 ?? "",
-            ]}
-          />
-
-          <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr]">
-
-            <div>
-
-              <h1 className="text-4xl font-bold">
-                {camp.title}
-              </h1>
-
-              <p className="mt-3 text-lg text-gray-600">
-                📍 {camp.city}
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-6">
-
-                <span>👥 {camp.capacity} Guests</span>
-
-                {camp.breakfast && (
-                  <span>🥐 Breakfast Included</span>
-                )}
-
-                {camp.dinner && (
-                  <span>🍽 Dinner Included</span>
-                )}
-
-                <span>
-                  ⭐ {camp.rating} ({camp.reviews_count})
-                </span>
-
-              </div>
-
-              <div className="mt-10">
-
-                <h2 className="text-2xl font-bold">
-                  Description
-                </h2>
-
-                <p className="mt-4 leading-8 text-gray-700">
-                  {camp.description}
-                </p>
-
-              </div>
-
-            </div>
-
-            <aside className="rounded-2xl border bg-white p-6 shadow">
-
-              <h2 className="text-3xl font-bold text-[#C9A96E]">
-                {camp.price} MAD
-              </h2>
-
-              <p className="mt-2 text-gray-500">
-                Per night
-              </p>
-
-              <Link
-                href={`/bookings/new?id=${camp.id}&type=camp&price=${camp.price}`}
-                className="mt-8 block w-full rounded-xl bg-black py-4 text-center text-lg font-semibold text-white transition hover:bg-neutral-800"
-              >
-                Book Camp
-              </Link>
-
-            </aside>
-
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <div className="flex flex-col gap-8 lg:col-span-2">
+            <CampDescription />
+            <CampAmenities />
+            <CampHost />
+            <CampMap />
+            <CampReviews rating={campData.rating} reviewsCount={campData.reviewsCount} />
           </div>
 
-        </STContainer>
-      </main>
-    </>
+          <div className="lg:col-span-1">
+            <div className="sticky top-24">
+              <BookingCard
+                listingId={campData.id}
+                partnerId={campData.owner_id}
+                price={campData.price}
+                unit="/nuit"
+                maxGuests={6}
+              />
+            </div>
+          </div>
+        </div>
+
+        <SimilarCamps />
+      </div>
+    </main>
   );
 }

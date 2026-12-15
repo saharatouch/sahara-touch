@@ -1,37 +1,67 @@
 import Navbar from "@/components/navigation/Navbar";
 import STContainer from "@/components/shared/STContainer";
-import CampCard from "@/components/camps/CampCard";
+import CampHero from "@/components/camps/CampHero";
+import CampFilters from "@/components/camps/CampFilters";
+import CampGrid from "@/components/camps/CampGrid";
+import Pagination from "@/components/camps/Pagination";
 
-import { getCamps } from "@/lib/camps";
+// 👈 Bdli getCamps b-getCampsListings hna
+import { getCampsListings } from "@/lib/repositories/camps";
 
-export default async function CampsPage() {
-  const camps = await getCamps();
+type CampsPageProps = {
+  searchParams: Promise<{
+    location?: string;
+    rating?: string;
+    capacity?: string;
+    search?: string;
+  }>;
+};
+
+export default async function CampsPage({ searchParams }: CampsPageProps) {
+  const resolvedParams = await searchParams;
+
+  let camps: any[] = [];
+
+  try {
+    const minRating =
+      resolvedParams.rating && resolvedParams.rating !== "Any"
+        ? Number(resolvedParams.rating)
+        : undefined;
+
+    const capacity =
+      resolvedParams.capacity && resolvedParams.capacity !== "Any"
+        ? Number(resolvedParams.capacity)
+        : undefined;
+
+    // 👈 Call getCampsListings hna
+    camps = await getCampsListings();
+  } catch (error) {
+    console.error("Failed to load camps:", error);
+    camps = [];
+  }
 
   return (
     <>
       <Navbar />
 
-      <main className="min-h-screen bg-gradient-to-b from-[#FBF7F2] to-white py-10">
-        <STContainer>
-          <div className="mb-10">
-            <h1 className="text-4xl font-bold">
-              Desert Camps
-            </h1>
+      <main className="min-h-screen bg-[#FAF8F5]">
+        <CampHero />
 
-            <p className="mt-3 text-gray-600">
-              Discover the best camps in the Moroccan Sahara.
-            </p>
-          </div>
+        {/* Results Section */}
+        <section className="py-8 sm:py-12">
+          <STContainer>
+            {/* Filter Bar */}
+            <CampFilters />
 
-          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-            {camps.map((camp) => (
-              <CampCard
-                key={camp.id}
-                camp={camp}
-              />
-            ))}
-          </div>
-        </STContainer>
+            {/* Grid Layout */}
+            <CampGrid camps={camps} />
+
+            {/* Pagination */}
+            <div className="mt-12 flex justify-center">
+              <Pagination />
+            </div>
+          </STContainer>
+        </section>
       </main>
     </>
   );

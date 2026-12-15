@@ -1,14 +1,14 @@
 export const COLORS = {
-  primary: "#C9A96E",
-  primaryDark: "#B88D58",
+  primary: "#C9956B",
+  primaryDark: "#B8875B",
 
   background: "#FAF8F5",
   surface: "#FFFFFF",
 
-  text: "#111827",
-  textMuted: "#6B7280",
+  text: "#1D1A17",
+  textMuted: "#716A63",
 
-  border: "#E8E2D8",
+  border: "#ECE7DE",
 
   success: "#16A34A",
   danger: "#DC2626",

@@ -1,115 +1,68 @@
 import Navbar from "@/components/navigation/Navbar";
 import STContainer from "@/components/shared/STContainer";
-
 import ApartmentsHero from "@/components/apartments/ApartmentsHero";
 import StayFilters from "@/components/apartments/StayFilters";
-import ApartmentCard from "@/components/apartments/ApartmentCard";
+import ApartmentGrid from "@/components/apartments/ApartmentGrid";
 import Pagination from "@/components/apartments/Pagination";
 
-import { getApartments } from "@/lib/apartments";
+// ⚠️ تأكد من اسم الملف بالضبط (apartments أو apartment)
+import { getApartments } from "@/lib/repositories/apartments";
 
-export default async function ApartmentsPage() {
-  const apartments = await getApartments();
+type ApartmentsPageProps = {
+  searchParams: Promise<{
+    city?: string;
+    rating?: string;
+    beds?: string;
+    search?: string;
+  }>;
+};
+
+export default async function ApartmentsPage({ searchParams }: ApartmentsPageProps) {
+  const resolvedParams = await searchParams;
+
+  let apartments: any[] = [];
+
+  try {
+    // التأكد من تحويل القيم بدون مشاكل NaN
+    const minRating =
+      resolvedParams.rating && resolvedParams.rating !== "Any"
+        ? Number(resolvedParams.rating)
+        : undefined;
+
+    const bedrooms =
+      resolvedParams.beds && resolvedParams.beds !== "Any"
+        ? Number(resolvedParams.beds)
+        : undefined;
+
+    // استدعاء الدالة
+    apartments = await getApartments(); 
+  } catch (error) {
+    console.error("Failed to load apartments:", error);
+    apartments = [];
+  }
 
   return (
     <>
       <Navbar />
- 
 
-      <main className="min-h-screen bg-[#F8F6F3]">
-
-       
-
+      <main className="min-h-screen bg-[#FAF8F5]">
         <ApartmentsHero />
 
-        <StayFilters />
-
-        
-
-        {/* Results */}
-
-        <section className="py-16">
-
+        {/* Results Section */}
+        <section className="py-8 sm:py-12">
           <STContainer>
+            {/* Filter Bar */}
+            <StayFilters />
 
-            <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-
-              <div>
-
-                <span className="text-sm font-medium uppercase tracking-[0.18em] text-[#C9956B]">
-                  Premium Collection
-                </span>
-
-                <h2 className="mt-3 text-4xl font-bold tracking-tight text-[#181818]">
-                  {apartments.length} Luxury Stays
-                </h2>
-
-                <p className="mt-3 max-w-2xl text-lg text-[#6B7280]">
-                  Hand-picked apartments, boutique hotels and authentic desert
-                  accommodations carefully selected by Sahara Touch.
-                </p>
-
-              </div>
-
-              <select
-                className="
-                  rounded-2xl
-                  border
-                  border-[#ECE7DE]
-                  bg-white
-                  px-6
-                  py-3
-                  font-medium
-                  shadow-sm
-                  outline-none
-                  transition
-                  hover:border-[#C9956B]
-                  focus:border-[#C9956B]
-                "
-              >
-                <option>Recommended</option>
-                <option>Lowest Price</option>
-                <option>Highest Price</option>
-                <option>Top Rated</option>
-                <option>Newest</option>
-              </select>
-
-            </div>
-
-            {/* Cards */}
-
-            <div
-              className="
-                grid
-                gap-10
-                md:grid-cols-2
-                xl:grid-cols-3
-              "
-            >
-
-              {apartments.map((apartment) => (
-
-                <ApartmentCard
-                  key={apartment.id}
-                  apartment={apartment}
-                />
-
-              ))}
-
-            </div>
+            {/* Grid Layout */}
+            <ApartmentGrid apartments={apartments} />
 
             {/* Pagination */}
-
-            <div className="mt-20">
-
+            <div className="mt-12 flex justify-center">
               <Pagination />
-
             </div>
-
           </STContainer>
-
         </section>
-
       </main>
     </>
   );

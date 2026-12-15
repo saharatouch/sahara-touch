@@ -89,7 +89,7 @@ export default function CancellationPolicy() {
               <p className="mt-1 text-gray-600">
                 Cancellations made less than 48 hours before
                 arrival may incur partial charges according to
-                the host's policy.
+                the host&apos;s policy.
               </p>
 
             </div>

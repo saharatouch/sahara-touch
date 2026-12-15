@@ -2,40 +2,48 @@
 
 import { revalidatePath } from "next/cache";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import type { Car } from "@/types/car";
 
-type CarInput = Omit<Car, "id" | "rating" | "reviews_count" | "created_at">;
-
-export async function createCar(input: CarInput) {
+export async function getCars() {
   const supabase = await createServerSupabaseClient();
-  const { data, error } = await supabase
-    .from("cars")
-    .insert({ ...input, rating: 0, reviews_count: 0 })
-    .select()
-    .single();
 
-  if (error) throw error;
-  revalidatePath("/cars");
-  return data;
+  const { data, error } = await supabase
+    .from("listings")
+    .select(`
+      *,
+      car_details (*),
+      listing_images (
+        id,
+        image_url,
+        is_cover,
+        sort_order
+      )
+    `)
+    .eq("type", "car")
+    .eq("is_published", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Error fetching cars:", error);
+    return [];
+  }
+
+  // Format images and nested car details cleanly for the UI
+  return data.map((item) => ({
+    ...item,
+    car_details: item.car_details?.[0] || item.car_details || {},
+    images: item.listing_images
+      ?.sort((a: any, b: any) => (b.is_cover ? 1 : 0) - (a.is_cover ? 1 : 0))
+      .map((img: any) => img.image_url) || [],
+  }));
 }
 
-export async function updateCar(id: string, input: Partial<Car>) {
+export async function deleteCarListing(listingId: string) {
   const supabase = await createServerSupabaseClient();
-  const { data, error } = await supabase
-    .from("cars")
-    .update(input)
-    .eq("id", id)
-    .select()
-    .single();
+  const { error } = await supabase
+    .from("listings")
+    .delete()
+    .eq("id", listingId);
 
-  if (error) throw error;
-  revalidatePath("/cars");
-  return data;
-}
-
-export async function deleteCar(id: string) {
-  const supabase = await createServerSupabaseClient();
-  const { error } = await supabase.from("cars").delete().eq("id", id);
   if (error) throw error;
   revalidatePath("/cars");
 }

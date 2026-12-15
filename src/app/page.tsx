@@ -9,19 +9,19 @@ import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (
-    <>
+    <div className="min-h-screen bg-[#FAF8F5] overflow-x-hidden">
       <Navbar />
 
-      <main>
+      <main className="flex flex-col space-y-0">
         <Hero />
         <Categories />
         <Featured />
         <WhyUs />
-	 <Testimonials />
+        <Testimonials />
         <Stats />
       </main>
 
-     <Footer />
-    </>
+      <Footer />
+    </div>
   );
 }

@@ -3,9 +3,10 @@ export const ROUTES = {
   STAYS: "/apartments",
   CARS: "/cars",
   CAMPS: "/camps",
-  EXPERIENCES: "/search?service=tours",
+  EXPERIENCES: "/experiences",
   EVENTS: "/events",
   TRANSFERS: "/transport",
+  AIR_TRANSPORT: "/air-transport",
   PARTNER: "/partner/dashboard",
   LOGIN: "/login",
   REGISTER: "/register",
@@ -16,12 +17,27 @@ const listingRoutes = {
   car: ROUTES.CARS,
   camp: ROUTES.CAMPS,
   event: ROUTES.EVENTS,
-  tour: "/search?service=tours",
+  tour: ROUTES.EXPERIENCES,
   transfer: ROUTES.TRANSFERS,
 } as const;
 
 export function getListingRoute(type: string): string {
   return (
-    listingRoutes[type as keyof typeof listingRoutes] ?? "/"
+    listingRoutes[type as keyof typeof listingRoutes] ??
+    ROUTES.HOME
   );
+}
+
+/**
+ * Details URL for a listing.
+ *
+ * IMPORTANT:
+ * We use the Supabase listing UUID here.
+ * The details repositories will search by ID.
+ */
+export function getListingDetailsRoute(
+  type: string,
+  id: string
+): string {
+  return `${getListingRoute(type)}/${id}`;
 }

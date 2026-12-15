@@ -1,50 +1,26 @@
-import ApartmentCard from "./ApartmentCard";
 import type { Apartment } from "@/types/apartment";
+import ApartmentCard from "./ApartmentCard";
 
 type ApartmentGridProps = {
   apartments: Apartment[];
 };
 
-export default function ApartmentGrid({
-  apartments,
-}: ApartmentGridProps) {
-  if (apartments.length === 0) {
+export default function ApartmentGrid({ apartments }: ApartmentGridProps) {
+  if (!apartments || apartments.length === 0) {
     return (
-      <div className="py-24 text-center">
-        <h3 className="text-2xl font-bold">
-          No stays found
-        </h3>
-
-        <p className="mt-3 text-gray-500">
-          Try another destination or adjust your filters.
+      <div className="py-16 text-center">
+        <p className="text-lg font-medium text-gray-600">
+          لم يتم العثور على أي عقارات تطابق بحثك.
         </p>
       </div>
     );
   }
 
   return (
-    <section className="pb-20">
-
-      <div
-        className="
-          mx-auto
-          grid
-          max-w-7xl
-          gap-8
-          px-6
-
-          md:grid-cols-2
-          xl:grid-cols-3
-        "
-      >
-        {apartments.map((apartment) => (
-          <ApartmentCard
-            key={apartment.id}
-            apartment={apartment}
-          />
-        ))}
-      </div>
-
-    </section>
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {apartments.map((apartment) => (
+        <ApartmentCard key={apartment.id} apartment={apartment} />
+      ))}
+    </div>
   );
 }

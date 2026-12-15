@@ -128,7 +128,7 @@ export default function Testimonials() {
                   text-gray-600
                 "
               >
-                "{item.text}"
+                &quot;{item.text}&quot;
               </p>
 
               <div className="mt-10 flex items-center gap-4">

@@ -1,5 +1,7 @@
 "use client";
 
+import { MapPin, Sparkles, ShieldCheck, Zap } from "lucide-react";
+
 type ApartmentDescriptionProps = {
   description: string | null;
 };
@@ -7,147 +9,64 @@ type ApartmentDescriptionProps = {
 export default function ApartmentDescription({
   description,
 }: ApartmentDescriptionProps) {
+  const highlights = [
+    {
+      icon: <MapPin className="text-[#C9956B]" size={20} />,
+      title: "Prime Location",
+      desc: "Close to city hotspots, local markets & dining.",
+    },
+    {
+      icon: <Sparkles className="text-[#C9956B]" size={20} />,
+      title: "Luxury Interior",
+      desc: "Handcrafted details with premium furnishings.",
+    },
+    {
+      icon: <ShieldCheck className="text-[#C9956B]" size={20} />,
+      title: "Verified Quality",
+      desc: "Personally inspected for comfort and safety.",
+    },
+    {
+      icon: <Zap className="text-[#C9956B]" size={20} />,
+      title: "Instant Confirmation",
+      desc: "Seamless booking with immediate confirmation.",
+    },
+  ];
+
   return (
-    <section className="mt-14">
-
-      <div
-        className="
-        rounded-[34px]
-        border
-        border-[#ECE7DE]
-        bg-white
-        p-10
-        shadow-sm
-      "
-      >
-
-        {/* Title */}
-
-        <h2
-          className="
-          text-3xl
-          font-bold
-          tracking-tight
-          text-[#181818]
-        "
-        >
+    <section className="space-y-8">
+      <div>
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#0F3040]">
           About this stay
         </h2>
-
-        {/* Text */}
-
-        <div
-          className="
-          mt-7
-          space-y-6
-          text-[17px]
-          leading-9
-          text-gray-600
-        "
-        >
-
+        <div className="mt-4 space-y-4 text-base sm:text-lg leading-relaxed text-gray-600">
           <p>
             {description ??
-              "A thoughtfully prepared stay for guests who value comfort, calm and a sense of place."}
+              "A thoughtfully prepared stay for guests who value comfort, calm, and an authentic sense of place."}
           </p>
-
           <p>
-            Carefully designed for travelers seeking comfort,
-            elegance and authentic hospitality in
+            Carefully curated for travelers seeking refinement, comfort, and authentic Sahrawi hospitality in{" "}
             <span className="font-semibold text-[#C9956B]">
-              {" "}Laayoune, Southern Morocco
+              Laayoune, Southern Morocco
             </span>.
           </p>
-
-          <p>
-            Enjoy spacious interiors, premium finishes,
-            natural lighting, modern furniture and a peaceful
-            atmosphere suitable for families, couples and
-            business travelers.
-          </p>
-
         </div>
-
-        {/* Highlights */}
-
-        <div
-          className="
-          mt-10
-          grid
-          gap-5
-          md:grid-cols-2
-          xl:grid-cols-4
-        "
-        >
-
-          <div
-            className="
-            rounded-2xl
-            bg-[#F8F6F3]
-            p-5
-          "
-          >
-            <h4 className="font-semibold">
-              Premium Location
-            </h4>
-
-            <p className="mt-2 text-sm text-gray-500">
-              Close to beaches, restaurants and city center.
-            </p>
-          </div>
-
-          <div
-            className="
-            rounded-2xl
-            bg-[#F8F6F3]
-            p-5
-          "
-          >
-            <h4 className="font-semibold">
-              Luxury Interior
-            </h4>
-
-            <p className="mt-2 text-sm text-gray-500">
-              Elegant furniture with premium materials.
-            </p>
-          </div>
-
-          <div
-            className="
-            rounded-2xl
-            bg-[#F8F6F3]
-            p-5
-          "
-          >
-            <h4 className="font-semibold">
-              Verified Quality
-            </h4>
-
-            <p className="mt-2 text-sm text-gray-500">
-              Every property is personally verified.
-            </p>
-          </div>
-
-          <div
-            className="
-            rounded-2xl
-            bg-[#F8F6F3]
-            p-5
-          "
-          >
-            <h4 className="font-semibold">
-              Instant Booking
-            </h4>
-
-            <p className="mt-2 text-sm text-gray-500">
-              Secure reservation with immediate confirmation.
-            </p>
-          </div>
-
-        </div>
-
       </div>
 
+      {/* HIGHLIGHT CARDS */}
+      <div className="grid gap-4 sm:grid-cols-2">
+        {highlights.map((item, index) => (
+          <div
+            key={index}
+            className="flex items-start gap-4 rounded-2xl border border-[#ECE7DE] bg-white p-5 shadow-sm transition hover:border-[#C9956B]/50 hover:shadow-md"
+          >
+            <div className="rounded-xl bg-[#F8F6F3] p-3">{item.icon}</div>
+            <div>
+              <h3 className="font-semibold text-[#0F3040]">{item.title}</h3>
+              <p className="mt-1 text-xs sm:text-sm text-gray-500">{item.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }

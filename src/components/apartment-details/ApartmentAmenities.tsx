@@ -1,19 +1,16 @@
-"use client";
-
 import {
-  Wifi,
-  Car,
-  Snowflake,
-  Tv,
-  CookingPot,
-  ShieldCheck,
   BedDouble,
   Bath,
   Users,
+  Wifi,
+  Car,
+  CookingPot,
+  Wind,
+  Tv,
   WashingMachine,
 } from "lucide-react";
 
-type ApartmentAmenitiesProps = {
+type Props = {
   bedrooms: number;
   bathrooms: number;
   guests: number;
@@ -35,158 +32,54 @@ export default function ApartmentAmenities({
   airConditioning,
   tv,
   washingMachine,
-}: ApartmentAmenitiesProps) {
+}: Props) {
   const amenities = [
-    wifi && {
-      icon: BedDouble,
-      title: `${bedrooms} Bedrooms`,
-      description: "Premium king-size beds",
-    },
-    parking && {
-      icon: Bath,
-      title: `${bathrooms} Bathrooms`,
-      description: "Luxury amenities included",
+    {
+      icon: <BedDouble size={22} />,
+      label: `${bedrooms} Bedroom${bedrooms > 1 ? "s" : ""}`,
+      show: bedrooms > 0,
     },
     {
-      icon: Users,
-      title: `${guests} Guests`,
-      description: "Comfortable accommodation",
+      icon: <Bath size={22} />,
+      label: `${bathrooms} Bathroom${bathrooms > 1 ? "s" : ""}`,
+      show: bathrooms > 0,
     },
     {
-      icon: Wifi,
-      title: "Fast WiFi",
-      description: "High-speed internet",
+      icon: <Users size={22} />,
+      label: `Up to ${guests} Guest${guests > 1 ? "s" : ""}`,
+      show: guests > 0,
     },
-    {
-      icon: Car,
-      title: "Private Parking",
-      description: "Secure parking available",
-    },
-    airConditioning && {
-      icon: Snowflake,
-      title: "Air Conditioning",
-      description: "Cooling & heating",
-    },
-    tv && {
-      icon: Tv,
-      title: "Smart TV",
-      description: "Netflix & streaming",
-    },
-    kitchen && {
-      icon: CookingPot,
-      title: "Full Kitchen",
-      description: "Modern equipment",
-    },
-    washingMachine && {
-      icon: WashingMachine,
-      title: "Washing machine",
-      description: "Laundry essentials for longer stays",
-    },
-    {
-      icon: ShieldCheck,
-      title: "Verified Stay",
-      description: "Trusted by Sahara Touch",
-    },
-  ].filter(Boolean) as Array<{
-    icon: typeof Wifi;
-    title: string;
-    description: string;
-  }>;
+    { icon: <Wifi size={22} />, label: "High-speed WiFi", show: wifi },
+    { icon: <Car size={22} />, label: "Free Private Parking", show: parking },
+    { icon: <CookingPot size={22} />, label: "Fully Equipped Kitchen", show: kitchen },
+    { icon: <Wind size={22} />, label: "Air Conditioning", show: airConditioning },
+    { icon: <Tv size={22} />, label: "Smart TV", show: tv },
+    { icon: <WashingMachine size={22} />, label: "Washing Machine", show: washingMachine },
+  ];
+
+  const visibleAmenities = amenities.filter((item) => item.show);
 
   return (
-    <section className="mt-12">
-
-      <h2
-        className="
-        mb-8
-        text-3xl
-        font-bold
-        tracking-tight
-        text-[#181818]
-      "
-      >
+    <section>
+      <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0F3040]">
         What this place offers
       </h2>
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-
-        {amenities.map((item, index) => {
-
-          const Icon = item.icon;
-
-          return (
-
-            <div
-              key={index}
-              className="
-              group
-              rounded-[26px]
-              border
-              border-[#ECE7DE]
-              bg-white
-              p-6
-              transition-all
-              duration-300
-              hover:-translate-y-1
-              hover:border-[#C9956B]
-              hover:shadow-xl
-            "
-            >
-
-              <div
-                className="
-                mb-5
-                flex
-                h-14
-                w-14
-                items-center
-                justify-center
-                rounded-2xl
-                bg-[#F8F6F3]
-                transition
-                group-hover:bg-[#C9956B]
-              "
-              >
-
-                <Icon
-                  size={24}
-                  className="
-                  text-[#C9956B]
-                  transition
-                  group-hover:text-white
-                "
-                />
-
-              </div>
-
-              <h3
-                className="
-                text-lg
-                font-semibold
-                text-[#181818]
-              "
-              >
-                {item.title}
-              </h3>
-
-              <p
-                className="
-                mt-2
-                text-sm
-                leading-6
-                text-gray-500
-              "
-              >
-                {item.description}
-              </p>
-
+      <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3">
+        {visibleAmenities.map((item, index) => (
+          <div
+            key={index}
+            className="flex items-center gap-3.5 rounded-2xl border border-[#ECE7DE] bg-white p-4 shadow-sm transition hover:border-[#C9956B]/50 hover:shadow-md"
+          >
+            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#F8F6F3] text-[#C9956B]">
+              {item.icon}
             </div>
-
-          );
-        })}
-
+            <span className="text-xs sm:text-sm font-semibold text-[#0F3040]">
+              {item.label}
+            </span>
+          </div>
+        ))}
       </div>
-
     </section>
   );
 }

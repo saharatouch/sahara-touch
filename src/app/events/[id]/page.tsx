@@ -1,105 +1,117 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getEventById } from "@/lib/repositories/events";
+import EventHeader from "@/components/events-details/eventHeader";
+import EventGallery from "@/components/events-details/eventGallery";
+import EventDescription from "@/components/events-details/eventDescription";
+import EventSchedule from "@/components/events-details/eventSchedule";
+import EventAmenities from "@/components/events-details/eventAmenities";
+import EventHost from "@/components/events-details/eventHost";
+import EventMap from "@/components/events-details/eventMap";
+import EventReviews from "@/components/events-details/eventReviews";
+import SimilarEvents from "@/components/events-details/Similarevents";
+import BookingCard from "@/components/booking/BookingCard";
 
-import Navbar from "@/components/navigation/Navbar";
-import STContainer from "@/components/shared/STContainer";
-import ImageGallery from "@/components/ui/ImageGallery";
+interface PageProps {
+  params: Promise<{ id: string }>;
+}
 
-import { getEvent } from "@/lib/events";
+function extractValidImageUrls(rawImages: unknown): string[] {
+  if (!Array.isArray(rawImages)) return [];
 
-type Props = {
-  params: Promise<{
-    id: string;
-  }>;
-};
+  return rawImages
+    .map((item) => {
+      if (typeof item === "string") {
+        const trimmed = item.trim();
+        return trimmed.length > 0 ? trimmed : null;
+      }
 
-export default async function EventDetailsPage({ params }: Props) {
+      if (item && typeof item === "object") {
+        const record = item as Record<string, unknown>;
+        for (const key of ["url", "src", "image_url", "publicUrl"]) {
+          const value = record[key];
+          if (typeof value === "string" && value.trim().length > 0) {
+            return value.trim();
+          }
+        }
+      }
+
+      return null;
+    })
+    .filter((src): src is string => Boolean(src));
+}
+
+export default async function EventDetailPage({ params }: PageProps) {
   const { id } = await params;
 
-  const event = await getEvent(id);
+  const event = await getEventById(id);
 
   if (!event) {
     notFound();
   }
 
+  const eventDetails = (event as any).event_details || (event as any).eventDetails || {};
+  const cleanImages = extractValidImageUrls(event.images);
+
   return (
-    <>
-      <Navbar />
+    <main className="min-h-screen bg-[#F8F6F3] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <EventHeader
+          title={event.title}
+          location={event.cityName || event.location || "Laâyoune"}
+          date={eventDetails.date || eventDetails.start_date || "Date non spécifiée"}
+          category={event.category || "Culture & Événement"}
+          rating={event.rating}
+          reviewsCount={event.reviewsCount}
+        />
 
-      <main className="min-h-screen bg-gradient-to-b from-[#FBF7F2] to-white py-10">
+        <EventGallery
+          images={cleanImages}
+          title={event.title}
+        />
 
-        <STContainer>
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <div className="flex flex-col gap-8 lg:col-span-2">
+            <EventDescription
+              description={event.description || eventDetails.description}
+              highlights={eventDetails.highlights || []}
+            />
 
-          <ImageGallery
-            title={event.title}
-            images={[
-              event.image_url,
-              event.image_url_2 ?? "",
-              event.image_url_3 ?? "",
-              event.image_url_4 ?? "",
-            ]}
-          />
+            <EventAmenities
+              venueType={eventDetails.venue_type || eventDetails.venueType}
+              organizer={eventDetails.organizer}
+              targetAudience={eventDetails.target_audience || eventDetails.targetAudience}
+              features={eventDetails.features || []}
+            />
 
-          <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr]">
+            <EventSchedule schedule={eventDetails.schedule || []} />
 
-            <div>
+            <EventHost organizer={eventDetails.organizer} />
 
-              <h1 className="text-4xl font-bold">
-                {event.title}
-              </h1>
+            <EventMap location={event.cityName || event.location} />
 
-              <p className="mt-3 text-lg text-gray-600">
-                📍 {event.city}
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-6">
-
-                <span>👥 {event.max_guests} Guests</span>
-
-                <span>⏳ {event.duration}</span>
-
-                <span>⭐ {event.rating} ({event.reviews_count})</span>
-
-              </div>
-
-              <div className="mt-10">
-
-                <h2 className="text-2xl font-bold">
-                  Description
-                </h2>
-
-                <p className="mt-4 leading-8 text-gray-700">
-                  {event.description}
-                </p>
-
-              </div>
-
-            </div>
-
-            <aside className="rounded-2xl border bg-white p-6 shadow">
-
-              <h2 className="text-3xl font-bold text-[#C9A96E]">
-                {event.price} MAD
-              </h2>
-
-              <p className="mt-2 text-gray-500">
-                Per person
-              </p>
-
-              <Link
-                href={`/bookings/new?id=${event.id}&type=event&price=${event.price}`}
-                className="mt-8 block w-full rounded-xl bg-black py-4 text-center text-lg font-semibold text-white transition hover:bg-neutral-800"
-              >
-                Book Event
-              </Link>
-
-            </aside>
-
+            <EventReviews
+              rating={event.rating}
+              reviewsCount={event.reviewsCount}
+            />
           </div>
 
-        </STContainer>
+          <div className="lg:col-span-1">
+            <div className="sticky top-24">
+              <BookingCard
+                listingId={event.id}
+                partnerId={event.owner_id || (event as any).partner_id}
+                price={event.price}
+                unit="/ticket"
+                maxGuests={10}
+              />
+            </div>
+          </div>
+        </div>
 
-      </main>
-    </>
+        <div className="mt-16 border-t border-[#ECE7DE] pt-12">
+          <SimilarEvents />
+        </div>
+      </div>
+    </main>
   );
 }

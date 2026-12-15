@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Building2, Car, Compass, Calendar, Sparkles } from "lucide-react";
+import { Building2, Car, Compass, Calendar, type LucideIcon } from "lucide-react";
 import { type SearchService } from "@/lib/search";
 
 export const DEFAULT_SEARCH_SERVICE: SearchService = "apartments";
@@ -11,7 +11,7 @@ interface ServiceSelectorProps {
   onChange: (value: SearchService) => void;
 }
 
-const SERVICES: { id: SearchService; label: string; icon: any }[] = [
+const SERVICES: { id: SearchService; label: string; icon: LucideIcon }[] = [
   { id: "apartments", label: "Apartments", icon: Building2 },
   { id: "cars", label: "Rental Cars", icon: Car },
   { id: "tours", label: "Tours & Camps", icon: Compass },

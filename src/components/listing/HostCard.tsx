@@ -1,120 +1,200 @@
-import Image from "next/image";
-import { ShieldCheck, Clock3, MessageCircle } from "lucide-react";
+"use client";
 
-type HostCardProps = {
-  hostName?: string;
-  avatar?: string;
+import Link from "next/link";
+
+import FavoriteButton from "@/components/ui/FavoriteButton";
+import ListingImage from "@/components/ui/ListingImage";
+import Rating from "@/components/ui/Rating";
+import ListingBadge from "./ListingBadge";
+
+export type ListingMeta = {
+  left?: string;
+  center?: string;
+  right?: string;
 };
 
-export default function HostCard({
-  hostName = "Sahara Touch Host",
- avatar = "https://ui-avatars.com/api/?name=Sahara+Touch&background=C9956B&color=ffffff&size=200",
-}: HostCardProps) {
+export type ListingItem = {
+  id: string;
+
+  type: string;
+
+  title: string;
+
+  city?: string;
+
+  description?: string | null;
+
+  price: number;
+
+  /*
+   * REAL COVER
+   * This must come from listing_images.
+   */
+  image_url: string | null;
+
+  /*
+   * Additional uploaded images.
+   */
+  image_url_2?: string | null;
+  image_url_3?: string | null;
+  image_url_4?: string | null;
+
+  rating?: number;
+
+  reviews_count?: number;
+
+  href: string;
+
+  priceLabel?: string;
+
+  meta?: ListingMeta;
+};
+
+type Props = {
+  item: ListingItem;
+};
+
+export default function ListingCard({
+  item,
+}: Props) {
+  /*
+   * Only uploaded images.
+   *
+   * No fallback image.
+   */
+  const images = [
+    item.image_url,
+    item.image_url_2,
+    item.image_url_3,
+    item.image_url_4,
+  ].filter(
+    (image): image is string =>
+      typeof image === "string" &&
+      image.trim().length > 0,
+  );
+
+  const cover = images[0] ?? null;
+
   return (
-    <section>
-
-      <div className="mb-8 h-px bg-[#ECE7DE]" />
-
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-
-        <div className="flex items-center gap-5">
-
-          <Image
-            src={avatar}
-            alt={hostName}
-            width={90}
-            height={90}
-            className="rounded-full object-cover border-4 border-[#F6EFE7]"
-          />
-
-          <div>
-
-            <h3 className="text-2xl font-bold">
-              Hosted by {hostName}
-            </h3>
-
-            <p className="mt-2 text-gray-500">
-              Superhost • 5 years hosting
+    <article className="group overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+      {/* IMAGE */}
+      <div className="relative h-64 overflow-hidden bg-[#F8F6F3]">
+        {cover ? (
+          <Link
+            href={item.href}
+            className="block h-full w-full"
+          >
+            <ListingImage
+              src={cover}
+              alt={item.title}
+              priority={false}
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </Link>
+        ) : (
+          <div className="flex h-full items-center justify-center">
+            <p className="text-sm text-gray-500">
+              No images uploaded
             </p>
-
           </div>
+        )}
 
+        {/* BADGE */}
+        <div className="absolute left-4 top-4 z-10">
+          <ListingBadge type={item.type} />
         </div>
 
-        <button
-          className="
-            rounded-2xl
-            border
-            border-[#C9956B]
-            px-6
-            py-3
-            font-semibold
-            text-[#C9956B]
-            transition
-            hover:bg-[#C9956B]
-            hover:text-white
-          "
+        {/* FAVORITE */}
+        <div
+          className="absolute right-4 top-4 z-10"
+          onClick={(event) =>
+            event.stopPropagation()
+          }
         >
-          Contact Host
-        </button>
+          <FavoriteButton
+            listingId={item.id}
+          />
+        </div>
 
+        {/* PHOTO COUNT */}
+        {images.length > 1 && (
+          <div className="absolute bottom-4 right-4 rounded-full bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur">
+            {images.length} photos
+          </div>
+        )}
       </div>
 
-      <div className="mt-10 grid gap-5 sm:grid-cols-3">
+      {/* CONTENT */}
+      <Link
+        href={item.href}
+        className="block"
+      >
+        <div className="p-5">
+          {/* TITLE */}
+          <h3 className="line-clamp-1 text-lg font-semibold text-[#111827]">
+            {item.title}
+          </h3>
 
-        <div className="rounded-2xl border border-[#ECE7DE] bg-white p-5">
+          {/* CITY */}
+          {item.city && (
+            <p className="mt-1 text-sm text-gray-500">
+              📍 {item.city}
+            </p>
+          )}
 
-          <ShieldCheck
-            className="mb-3 text-[#C9956B]"
-            size={24}
-          />
+          {/* META */}
+          {item.meta && (
+            <div className="mt-3 flex flex-wrap gap-3 text-sm text-gray-500">
+              {item.meta.left && (
+                <span>
+                  {item.meta.left}
+                </span>
+              )}
 
-          <h4 className="font-semibold">
-            Verified Host
-          </h4>
+              {item.meta.center && (
+                <span>
+                  {item.meta.center}
+                </span>
+              )}
 
-          <p className="mt-2 text-sm text-gray-500">
-            Identity and listing verified by Sahara Touch.
+              {item.meta.right && (
+                <span>
+                  {item.meta.right}
+                </span>
+              )}
+            </div>
+          )}
+
+          {/* RATING */}
+          {typeof item.rating ===
+            "number" &&
+            typeof item.reviews_count ===
+              "number" && (
+              <div className="mt-3">
+                <Rating
+                  rating={item.rating}
+                  reviews={
+                    item.reviews_count
+                  }
+                />
+              </div>
+            )}
+
+          {/* PRICE */}
+          <p className="mt-4 text-xl font-bold text-[#C9A96E]">
+            {Number(
+              item.price ?? 0,
+            ).toLocaleString("en-US")}{" "}
+            MAD
+
+            {item.priceLabel && (
+              <span className="ml-1 text-sm font-normal text-gray-500">
+                {item.priceLabel}
+              </span>
+            )}
           </p>
-
         </div>
-
-        <div className="rounded-2xl border border-[#ECE7DE] bg-white p-5">
-
-          <Clock3
-            className="mb-3 text-[#C9956B]"
-            size={24}
-          />
-
-          <h4 className="font-semibold">
-            Fast Response
-          </h4>
-
-          <p className="mt-2 text-sm text-gray-500">
-            Usually replies within one hour.
-          </p>
-
-        </div>
-
-        <div className="rounded-2xl border border-[#ECE7DE] bg-white p-5">
-
-          <MessageCircle
-            className="mb-3 text-[#C9956B]"
-            size={24}
-          />
-
-          <h4 className="font-semibold">
-            Excellent Communication
-          </h4>
-
-          <p className="mt-2 text-sm text-gray-500">
-            Highly rated by previous guests.
-          </p>
-
-        </div>
-
-      </div>
-
-    </section>
+      </Link>
+    </article>
   );
 }

@@ -1,6 +1,6 @@
-import { HTMLAttributes } from "react";
+import type { HTMLAttributes } from "react";
 
-interface CardProps extends HTMLAttributes<HTMLDivElement> {}
+type CardProps = HTMLAttributes<HTMLDivElement>;
 
 export default function Card({
   className = "",

@@ -1,26 +1,24 @@
-import CarCard from "./CarCard";
-import type { Car } from "@/types/car";
+import CarCard, { CarType } from "./CarCard";
 
 type Props = {
-  cars: Car[];
+  cars: CarType[];
 };
 
 export default function CarGrid({ cars }: Props) {
-  if (cars.length === 0) {
+  if (!cars || cars.length === 0) {
     return (
-      <p className="mt-6 text-muted-foreground">
-        No cars found.
-      </p>
+      <div className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#ECE7DE] bg-white p-8 text-center">
+        <p className="font-serif text-base text-[#716A63]">
+          No cars found matching your request.
+        </p>
+      </div>
     );
   }
 
   return (
-    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {cars.map((car) => (
-        <CarCard
-          key={car.id}
-          car={car}
-        />
+        <CarCard key={car.id} car={car} />
       ))}
     </div>
   );

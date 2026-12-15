@@ -32,16 +32,14 @@ const stats = [
 
 export default function Stats() {
   return (
-    <section className="relative overflow-hidden bg-[#111111] py-28 text-white">
-
-      <div className="absolute left-0 top-0 h-96 w-96 rounded-full bg-[#C9956B]/10 blur-3xl" />
-
-      <div className="absolute bottom-0 right-0 h-[420px] w-[420px] rounded-full bg-[#C9956B]/10 blur-3xl" />
+    <section className="relative overflow-hidden bg-[#111111] py-6 sm:py-8 md:py-10 text-white">
+      {/* Background Lights */}
+      <div className="absolute left-0 top-0 h-48 w-48 sm:h-64 sm:w-64 rounded-full bg-[#C9956B]/10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-0 h-56 w-56 sm:h-72 sm:w-72 rounded-full bg-[#C9956B]/10 blur-3xl pointer-events-none" />
 
       <STContainer>
-
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-
+        {/* Header Section Centered */}
+        <div className="mx-auto mb-4 sm:mb-6 max-w-2xl text-center">
           <span
             className="
               inline-flex
@@ -49,103 +47,105 @@ export default function Stats() {
               border
               border-[#C9956B]/30
               bg-[#C9956B]/10
-              px-5
-              py-2
-              text-xs
+              px-3
+              py-0.5
+              text-[9px]
+              sm:text-xs
               font-semibold
               uppercase
-              tracking-[0.25em]
+              tracking-[0.2em]
               text-[#D8B67A]
             "
           >
             Our Numbers
           </span>
 
-          <h2 className="mt-6 text-4xl font-bold lg:text-5xl">
-            Trusted Across
-            <br />
-            Southern Morocco
+          <h2 className="mt-2 text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+            Trusted Across Southern Morocco
           </h2>
 
-          <p className="mt-6 text-lg leading-8 text-white/70">
+          <p className="mx-auto mt-1.5 max-w-xl text-[11px] sm:text-xs md:text-sm leading-relaxed text-white/70">
             Every booking reflects our commitment to premium
             hospitality and exceptional local experiences.
           </p>
-
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+        {/* Horizontal Scroll on Mobile / Grid on Desktop */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-2.5 pb-2 scrollbar-none lg:grid lg:grid-cols-4 sm:gap-4">
           {stats.map((item) => {
-
             const Icon = item.icon;
 
             return (
-
               <div
                 key={item.label}
                 className="
                   group
-                  rounded-[34px]
+                  min-w-[130px]
+                  flex-1
+                  snap-center
+                  shrink-0
+                  flex
+                  flex-col
+                  items-center
+                  justify-center
+                  rounded-2xl
+                  sm:rounded-3xl
                   border
                   border-white/10
                   bg-white/5
-                  p-10
+                  p-3.5
+                  sm:p-5
                   text-center
                   backdrop-blur-xl
                   transition-all
-                  duration-500
-                  hover:-translate-y-2
+                  duration-300
+                  hover:-translate-y-1
                   hover:border-[#C9956B]
                   hover:bg-white/[0.08]
                 "
               >
-
                 <div
                   className="
-                    mx-auto
                     flex
-                    h-20
-                    w-20
+                    h-9
+                    w-9
+                    sm:h-12
+                    sm:w-12
                     items-center
                     justify-center
-                    rounded-3xl
+                    rounded-xl
+                    sm:rounded-2xl
                     bg-[#C9956B]/10
                     transition-all
                     duration-300
                     group-hover:bg-[#C9956B]
                   "
                 >
-
                   <Icon
-                    size={36}
+                    size={18}
                     className="
                       text-[#D8B67A]
                       transition-all
                       duration-300
                       group-hover:text-white
+                      sm:w-[22px]
+                      sm:h-[22px]
                     "
                   />
-
                 </div>
 
-                <h3 className="mt-8 text-5xl font-bold">
+                <h3 className="mt-2 text-lg sm:text-3xl font-extrabold tracking-tight text-white">
                   {item.value}
                 </h3>
 
-                <p className="mt-3 text-[15px] tracking-wide text-white/70">
+                <p className="mt-0.5 text-[10px] sm:text-xs tracking-wide text-white/70 line-clamp-1">
                   {item.label}
                 </p>
-
               </div>
-
             );
-
           })}
-
         </div>
-
       </STContainer>
-
     </section>
   );
 }
