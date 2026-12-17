@@ -65,6 +65,27 @@ type ApartmentQuery = {
   }>;
 };
 
+function isAuthenticListing(item: ApartmentQuery): boolean {
+  const title = String(item.title ?? "").trim();
+  const price = Number(item.price ?? 0);
+  if (!item.id || !title || price <= 0) return false;
+
+  const idLower = String(item.id).toLowerCase();
+  const titleLower = title.toLowerCase();
+  if (
+    idLower.startsWith("mock") ||
+    idLower.startsWith("demo") ||
+    idLower.startsWith("test") ||
+    titleLower.includes("[mock]") ||
+    titleLower.includes("[demo]") ||
+    titleLower.includes("[test]")
+  ) {
+    return false;
+  }
+
+  return true;
+}
+
 async function loadApartments(filters?: ApartmentFilterParams): Promise<Apartment[]> {
   const supabase = await createClient();
 
@@ -153,7 +174,16 @@ async function loadApartments(filters?: ApartmentFilterParams): Promise<Apartmen
     return [];
   }
 
-  let listings = (data ?? []) as unknown as ApartmentQuery[];
+  let listings = ((data ?? []) as unknown as ApartmentQuery[]).filter(
+    isAuthenticListing
+  );
+
+  if (!filters?.includeUnpublished) {
+    listings = listings.filter((item) => {
+      const status = (item.status ?? "").toLowerCase();
+      return !status || status === "approved" || status === "published" || status === "active";
+    });
+  }
 
   if (filters?.city && filters.city !== "All Cities" && filters.city !== "All") {
     listings = listings.filter(
@@ -267,7 +297,7 @@ export async function getApartmentById(
   }
 
   const rawListing = data as unknown as ApartmentQuery;
-  
+
   const isOwner =
     Boolean(allowPendingForUser) && rawListing.owner_id === allowPendingForUser;
 

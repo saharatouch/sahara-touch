@@ -1,62 +1,60 @@
 "use client";
 
 import { Share2 } from "lucide-react";
-import FavoriteButton from "@/components/ui/FavoriteButton";
 
 type Props = {
-  listingId: string;
+  title?: string;
 };
 
-export default function ApartmentActions({
-  listingId,
-}: Props) {
+export default function ApartmentActions({ title = "Sahara Touch" }: Props) {
   const handleShare = async () => {
     const url = window.location.href;
 
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "Sahara Touch",
+          title,
           url,
         });
       } catch {}
       return;
     }
 
-    await navigator.clipboard.writeText(url);
-    alert("Link copied successfully.");
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(url);
+      alert("Link copied successfully.");
+    }
   };
 
   return (
-    <div className="flex items-center gap-3">
-
-      <FavoriteButton
-        listingId={listingId}
-      />
-
-      <button
-        onClick={handleShare}
-        className="
-          flex
-          h-12
-          w-12
-          items-center
-          justify-center
-          rounded-full
-          border
-          border-[#ECE7DE]
-          bg-white
-          shadow-sm
-          transition-all
-          duration-300
-          hover:border-[#C9956B]
-          hover:bg-[#C9956B]
-          hover:text-white
-        "
-      >
-        <Share2 size={20} />
-      </button>
-
-    </div>
+    <button
+      type="button"
+      onClick={handleShare}
+      aria-label="Share listing"
+      className="
+        flex
+        h-9
+        w-9
+        sm:h-10
+        sm:w-10
+        shrink-0
+        items-center
+        justify-center
+        rounded-full
+        border
+        border-[#ECE7DE]
+        bg-white
+        text-[#0F3040]
+        shadow-2xs
+        transition-all
+        duration-200
+        hover:border-[#C9956B]
+        hover:bg-[#C9956B]
+        hover:text-white
+        active:scale-95
+      "
+    >
+      <Share2 size={16} />
+    </button>
   );
 }

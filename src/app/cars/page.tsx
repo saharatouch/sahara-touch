@@ -16,10 +16,11 @@ type CarsPageProps = {
 
 export default async function CarsPage({ searchParams }: CarsPageProps) {
   const supabase = await createServerSupabaseClient();
-  
-  const { location, date, page } = await searchParams;
 
-  // إعداد الـ Query بدون !inner لضمان جلب السيارات حتى لو كانت البيانات الإضافية فارغة
+  const { location, date, page } = await searchParams;
+  void date;
+  void page;
+
   let query = supabase
     .from("listings")
     .select(`
@@ -50,9 +51,8 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
       )
     `)
     .eq("type", "car")
-    .or("status.eq.approved,is_published.eq.true"); // ضمان جلب المقبولة أو المنشورة
+    .or("status.eq.approved,is_published.eq.true");
 
-  // تطبيق فلتر المدينة بشكل آمن
   if (location && location.trim() !== "") {
     query = query.ilike("cities.name", `%${location.trim()}%`);
   }
@@ -63,14 +63,15 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
     console.error("❌ Error fetching cars:", error.message);
   }
 
-  // تنظيف وتنسيق البيانات للـ UI
   const cars = (rawCars || []).map((item: any) => {
-    // معالجة car_details بأمان سواء كانت Array أو Object
     const details = Array.isArray(item.car_details)
       ? item.car_details[0] || {}
       : item.car_details || {};
 
-    // معالجة ورص الصور مع احترام الغلاف والـ sort_order
+    const cityObj = Array.isArray(item.cities)
+      ? item.cities[0] || {}
+      : item.cities || {};
+
     const rawImages = Array.isArray(item.listing_images) ? item.listing_images : [];
     const sortedImages = [...rawImages]
       .sort((a: any, b: any) => {
@@ -94,9 +95,18 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
       brand: details?.brand || "",
       model: details?.model || "",
       images: sortedImages.length > 0 ? sortedImages : ["/images/car-placeholder.jpg"],
-      cityName: item.cities?.name || "Laayoune",
+      cityName: cityObj?.name || "Laayoune",
     };
   });
+
+  const filteredCars =
+    location && location.trim() !== ""
+      ? cars.filter((car: any) =>
+          String(car.cityName || "")
+            .toLowerCase()
+            .includes(location.trim().toLowerCase())
+        )
+      : cars;
 
   return (
     <>
@@ -105,71 +115,73 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
       <main className="min-h-screen bg-[#FAF8F5]">
         <CarsHero />
 
-        <section className="py-8 sm:py-10 lg:py-14">
+        <section className="py-5 sm:py-9 lg:py-12">
           <STContainer>
-            <div className="space-y-6 sm:space-y-8">
+            <div className="space-y-4 sm:space-y-7">
               {/* Header */}
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-[#ECE7DE] pb-6">
+              <div className="flex flex-col gap-2.5 border-b border-[#ECE7DE] pb-4 sm:flex-row sm:items-end sm:justify-between sm:pb-6">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9956B]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C9956B] sm:text-[11px] sm:tracking-[0.22em]">
                     Sahara Touch Fleet
                   </p>
 
-                  <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-[#1D1A17] sm:text-3xl lg:text-4xl">
-                    {location ? `Available cars in ${cars[0]?.cityName || location}` : "Rent a car in Laayoune"}
+                  <h1 className="mt-1 font-serif text-xl font-semibold tracking-tight text-[#1D1A17] sm:text-3xl lg:text-4xl">
+                    {location
+                      ? `Available cars in ${filteredCars[0]?.cityName || location}`
+                      : "Rent a car in Laayoune"}
                   </h1>
 
-                  <p className="mt-2 max-w-2xl text-sm leading-6 text-[#716A63] sm:text-[15px]">
-                    {location 
-                      ? `Found ${cars.length} premium vehicles available for your dates in ${cars[0]?.cityName || location}.`
-                      : "Discover comfortable and reliable vehicles for your stay, business trips, and journeys across Southern Morocco."
-                    }
+                  <p className="mt-1.5 max-w-2xl text-xs leading-5 text-[#716A63] sm:mt-2 sm:text-[15px] sm:leading-6">
+                    {location
+                      ? `Found ${filteredCars.length} premium vehicles available for your dates in ${filteredCars[0]?.cityName || location}.`
+                      : "Discover comfortable and reliable vehicles for your stay, business trips, and journeys across Southern Morocco."}
                   </p>
                 </div>
 
-                {cars.length > 0 && (
-                  <div className="shrink-0 rounded-full border border-[#ECE7DE] bg-white px-4 py-2 text-xs font-medium text-[#716A63] shadow-sm">
-                    {cars.length} {cars.length === 1 ? "vehicle" : "vehicles"}
+                {filteredCars.length > 0 && (
+                  <div className="self-start rounded-full border border-[#ECE7DE] bg-white px-3 py-1 text-[11px] font-medium text-[#716A63] shadow-2xs sm:self-auto sm:px-4 sm:py-2 sm:text-xs">
+                    {filteredCars.length} {filteredCars.length === 1 ? "vehicle" : "vehicles"}
                   </div>
                 )}
               </div>
 
               {/* Results */}
-              {cars.length === 0 ? (
-                <div className="flex min-h-[350px] flex-col items-center justify-center rounded-3xl border border-dashed border-[#DED7CE] bg-white px-6 py-14 text-center shadow-[0_10px_35px_rgba(29,26,23,0.04)]">
-                  <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F5EFE8] text-3xl">
+              {filteredCars.length === 0 ? (
+                <div className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#DED7CE] bg-white px-5 py-10 text-center shadow-2xs sm:min-h-[350px] sm:rounded-3xl sm:px-6 sm:py-14">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F5EFE8] text-2xl sm:mb-6 sm:h-16 sm:w-16 sm:text-3xl">
                     🚗
                   </div>
 
-                  <h2 className="font-serif text-xl font-semibold text-[#1D1A17]">
-                    {location 
+                  <h2 className="font-serif text-lg font-semibold text-[#1D1A17] sm:text-xl">
+                    {location
                       ? `No vehicles found in "${location}"`
-                      : "No vehicles available yet"
-                    }
+                      : "No vehicles available yet"}
                   </h2>
 
-                  <p className="mt-2 max-w-md text-sm leading-6 text-[#716A63]">
+                  <p className="mt-1.5 max-w-md text-xs leading-5 text-[#716A63] sm:mt-2 sm:text-sm sm:leading-6">
                     {location
                       ? `We couldn't find any cars matching your search in ${location}. Try adjusting your search or checking other nearby locations.`
-                      : "We are currently adding vehicles to our fleet. Check back soon for new cars available in Laayoune and Southern Morocco."
-                    }
+                      : "We are currently adding vehicles to our fleet. Check back soon for new cars available in Laayoune and Southern Morocco."}
                   </p>
-                  
+
                   {location && (
-                    <a href="/cars" className="mt-6 text-sm font-semibold text-[#C9956B] hover:text-[#B8865E]">
+                    <a
+                      href="/cars"
+                      className="mt-5 text-xs font-semibold text-[#C9956B] hover:text-[#B8865E] sm:mt-6 sm:text-sm"
+                    >
                       View all available vehicles →
                     </a>
                   )}
                 </div>
               ) : (
                 <>
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {cars.map((car: any) => (
+                  <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+                    {filteredCars.map((car: any) => (
                       <CarCard key={car.id} car={car} />
                     ))}
                   </div>
 
-                  <div className="flex justify-center pt-8 sm:pt-10">
+                  <div className="flex justify-center pt-6 sm:pt-10">
                     <Pagination />
                   </div>
                 </>

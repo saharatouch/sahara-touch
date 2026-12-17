@@ -55,23 +55,23 @@ export default async function ApartmentDetailsPage({ params }: PageProps) {
     return (
       <div className="flex min-h-screen flex-col bg-[#FAF8F5]">
         <Navbar />
-        <main className="flex flex-1 items-center justify-center px-6 py-20">
+        <main className="flex flex-1 items-center justify-center px-4 py-16">
           <div className="mx-auto max-w-md text-center">
-            <span className="inline-block rounded-full bg-[#F5EFE8] px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#C9956B]">
+            <span className="inline-block rounded-full bg-[#F5EFE8] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#C9956B]">
               Sahara Touch
             </span>
 
-            <h1 className="mt-4 font-serif text-3xl font-bold tracking-tight text-[#0F3040] sm:text-4xl">
+            <h1 className="mt-3 font-serif text-2xl font-bold tracking-tight text-[#0F3040] sm:text-3xl">
               Apartment Not Found
             </h1>
 
-            <p className="mt-3 text-sm leading-relaxed text-gray-600">
+            <p className="mt-2 text-xs leading-relaxed text-gray-600 sm:text-sm">
               The property you are looking for does not exist or has been temporarily unlisted.
             </p>
 
             <a
               href="/apartments"
-              className="mt-6 inline-flex items-center justify-center rounded-xl bg-[#0F3040] px-6 py-3 text-sm font-medium text-white shadow-sm transition-all hover:bg-[#0A222E]"
+              className="mt-5 inline-flex items-center justify-center rounded-xl bg-[#0F3040] px-5 py-2.5 text-xs font-medium text-white shadow-xs transition-all hover:bg-[#0A222E] sm:text-sm"
             >
               Explore Other Properties
             </a>
@@ -114,35 +114,32 @@ export default async function ApartmentDetailsPage({ params }: PageProps) {
   const isPending = apartment.status === "pending" || !apartment.is_published;
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#1D1A17] pb-24 lg:pb-14">
+    <div className="min-h-screen overflow-x-clip bg-[#FAF8F5] pb-20 text-[#1D1A17] lg:pb-12">
       <Navbar />
 
       <div className="h-12 bg-[#0F3040]" />
 
       {isPending && (
-        <div className="bg-amber-500 px-4 py-2 text-center text-xs font-medium text-white shadow-sm sm:text-sm">
+        <div className="bg-amber-500 px-3 py-1.5 text-center text-[11px] font-medium text-white shadow-2xs sm:text-xs">
           ⏳ <strong>معاينة الإعلان:</strong> هذا الإعلان حالياً قيد مراجعة الإدارة (Pending). تراه أنت فقط بصفتك أدمن أو صاحب الإعلان.
         </div>
       )}
 
-      <main className="py-5 sm:py-8">
+      <main className="py-4 sm:py-6">
         <STContainer>
-          {/* HEADER + ACTIONS */}
-          <div className="flex flex-col gap-3 border-b border-[#ECE7DE] pb-4 sm:flex-row sm:items-start sm:justify-between">
+          {/* HEADER */}
+          <div>
             <ApartmentHeader
+              listingId={apartment.id}
               title={apartment.title}
               city={apartment.city}
               rating={apartment.rating}
               reviews={apartment.reviews_count}
             />
-
-            <div className="shrink-0 self-start sm:self-center">
-              <ApartmentActions listingId={apartment.id} />
-            </div>
           </div>
 
           {/* GALLERY */}
-          <div className="mt-5">
+          <div className="mt-4">
             <ApartmentGallery
               images={images}
               title={apartment.title}
@@ -150,10 +147,10 @@ export default async function ApartmentDetailsPage({ params }: PageProps) {
           </div>
 
           {/* MAIN CONTENT GRID */}
-          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="mt-5 grid grid-cols-1 gap-5 sm:mt-6 lg:grid-cols-12 lg:gap-6">
             {/* LEFT DETAILS COLUMN */}
-            <div className="space-y-8 lg:col-span-7 xl:col-span-8">
-              <div className="rounded-2xl border border-[#ECE7DE] bg-white p-4 sm:p-6 shadow-xs">
+            <div className="min-w-0 space-y-4 sm:space-y-5 lg:col-span-7 xl:col-span-8">
+              <div className="rounded-2xl border border-[#ECE7DE] bg-white p-3.5 shadow-2xs sm:p-5">
                 <ApartmentAmenities
                   bedrooms={apartment.bedrooms}
                   bathrooms={apartment.bathrooms}
@@ -178,14 +175,14 @@ export default async function ApartmentDetailsPage({ params }: PageProps) {
                 />
               </div>
 
-              <div className="rounded-2xl border border-[#ECE7DE] bg-white p-4 sm:p-6 shadow-xs">
+              <div className="rounded-2xl border border-[#ECE7DE] bg-white p-3.5 shadow-2xs sm:p-5">
                 <ApartmentDescription
                   description={apartment.description}
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[#ECE7DE] bg-white p-4 sm:p-5 shadow-xs">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div className="min-w-0 rounded-2xl border border-[#ECE7DE] bg-white p-3.5 shadow-2xs sm:p-5">
                   <ApartmentHost
                     hostName={apartment.host_name ?? undefined}
                     hostImage={apartment.host_avatar ?? undefined}
@@ -194,7 +191,7 @@ export default async function ApartmentDetailsPage({ params }: PageProps) {
                   />
                 </div>
 
-                <div className="rounded-2xl border border-[#ECE7DE] bg-white p-4 sm:p-5 shadow-xs">
+                <div className="min-w-0 rounded-2xl border border-[#ECE7DE] bg-white p-3.5 shadow-2xs sm:p-5">
                   <ApartmentReviews
                     overallRating={apartment.rating}
                     totalReviews={apartment.reviews_count}
@@ -202,12 +199,26 @@ export default async function ApartmentDetailsPage({ params }: PageProps) {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#ECE7DE] bg-white p-4 sm:p-6 shadow-xs">
+              <div className="rounded-2xl border border-[#ECE7DE] bg-white p-3.5 shadow-2xs sm:p-5">
                 <ApartmentMap
                   city={apartment.city}
                   latitude={apartment.latitude}
                   longitude={apartment.longitude}
                 />
+              </div>
+
+              {/* LOWER SHARE BAR */}
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#ECE7DE] bg-[#F7F3EC]/80 px-4 py-3 shadow-2xs">
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-[#0F3040] sm:text-sm">
+                    Share this property
+                  </p>
+                  <p className="truncate text-[11px] text-gray-500">
+                    Send this stay link to friends or family.
+                  </p>
+                </div>
+
+                <ApartmentActions title={apartment.title} />
               </div>
             </div>
 
@@ -227,7 +238,7 @@ export default async function ApartmentDetailsPage({ params }: PageProps) {
 
           {/* SIMILAR LISTINGS */}
           {similarApartments.length > 0 && (
-            <div className="mt-12 border-t border-[#ECE7DE] pt-10">
+            <div className="mt-8 border-t border-[#ECE7DE] pt-6 sm:mt-10 sm:pt-8">
               <SimilarApartments apartments={similarApartments} />
             </div>
           )}

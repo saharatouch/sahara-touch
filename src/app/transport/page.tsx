@@ -1,107 +1,45 @@
+import Link from "next/link";
+import { ArrowLeft, CarFront, Sparkles } from "lucide-react";
 import Navbar from "@/components/navigation/Navbar";
 import STContainer from "@/components/shared/STContainer";
-import TransportHero from "@/components/transport/TransportHero";
-import TransportFilters from "@/components/transport/TransportFilters";
-import TransportGrid from "@/components/transport/TransportGrid";
-import Pagination from "@/components/transport/Pagination";
-import { TransportsRepository } from "@/lib/repositories/transports";
 
-type SearchParams = Promise<{
-  search?: string;
-  category?: string;
-  transmission?: string;
-  fuel?: string;
-  page?: string;
-}>;
-
-export default async function TransportPage(props: { searchParams: SearchParams }) {
-  const searchParams = await props.searchParams;
-
-  // 1. جلب جميع الخدمات من Supabase
-  const allTransports = await TransportsRepository.getAllTransports();
-
-  // 2. تصفية البيانات (Filtering)
-  const searchTerm = searchParams.search?.toLowerCase() || "";
-  const selectedCategory = searchParams.category || "all";
-  const selectedTransmission = searchParams.transmission || "all";
-  const selectedFuel = searchParams.fuel || "all";
-
-  const filteredTransports = allTransports.filter((item) => {
-    const matchesSearch =
-      !searchTerm ||
-      item.title.toLowerCase().includes(searchTerm) ||
-      (item.brand && item.brand.toLowerCase().includes(searchTerm)) ||
-      (item.model && item.model.toLowerCase().includes(searchTerm));
-
-    const matchesCategory =
-      selectedCategory === "all" ||
-      item.brand?.toLowerCase() === selectedCategory.toLowerCase();
-
-    const matchesTransmission =
-      selectedTransmission === "all" ||
-      item.transmission?.toLowerCase() === selectedTransmission.toLowerCase();
-
-    const matchesFuel =
-      selectedFuel === "all" ||
-      item.fuel?.toLowerCase() === selectedFuel.toLowerCase();
-
-    return matchesSearch && matchesCategory && matchesTransmission && matchesFuel;
-  });
-
-  // 3. التقسيم إلى صفحات (Pagination)
-  const currentPage = Number(searchParams.page) || 1;
-  const itemsPerPage = 6;
-  const totalPages = Math.ceil(filteredTransports.length / itemsPerPage);
-
-  const paginatedTransports = filteredTransports.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
-
+export default function TransportPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#FDFBF7]">
+    <div className="flex min-h-screen flex-col bg-[#FAF8F5]">
       <Navbar />
 
-      {/* Hero Section */}
-      <TransportHero />
+      <main className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-14 sm:py-20">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,#D8B67A1E,transparent_62%)]" />
 
-      <main className="flex-1 py-12">
         <STContainer>
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
-            {/* Sidebar Filters */}
-            <aside className="w-full lg:w-64 lg:shrink-0 lg:sticky lg:top-24">
-              <TransportFilters />
-            </aside>
+          <div className="mx-auto max-w-xl rounded-3xl border border-[#ECE7DE] bg-white p-7 text-center shadow-[0_14px_40px_rgba(29,26,23,0.05)] sm:p-11">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D8B67A]/45 bg-[#FAF8F5] px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#C9956B] uppercase">
+              <Sparkles className="h-3.5 w-3.5 text-[#D8B67A]" />
+              <span>Soon</span>
+            </div>
 
-            {/* Main Content: Grid & Pagination */}
-            <section className="flex-1">
-              <div className="mb-6 flex items-center justify-between">
-                <p className="text-sm text-[#716A63]">
-                  Showing{" "}
-                  <span className="font-semibold text-[#1D1A17]">
-                    {paginatedTransports.length}
-                  </span>{" "}
-                  of{" "}
-                  <span className="font-semibold text-[#1D1A17]">
-                    {filteredTransports.length}
-                  </span>{" "}
-                  results
-                </p>
-              </div>
+            <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight text-[#1D1A17] sm:text-5xl">
+              SDrive
+            </h1>
 
-              {/* Grid Component */}
-              <TransportGrid transports={paginatedTransports} />
+            <div className="mx-auto mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#F5EFE8] px-3.5 py-1 text-xs font-medium text-[#716A63]">
+              <CarFront className="h-3.5 w-3.5 text-[#C9956B]" />
+              <span>Private Transfer Service</span>
+            </div>
 
-              {/* Pagination Component */}
-              {totalPages > 1 && (
-                <div className="mt-12 flex justify-center">
-                  <Pagination
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                  />
-                </div>
-              )}
-            </section>
+            <p className="mx-auto mt-4 max-w-md text-sm leading-6 text-[#716A63] sm:text-[15px]">
+              SDrive transfer service is coming soon as part of Sahara Touch—built for smooth point-to-point rides, punctual pickups, and effortless travel.
+            </p>
+
+            <div className="mt-8 flex justify-center">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1D1A17] px-5 py-2.5 text-xs font-medium text-white shadow-xs transition-all duration-200 hover:bg-[#C9956B] active:scale-95 sm:text-sm"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                <span>Back to Home</span>
+              </Link>
+            </div>
           </div>
         </STContainer>
       </main>

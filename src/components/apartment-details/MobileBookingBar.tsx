@@ -13,15 +13,18 @@ export default function MobileBookingBar({ price }: Props) {
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#ECE7DE] bg-white/95 p-4 backdrop-blur-lg lg:hidden shadow-lg">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <span className="text-xl font-bold text-[#0F3040]">{price} MAD</span>
-          <span className="text-xs text-gray-500"> / night</span>
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#ECE7DE] bg-white/95 px-3.5 py-2.5 shadow-lg backdrop-blur-lg lg:hidden">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <span className="font-serif text-base font-bold text-[#0F3040] sm:text-lg">
+            {price.toLocaleString()} MAD
+          </span>
+          <span className="text-[11px] text-gray-500"> / night</span>
         </div>
         <button
+          type="button"
           onClick={handleScrollToBooking}
-          className="rounded-xl bg-[#C9956B] px-6 py-3 text-sm font-semibold text-white shadow-md active:scale-95 transition-all hover:bg-[#B8845A]"
+          className="shrink-0 rounded-xl bg-[#C9956B] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-all hover:bg-[#B8845A] active:scale-95"
         >
           Check Availability
         </button>

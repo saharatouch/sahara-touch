@@ -81,18 +81,29 @@ export default function Navbar() {
   const [loadingAuth, setLoadingAuth] = useState(true);
   const [loggingOut, setLoggingOut] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const dropdownTimeout = useRef<NodeJS.Timeout | null>(null);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+      const currentY = window.scrollY;
+      setScrolled(currentY > 30);
+
+      if (menuOpen && Math.abs(currentY - lastScrollY.current) > 10) {
+        setMenuOpen(false);
+        setMobileExpanded(null);
+      }
+
+      lastScrollY.current = currentY;
     };
 
+    lastScrollY.current = window.scrollY;
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [menuOpen]);
 
   useEffect(() => {
     const supabase = createClient();
@@ -152,6 +163,11 @@ export default function Navbar() {
   function closeMenu() {
     setMenuOpen(false);
     setActiveDropdown(null);
+    setMobileExpanded(null);
+  }
+
+  function toggleMobileGroup(label: string) {
+    setMobileExpanded((prev) => (prev === label ? null : label));
   }
 
   function getDashboardRoute() {
@@ -361,7 +377,7 @@ export default function Navbar() {
               type="button"
               onClick={installApp}
               aria-label="Install app"
-              className="hidden items-center gap-1 rounded-full border border-[#C9956B]/50 bg-[#C9956B]/15 px-2.5 py-1 text-[10px] font-semibold text-[#C9956B] transition hover:bg-[#C9956B] hover:text-white md:inline-flex"
+              className="inline-flex h-7 items-center gap-1 rounded-full border border-[#C9956B]/50 bg-[#C9956B]/15 px-2.5 text-[10px] font-semibold text-[#C9956B] transition active:scale-95 hover:bg-[#C9956B] hover:text-white"
             >
               <Download size={11} />
               <span>Install App</span>
@@ -437,31 +453,45 @@ export default function Navbar() {
 
           <button
             type="button"
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => {
+              setMenuOpen((open) => {
+                const next = !open;
+                if (!next) setMobileExpanded(null);
+                return next;
+              });
+            }}
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
-            className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-200 transition hover:text-white lg:hidden"
+            className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/10 text-gray-100 transition-all duration-200 active:scale-95 hover:border-[#C9956B] hover:bg-[#C9956B]/20 hover:text-white lg:hidden"
           >
             {menuOpen ? <X size={15} /> : <Menu size={15} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Accordion Dropdown */}
+      {/* Modern React Mobile Dropdown (Auto-closes on scroll) */}
       {menuOpen && (
-        <div className="mt-1.5 rounded-2xl border border-white/10 bg-[#2C323A]/95 px-3 pb-3 pt-2 shadow-2xl backdrop-blur-xl lg:hidden">
-          <nav className="flex flex-col gap-0.5" aria-label="Mobile navigation">
+        <div className="mt-1.5 rounded-2xl border border-white/15 bg-[#23282F]/95 px-3 pb-3 pt-2.5 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden">
+          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {navItems.map((item) => {
-              if (!item.children?.length && item.href) {
+              const hasChildren = Boolean(item.children?.length);
+              const isChildActive = item.children?.some(
+                (child) => pathname === child.href
+              );
+              const isSelfActive = item.href ? pathname === item.href : false;
+              const isActive = isSelfActive || isChildActive;
+              const isExpanded = mobileExpanded === item.label || isChildActive;
+
+              if (!hasChildren && item.href) {
                 return (
                   <Link
                     key={item.label}
                     href={item.href}
                     onClick={closeMenu}
-                    className={`flex items-center justify-between rounded-xl px-3 py-2 text-[11px] font-semibold uppercase tracking-wider transition ${
-                      pathname === item.href
-                        ? "bg-white/10 text-[#C9956B]"
-                        : "text-gray-200 hover:bg-white/5 hover:text-white"
+                    className={`flex items-center justify-between rounded-xl border px-3 py-2 text-[11px] font-semibold uppercase tracking-wider transition-all duration-200 active:scale-[0.99] ${
+                      isActive
+                        ? "border-[#C9956B]/40 bg-[#C9956B]/15 text-[#C9956B]"
+                        : "border-transparent text-gray-200 hover:border-white/10 hover:bg-white/5 hover:text-white"
                     }`}
                   >
                     <span>{item.label}</span>
@@ -471,89 +501,119 @@ export default function Navbar() {
               }
 
               return (
-                <div key={item.label} className="flex flex-col">
-                  <div className="flex items-center justify-between px-3 pt-2.5 pb-1">
+                <div
+                  key={item.label}
+                  className={`rounded-xl border transition-colors duration-200 ${
+                    isActive
+                      ? "border-[#C9956B]/30 bg-white/[0.04]"
+                      : "border-white/5 bg-white/[0.02]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between px-3 py-2">
                     {item.href ? (
                       <Link
                         href={item.href}
                         onClick={closeMenu}
-                        className="text-[10px] font-bold tracking-widest text-[#C9956B] uppercase"
+                        className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider transition ${
+                          isActive ? "text-[#C9956B]" : "text-gray-200 hover:text-white"
+                        }`}
                       >
-                        {item.label}
+                        <span>{item.label}</span>
+                        {item.soon && <SoonTag />}
                       </Link>
                     ) : (
-                      <span className="text-[10px] font-bold tracking-widest text-[#C9956B] uppercase">
-                        {item.label}
-                      </span>
+                      <button
+                        type="button"
+                        onClick={() => toggleMobileGroup(item.label)}
+                        className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider transition ${
+                          isActive ? "text-[#C9956B]" : "text-gray-200 hover:text-white"
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        {item.soon && <SoonTag />}
+                      </button>
                     )}
-                    {item.soon && <SoonTag />}
-                  </div>
-                  {item.children?.map((child) => (
-                    <Link
-                      key={child.label}
-                      href={child.href}
-                      onClick={closeMenu}
-                      className={`ml-2 flex items-center justify-between rounded-xl px-3 py-1.5 text-[11px] font-medium transition ${
-                        pathname === child.href
-                          ? "bg-white/10 text-[#C9956B]"
-                          : "text-gray-200 hover:bg-white/5 hover:text-white"
-                      }`}
+
+                    <button
+                      type="button"
+                      aria-label={`Toggle ${item.label}`}
+                      onClick={() => toggleMobileGroup(item.label)}
+                      className="flex h-6 w-6 items-center justify-center rounded-lg text-gray-300 transition hover:bg-white/10 hover:text-[#C9956B]"
                     >
-                      <span>{child.label}</span>
-                      {child.soon && <SoonTag />}
-                    </Link>
-                  ))}
+                      <ChevronDown
+                        size={13}
+                        className={`transition-transform duration-200 ${
+                          isExpanded ? "rotate-180 text-[#C9956B]" : ""
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  {isExpanded && (
+                    <div className="flex flex-col gap-0.5 border-t border-white/10 px-2 py-1.5 animate-in fade-in duration-150">
+                      {item.children?.map((child) => {
+                        const childActive = pathname === child.href;
+                        return (
+                          <Link
+                            key={child.label}
+                            href={child.href}
+                            onClick={closeMenu}
+                            className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition-all duration-150 ${
+                              childActive
+                                ? "bg-[#C9956B]/20 text-[#C9956B]"
+                                : "text-gray-300 hover:translate-x-0.5 hover:bg-white/5 hover:text-white"
+                            }`}
+                          >
+                            <span>{child.label}</span>
+                            {child.soon && <SoonTag />}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               );
             })}
 
-            <div className="my-1.5 border-t border-white/10" />
-
-            {canInstall && (
-              <button
-                type="button"
-                onClick={() => {
-                  closeMenu();
-                  installApp();
-                }}
-                className="flex items-center gap-2 rounded-xl px-3 py-1.5 text-left text-[11px] font-semibold uppercase tracking-wider text-[#C9956B] hover:bg-white/5"
-              >
-                <Download size={12} />
-                <span>Install App</span>
-              </button>
-            )}
+            <div className="my-1 border-t border-white/10" />
 
             <Link
               href="/favorites"
               onClick={closeMenu}
-              className="rounded-xl px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-200 hover:bg-white/5 hover:text-white"
+              className={`flex items-center justify-between rounded-xl px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition ${
+                pathname === "/favorites"
+                  ? "bg-[#C9956B]/15 text-[#C9956B]"
+                  : "text-gray-200 hover:bg-white/5 hover:text-white"
+              }`}
             >
-              Saved Stays
+              <span>Saved Stays</span>
+              <Heart size={12} className="text-[#C9956B]" />
             </Link>
 
             {profile && (
               <Link
                 href={getDashboardRoute()}
                 onClick={closeMenu}
-                className="rounded-xl px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-200 hover:bg-white/5 hover:text-white"
+                className="flex items-center justify-between rounded-xl px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-200 transition hover:bg-white/5 hover:text-white"
               >
-                Dashboard
+                <span>Dashboard</span>
+                <LayoutDashboard size={12} className="text-[#C9956B]" />
               </Link>
             )}
 
             {!profile && !loadingAuth && (
-              <div className="mt-1.5 flex flex-col gap-1.5 pt-1.5 border-t border-white/10">
+              <div className="mt-1 flex flex-col gap-1.5 border-t border-white/10 pt-2">
                 <Link
                   href="/login"
                   onClick={closeMenu}
-                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-center text-[11px] font-semibold uppercase tracking-wider text-white"
+                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-center text-[11px] font-semibold uppercase tracking-wider text-white transition hover:border-[#C9956B]/60 hover:bg-white/10"
                 >
                   Sign In
                 </Link>
                 <Link
                   href={ROUTES.PARTNER}
                   onClick={closeMenu}
-                  className="rounded-full bg-[#C9956B] px-3 py-1.5 text-center text-[11px] font-semibold uppercase tracking-wider text-white"
+                  className="rounded-full bg-[#C9956B] px-3 py-1.5 text-center text-[11px] font-semibold uppercase tracking-wider text-white shadow-sm transition hover:bg-[#B8865E] active:scale-[0.99]"
                 >
                   Become Partner
                 </Link>
@@ -567,9 +627,10 @@ export default function Navbar() {
                   closeMenu();
                   handleLogout();
                 }}
-                className="mt-1.5 text-left rounded-xl px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-red-400 hover:bg-red-500/10"
+                className="mt-1 flex items-center justify-between rounded-xl px-3 py-1.5 text-left text-[11px] font-semibold uppercase tracking-wider text-red-400 transition hover:bg-red-500/10"
               >
-                Sign Out
+                <span>Sign Out</span>
+                <LogOut size={12} />
               </button>
             )}
           </nav>

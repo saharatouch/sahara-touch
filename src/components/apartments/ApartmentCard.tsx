@@ -41,7 +41,7 @@ export default function ApartmentCard({ apartment }: ApartmentCardProps) {
   const coverImage = extractImageUrl();
 
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-xl border border-[#ECE7DE] bg-white shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C9956B]/40 hover:shadow-lg sm:rounded-2xl">
+    <div className="group relative flex flex-col overflow-hidden rounded-xl border border-[#ECE7DE] bg-white shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C9956B]/40 hover:shadow-md">
       <Link
         href={`/apartments/${targetId}`}
         className="absolute inset-0 z-20"
@@ -55,52 +55,52 @@ export default function ApartmentCard({ apartment }: ApartmentCardProps) {
           alt={apartment.title || "Apartment image"}
           fill
           unoptimized={coverImage.startsWith("http")}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         {apartment.is_featured && (
-          <span className="absolute top-2 end-2 z-10 rounded-full bg-[#0F3040]/90 px-2 py-0.5 text-[9px] font-semibold tracking-wider text-white uppercase shadow-xs backdrop-blur-xs">
+          <span className="absolute top-1.5 end-1.5 z-10 rounded-full bg-[#0F3040]/90 px-1.5 py-0.5 text-[8px] font-semibold tracking-wider text-white uppercase shadow-2xs backdrop-blur-xs sm:text-[9px]">
             Featured
           </span>
         )}
       </div>
 
       {/* Apartment Details */}
-      <div className="flex flex-1 flex-col justify-between p-3 sm:p-3.5">
+      <div className="flex flex-1 flex-col justify-between p-2 sm:p-3">
         <div>
-          <div className="flex items-center justify-between gap-2">
-            <span className="truncate text-[9px] font-bold uppercase tracking-[0.16em] text-[#C9956B]">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="truncate text-[8px] font-bold uppercase tracking-[0.14em] text-[#C9956B] sm:text-[9px]">
               {apartment.city || "Sahara Touch"}
             </span>
             {apartment.rating > 0 && (
-              <div className="flex shrink-0 items-center gap-0.5 text-[10px] font-bold text-[#0F3040]">
+              <div className="flex shrink-0 items-center gap-0.5 text-[9px] font-bold text-[#0F3040] sm:text-[10px]">
                 <span>⭐</span>
                 <span>{apartment.rating.toFixed(1)}</span>
               </div>
             )}
           </div>
 
-          <h3 className="mt-1 line-clamp-1 font-serif text-sm font-semibold text-[#0F3040] transition-colors group-hover:text-[#C9956B] sm:text-base">
+          <h3 className="mt-0.5 line-clamp-1 font-serif text-xs font-semibold leading-snug text-[#0F3040] transition-colors group-hover:text-[#C9956B] sm:text-sm">
             {apartment.title}
           </h3>
 
           {apartment.address && (
-            <p className="mt-0.5 line-clamp-1 text-[11px] text-[#716A63]">
+            <p className="mt-0.5 line-clamp-1 text-[10px] text-[#716A63]">
               {apartment.address}
             </p>
           )}
         </div>
 
         {/* Price & Action */}
-        <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#ECE7DE] pt-2.5">
+        <div className="mt-2 flex items-center justify-between gap-1.5 border-t border-[#ECE7DE] pt-2">
           <div className="min-w-0 truncate">
-            <span className="font-serif text-base font-bold text-[#0F3040] sm:text-lg">
+            <span className="font-serif text-sm font-bold text-[#0F3040] sm:text-base">
               {apartment.price.toLocaleString()} {apartment.currency || "MAD"}
             </span>
-            <span className="text-[10px] text-[#716A63]"> / night</span>
+            <span className="text-[9px] text-[#716A63] sm:text-[10px]"> / night</span>
           </div>
 
-          <span className="shrink-0 text-[11px] font-bold text-[#C9956B] transition-transform group-hover:translate-x-0.5">
+          <span className="shrink-0 text-[10px] font-bold text-[#C9956B] transition-transform group-hover:translate-x-0.5 sm:text-[11px]">
             View &rarr;
           </span>
         </div>
